@@ -1,0 +1,35 @@
+# CONTINUITY — gemma4-research
+
+Read this first. It is the handoff file for whoever (human or agent) picks the program up next.
+
+## Links
+
+- **Dashboard (live state):** https://claude.ai/artifact/EE5JsTAHke72iPDacHuhBf
+  - artifact slug `6b1a2065-aa76-4bb3-ac66-a9f26446964a`
+  - database collections:
+    - `experiments/<id>`: id, track (E/X/R/A/G/K), phase (0–3), order, title, summary, why, where (local|runpod|both), gpu, cost, steps[], lookFor[], cmd, deps[], refs, status (idea|queued|running|done|parked), tags[] (promising|interesting|dead-end|blocked), rating 0–5, notes, source, createdAt, updatedAt
+    - `feed/<id>`: kind (paper|model|repo|idea|follow-up|news), title, url, summary, suggest, track, date (ISO), state (new|kept|dismissed|promoted), expId, source
+    - `log/<id>`: ts (ISO), text, exp, author (you|claude|sweep)
+    - `meta/program`: lastSweep, sweepSummary, focus, repo
+  - Page source: `dashboard/index.html` (republish from the repo copy if the page needs changing)
+- **Repo:** https://github.com/nihilistau/gemma4-research (private)
+- **Local working folder:** `D:\Files\Projects\Gemma4-Research` on beast
+
+## Current state (2026-11-19)
+
+- Program created from a chat about retrofitting Engram, editing experts/routing and editing attention on Gemma 4 26B A4B.
+- 20 experiments seeded across phases 0–3. Phase 0 queued: **E00** (arch from config), **E01** (llama.cpp on beast), **E02** (calibration sets).
+- Scripts: `scripts/inspect_model.py` (E00), `scripts/profile_experts.py` (X01, has `--tiny` CPU pipeline test). Neither has been run yet.
+- Research sweep: a scheduled task every second day reads the dashboard and this repo, adds feed items and suggestions, writes `research/journal/YYYY-MM-DD.md`, refreshes `research/state.snapshot.json`.
+
+## Assumptions to verify (E00)
+
+- ~5–6M params per routed expert (25.2B / 3,840)
+- 5 local : 1 global attention layers, last layer global
+- Router is a plain `nn.Linear(d_model, 128)` per layer
+
+## Rules of the road
+
+- Prototype on beast (tiny model / llama.cpp) before renting a GPU.
+- Every run writes `results/<id>/` with a `NOTES.md`, and gets a log line + verdict on the dashboard.
+- Don't add conventions the owner didn't ask for. Keep continuity in markdown.

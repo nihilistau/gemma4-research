@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gemma 4 Surgery Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: lab bench. Sticky top rail with views; overview = summary first, then phase map; experiments = filterable cards that open into a run sheet. */
+:root{
+  --bg:#eef1f4; --panel:#ffffff; --ink:#15212c; --muted:#5b6b79; --line:#d5dde4;
+  --accent:#0b6e8e; --accent-soft:#dcecf2;
+  --good:#2f7d4f; --warm:#a86a12; --bad:#a23b3b; --block:#6b5ca5;
+  --tX:#0b6e8e; --tR:#4b57b0; --tA:#8a4a86; --tG:#5f7a1f; --tE:#55687a; --tK:#9a6a2e;
+  --display:"IBM Plex Sans Condensed", "Arial Narrow", sans-serif;
+  --body:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f161c; --panel:#16212a; --ink:#e3eaf0; --muted:#93a4b3; --line:#283743;
+    --accent:#4cb6d6; --accent-soft:#183644;
+    --good:#62c28a; --warm:#e2aa50; --bad:#e27676; --block:#a698e2;
+    --tX:#4cb6d6; --tR:#8b96ec; --tA:#d08ccc; --tG:#a7c45a; --tE:#9fb2c3; --tK:#d9a565;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f161c; --panel:#16212a; --ink:#e3eaf0; --muted:#93a4b3; --line:#283743;
+  --accent:#4cb6d6; --accent-soft:#183644;
+  --good:#62c28a; --warm:#e2aa50; --bad:#e27676; --block:#a698e2;
+  --tX:#4cb6d6; --tR:#8b96ec; --tA:#d08ccc; --tG:#a7c45a; --tE:#9fb2c3; --tK:#d9a565;
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55}
+a{color:var(--accent)}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:22px;font-weight:700;letter-spacing:.01em}
+h2{font-size:24px;font-weight:600}
+h3{font-size:18px;font-weight:600}
+h4{font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+code,pre,.mono{font-family:var(--mono);font-size:13px}
+p{margin:0}
+button,select,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+
+/* top rail */
+.rail{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line)}
+.rail-inner{max-width:1240px;margin:0 auto;padding:10px 20px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+.brand{display:flex;flex-direction:column;gap:0}
+.brand small{color:var(--muted);font-size:12px}
+.tabs{display:flex;flex-wrap:wrap;gap:4px}
+.tab{border:1px solid transparent;background:none;padding:6px 12px;border-radius:6px;cursor:pointer;font-weight:500;color:var(--muted)}
+.tab:hover{color:var(--ink);background:var(--accent-soft)}
+.tab[aria-current="page"]{color:var(--ink);border-color:var(--line);background:var(--bg)}
+.tab .n{font-family:var(--mono);font-size:11px;margin-left:4px;color:var(--accent)}
+.sync{margin-left:auto;font-size:12px;color:var(--muted);display:flex;gap:6px;align-items:center}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.dot.ok{background:var(--good)} .dot.warn{background:var(--warm)} .dot.err{background:var(--bad)}
+
+main{max-width:1240px;margin:0 auto;padding:24px 20px 80px}
+.view{display:none;flex-direction:column;gap:24px}
+.view.on{display:flex}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.lede{max-width:72ch;color:var(--muted)}
+.stack{display:flex;flex-direction:column;gap:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+/* facts strip */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.fact{background:var(--panel);padding:12px 14px}
+.fact b{display:block;font-family:var(--display);font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+.fact span{font-size:12px;color:var(--muted)}
+
+/* chips */
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;padding:2px 9px;border-radius:999px;border:1px solid var(--line);background:var(--bg);white-space:nowrap}
+.trk{font-family:var(--mono);font-weight:600;font-size:12px;padding:1px 7px;border-radius:4px;color:var(--panel)}
+.trk.X{background:var(--tX)} .trk.R{background:var(--tR)} .trk.A{background:var(--tA)} .trk.G{background:var(--tG)} .trk.E{background:var(--tE)} .trk.K{background:var(--tK)}
+.st{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.05em;padding:2px 8px;border-radius:4px;border:1px solid var(--line);color:var(--muted)}
+.st.queued{border-color:var(--accent);color:var(--accent)}
+.st.running{background:var(--accent);border-color:var(--accent);color:var(--panel)}
+.st.done{border-color:var(--good);color:var(--good)}
+.st.parked{opacity:.65}
+.tag{font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);background:none;cursor:pointer;color:var(--muted)}
+.tag[aria-pressed="true"].promising{background:var(--good);border-color:var(--good);color:var(--panel)}
+.tag[aria-pressed="true"].interesting{background:var(--warm);border-color:var(--warm);color:var(--panel)}
+.tag[aria-pressed="true"].dead-end{background:var(--bad);border-color:var(--bad);color:var(--panel)}
+.tag[aria-pressed="true"].blocked{background:var(--block);border-color:var(--block);color:var(--panel)}
+.tagstatic{font-size:11px;padding:1px 8px;border-radius:999px;color:var(--panel)}
+.tagstatic.promising{background:var(--good)} .tagstatic.interesting{background:var(--warm)} .tagstatic.dead-end{background:var(--bad)} .tagstatic.blocked{background:var(--block)}
+.where{font-size:12px;color:var(--muted)}
+.where b{color:var(--ink);font-weight:500}
+
+/* overview */
+.counts{display:flex;flex-wrap:wrap;gap:8px}
+.count{flex:1 1 90px;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--bg)}
+.count b{font-family:var(--display);font-size:24px;font-variant-numeric:tabular-nums;display:block}
+.count span{font-size:12px;color:var(--muted)}
+.count.promising{border-left:4px solid var(--good)} .count.interesting{border-left:4px solid var(--warm)} .count.dead-end{border-left:4px solid var(--bad)} .count.blocked{border-left:4px solid var(--block)}
+.mini{display:flex;flex-direction:column;gap:6px}
+.mini-item{display:flex;gap:8px;align-items:baseline;padding:7px 0;border-top:1px solid var(--line);cursor:pointer;background:none;border-left:0;border-right:0;border-bottom:0;text-align:left;width:100%}
+.mini-item:first-child{border-top:0}
+.mini-item:hover .t{color:var(--accent)}
+.mini-item .t{flex:1}
+.empty{color:var(--muted);font-size:13px;padding:6px 0}
+
+.phases{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;counter-reset:ph}
+.phase{border:1px solid var(--line);border-radius:8px;padding:12px;background:var(--bg);display:flex;flex-direction:column;gap:8px}
+.phase h3{font-size:15px}
+.phase p{font-size:13px;color:var(--muted)}
+.pchips{display:flex;flex-wrap:wrap;gap:6px}
+.pchip{font-family:var(--mono);font-size:12px;padding:3px 8px;border-radius:5px;border:1px solid var(--line);background:var(--panel);cursor:pointer;display:inline-flex;gap:5px;align-items:center}
+.pchip i{width:7px;height:7px;border-radius:50%;background:var(--line);display:inline-block}
+.pchip i.queued{background:var(--accent)} .pchip i.running{background:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)} .pchip i.done{background:var(--good)} .pchip i.parked{background:var(--muted)}
+.pchip.promising{border-color:var(--good)} .pchip.dead-end{text-decoration:line-through;opacity:.7}
+.gate{font-size:12px;color:var(--muted);border-top:1px dashed var(--line);padding-top:6px}
+
+/* track explainers */
+.subnav{display:flex;flex-wrap:wrap;gap:6px}
+.subnav button{border:1px solid var(--line);background:var(--panel);padding:6px 12px;border-radius:6px;cursor:pointer}
+.subnav button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);font-weight:600}
+article.track{display:none;flex-direction:column;gap:18px}
+article.track.on{display:flex}
+figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;overflow-x:auto}
+figure svg{display:block;max-width:100%;height:auto;min-width:640px;color:var(--ink)}
+figcaption{font-size:13px;color:var(--muted);margin-top:10px;max-width:90ch}
+.d-box{fill:var(--panel);stroke:currentColor;stroke-width:1.2}
+.d-soft{fill:var(--bg);stroke:var(--line);stroke-width:1}
+.d-acc{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5}
+.d-accfill{fill:var(--accent)}
+.d-dash{fill:none;stroke:var(--accent);stroke-width:1.4;stroke-dasharray:5 4}
+.d-line{stroke:currentColor;stroke-width:1.3;fill:none}
+.d-accline{stroke:var(--accent);stroke-width:1.6;fill:none}
+.d-bad{stroke:var(--bad);stroke-width:1.6;fill:none;stroke-dasharray:4 3}
+.d-badfill{fill:var(--bad)}
+.d-cell{fill:var(--bg);stroke:var(--line)}
+.d-cell.on{fill:var(--accent);stroke:var(--accent)}
+.d-cell.cut{fill:none;stroke:var(--bad);stroke-dasharray:2 2}
+.d-txt{fill:currentColor;font-family:var(--body);font-size:12px}
+.d-txt.m{fill:var(--muted)}
+.d-txt.b{font-weight:600}
+.d-txt.mono{font-family:var(--mono);font-size:11px}
+.d-txt.acc{fill:var(--accent)}
+.d-txt.bad{fill:var(--bad)}
+.d-badge{fill:var(--ink)}
+.d-badge-t{fill:var(--panel);font-family:var(--mono);font-size:11px;font-weight:600}
+.prose{display:flex;flex-direction:column;gap:10px;max-width:78ch}
+.prose ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--display);font-weight:600;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tablewrap{overflow-x:auto}
+.yes{color:var(--good);font-weight:600} .no{color:var(--muted)}
+.srcs{font-size:13px;display:flex;flex-direction:column;gap:4px;padding-left:18px;margin:0}
+
+/* experiments */
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.filters label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted)}
+select,input[type=text],input[type=search],textarea{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:6px 9px}
+textarea{width:100%;min-height:80px;resize:vertical;line-height:1.45}
+.btn{border:1px solid var(--line);background:var(--panel);padding:6px 12px;border-radius:6px;cursor:pointer;font-weight:500}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--panel)}
+.btn.small{padding:3px 9px;font-size:13px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.cards{display:flex;flex-direction:column;gap:10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;border-left:5px solid var(--line)}
+.card.X{border-left-color:var(--tX)} .card.R{border-left-color:var(--tR)} .card.A{border-left-color:var(--tA)} .card.G{border-left-color:var(--tG)} .card.E{border-left-color:var(--tE)} .card.K{border-left-color:var(--tK)}
+.card-head{display:grid;grid-template-columns:auto 1fr auto;gap:6px 14px;align-items:start;padding:14px 16px;cursor:pointer;width:100%;background:none;border:0;text-align:left}
+.card-head .id{font-family:var(--mono);font-weight:600;font-size:14px;padding-top:1px}
+.card-head .title{font-weight:600;font-size:16px}
+.card-head .sum{grid-column:2/4;color:var(--muted);font-size:14px}
+.card-head .meta{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;align-items:center}
+.card-body{display:none;padding:0 16px 16px 16px;border-top:1px solid var(--line)}
+.card.open .card-body{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;padding-top:14px}
+@media (max-width:820px){.card.open .card-body{grid-template-columns:1fr}.card-head{grid-template-columns:auto 1fr}.card-head .meta{grid-column:1/3;justify-content:flex-start}.card-head .sum{grid-column:1/3}}
+.steps{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px}
+.look{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+.cmd{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow-x:auto;white-space:pre;font-family:var(--mono);font-size:12.5px}
+.cmdwrap{display:flex;flex-direction:column;gap:6px}
+.controls{display:flex;flex-direction:column;gap:12px}
+.ctl{display:flex;flex-direction:column;gap:5px}
+.ctl > span{font-size:12px;color:var(--muted);font-weight:500}
+.stars{display:flex;gap:2px}
+.star{background:none;border:0;cursor:pointer;font-size:20px;line-height:1;color:var(--line);padding:0 2px}
+.star.on{color:var(--warm)}
+.elog{display:flex;flex-direction:column;gap:6px;font-size:13px;max-height:220px;overflow:auto}
+.elog div{border-left:2px solid var(--line);padding-left:8px}
+.elog time{font-family:var(--mono);font-size:11px;color:var(--muted);display:block}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:13px}
+.kv dt{color:var(--muted)} .kv dd{margin:0}
+.saved{font-size:12px;color:var(--good);min-height:16px}
+details.newexp > summary{cursor:pointer;font-weight:600;list-style:none}
+details.newexp > summary::-webkit-details-marker{display:none}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:12px}
+.form label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted)}
+.form .full{grid-column:1/-1}
+
+/* feed */
+.feeditem{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.feeditem.new{border-left:4px solid var(--accent)}
+.feeditem.dismissed{opacity:.55}
+.feeditem .why{font-size:14px}
+.kind{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+
+/* runbook */
+ol.run{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:12px}
+ol.run li{padding-left:4px}
+ol.run li b{display:block}
+.note{border-left:3px solid var(--warm);padding:8px 12px;background:var(--bg);font-size:14px;border-radius:0 6px 6px 0}
+
+/* log */
+.logrow{display:grid;grid-template-columns:120px 60px 1fr;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.logrow time{font-family:var(--mono);font-size:12px;color:var(--muted)}
+@media (max-width:600px){.logrow{grid-template-columns:1fr}}
+
+.banner{border:1px solid var(--warm);background:var(--panel);border-radius:8px;padding:10px 14px;font-size:14px;display:none}
+.banner.on{display:block}
+.toast{position:fixed;bottom:16px;right:16px;background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:6px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<header class="rail">
+  <div class="rail-inner">
+    <div class="brand">
+      <h1>Gemma 4 Surgery Lab</h1>
+      <small>26B A4B · experts, routing, attention, engram</small>
+    </div>
+    <nav class="tabs" aria-label="Views">
+      <button class="tab" data-view="overview">Overview</button>
+      <button class="tab" data-view="tracks">Explainers</button>
+      <button class="tab" data-view="experiments">Experiments<span class="n" id="n-exp"></span></button>
+      <button class="tab" data-view="feed">Ideas &amp; feed<span class="n" id="n-feed"></span></button>
+      <button class="tab" data-view="runbook">Runbook</button>
+      <button class="tab" data-view="log">Log</button>
+    </nav>
+    <div class="sync" aria-live="polite"><span class="dot" id="syncdot"></span><span id="synctxt">Connecting…</span></div>
+  </div>
+</header>
+
+<main>
+<div class="banner" id="banner"></div>
+
+<!-- ============ OVERVIEW ============ -->
+<section class="view" id="v-overview">
+  <div class="facts" aria-label="Gemma 4 26B A4B key numbers">
+    <div class="fact"><b>25.2B</b><span>total params</span></div>
+    <div class="fact"><b>3.8B</b><span>active per token</span></div>
+    <div class="fact"><b>30</b><span>decoder layers</span></div>
+    <div class="fact"><b>128 + 1</b><span>routed + shared experts</span></div>
+    <div class="fact"><b>top-8</b><span>experts per token</span></div>
+    <div class="fact"><b>1,024</b><span>local window (tokens)</span></div>
+    <div class="fact"><b>256K</b><span>context</span></div>
+    <div class="fact"><b>262K</b><span>vocabulary</span></div>
+  </div>
+
+  <div class="grid g2">
+    <div class="panel stack">
+      <h4>Program state</h4>
+      <div class="counts" id="ov-status"></div>
+      <div class="counts" id="ov-tags"></div>
+      <div class="small muted" id="ov-sweep"></div>
+    </div>
+    <div class="panel stack">
+      <h4>Next up</h4>
+      <div class="mini" id="ov-next"></div>
+    </div>
+  </div>
+
+  <div class="grid g2">
+    <div class="panel stack">
+      <h4>Marked promising</h4>
+      <div class="mini" id="ov-promising"></div>
+    </div>
+    <div class="panel stack">
+      <h4>New from the research sweep</h4>
+      <div class="mini" id="ov-feed"></div>
+    </div>
+  </div>
+
+  <div class="panel stack">
+    <div class="row" style="justify-content:space-between"><h2>Phase map</h2><span class="small muted">Dot = status · green border = promising · struck = dead end · click to open</span></div>
+    <p class="lede">Cheap and reversible first. Each phase has a gate: move on only when the earlier phase shows a signal worth paying for.</p>
+    <div class="phases" id="ov-phases"></div>
+  </div>
+</section>
+
+<!-- ============ EXPLAINERS ============ -->
+<section class="view" id="v-tracks">
+  <div class="stack">
+    <h2>Explainers</h2>
+    <p class="lede">What each kind of surgery does to the model, drawn on the actual 26B A4B layout. Every explainer ends with the experiments that test it.</p>
+  </div>
+  <div class="subnav" role="group" aria-label="Explainer topics">
+    <button data-tr="moe" aria-pressed="true">MoE layer anatomy</button>
+    <button data-tr="experts" aria-pressed="false">Experts</button>
+    <button data-tr="routing" aria-pressed="false">Routing</button>
+    <button data-tr="attention" aria-pressed="false">Attention</button>
+    <button data-tr="engram" aria-pressed="false">Engram</button>
+  </div>
+
+  <!-- MoE anatomy -->
+  <article class="track on" id="tr-moe">
+    <figure>
+      <svg viewBox="0 0 860 340" role="img" aria-label="One Gemma 4 MoE block: the hidden state goes to a router that picks 8 of 128 experts, plus an always-on shared expert; outputs are gate-weighted and added back to the residual stream. Numbered badges mark where each kind of edit acts.">
+        <defs>
+          <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+          <marker id="ara" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker>
+        </defs>
+        <!-- residual in -->
+        <rect class="d-box" x="16" y="130" width="110" height="56" rx="6"/>
+        <text class="d-txt b" x="71" y="154" text-anchor="middle">hidden state h</text>
+        <text class="d-txt m" x="71" y="172" text-anchor="middle">after attention</text>
+        <!-- router -->
+        <line class="d-line" x1="126" y1="150" x2="176" y2="92" marker-end="url(#ar)"/>
+        <rect class="d-acc" x="178" y="60" width="130" height="60" rx="6"/>
+        <text class="d-txt b" x="243" y="84" text-anchor="middle">router W_r</text>
+        <text class="d-txt mono" x="243" y="102" text-anchor="middle">d → 128 logits</text>
+        <!-- grid of experts 16x8 -->
+        <g id="egrid"></g>
+        <text class="d-txt m" x="440" y="30" text-anchor="middle">128 routed experts (one FFN each, ~5M params)</text>
+        <line class="d-accline" x1="308" y1="90" x2="356" y2="90" marker-end="url(#ara)"/>
+        <text class="d-txt acc" x="332" y="80" text-anchor="middle">top-8</text>
+        <!-- shared -->
+        <line class="d-line" x1="126" y1="172" x2="356" y2="262" marker-end="url(#ar)"/>
+        <rect class="d-box" x="358" y="236" width="170" height="50" rx="6"/>
+        <text class="d-txt b" x="443" y="258" text-anchor="middle">shared expert</text>
+        <text class="d-txt m" x="443" y="275" text-anchor="middle">always on, every token</text>
+        <!-- side pool -->
+        <rect class="d-dash" x="560" y="236" width="130" height="50" rx="6"/>
+        <text class="d-txt acc" x="625" y="258" text-anchor="middle">new expert pool</text>
+        <text class="d-txt m" x="625" y="275" text-anchor="middle">optional, own gate</text>
+        <!-- sum -->
+        <line class="d-line" x1="528" y1="110" x2="708" y2="150" marker-end="url(#ar)"/>
+        <line class="d-line" x1="528" y1="261" x2="708" y2="172" marker-end="url(#ar)"/>
+        <line class="d-accline" x1="690" y1="250" x2="716" y2="180" marker-end="url(#ara)" stroke-dasharray="4 3"/>
+        <circle class="d-box" cx="732" cy="160" r="22"/>
+        <text class="d-txt b" x="732" y="165" text-anchor="middle">Σ</text>
+        <text class="d-txt m" x="732" y="200" text-anchor="middle">Σ gₑ · Eₑ(h)</text>
+        <line class="d-line" x1="754" y1="160" x2="834" y2="160" marker-end="url(#ar)"/>
+        <text class="d-txt m" x="796" y="150" text-anchor="middle">+ residual</text>
+        <!-- badges -->
+        <g><circle class="d-badge" cx="243" cy="44" r="10"/><text class="d-badge-t" x="243" y="48" text-anchor="middle">2</text></g>
+        <g><circle class="d-badge" cx="332" cy="112" r="10"/><text class="d-badge-t" x="332" y="116" text-anchor="middle">3</text></g>
+        <g><circle class="d-badge" cx="540" cy="50" r="10"/><text class="d-badge-t" x="540" y="54" text-anchor="middle">1</text></g>
+        <g><circle class="d-badge" cx="540" cy="130" r="10"/><text class="d-badge-t" x="540" y="134" text-anchor="middle">4</text></g>
+        <g><circle class="d-badge" cx="700" cy="236" r="10"/><text class="d-badge-t" x="700" y="240" text-anchor="middle">5</text></g>
+        <text class="d-txt m" x="16" y="306">1 prune / merge / mask experts · 2 router bias or router-only tuning · 3 change top-k</text>
+        <text class="d-txt m" x="16" y="324">4 fine-tune only the experts a task uses (ESFT) · 5 add capacity without moving old routes</text>
+      </svg>
+      <figcaption>One of the 30 MoE blocks. Accent squares are the 8 experts one token picked; dashed red squares are experts a prune or mask removed. Every edit in the Experts and Routing tracks lands on one of the five numbered points.</figcaption>
+    </figure>
+    <div class="grid g2">
+      <div class="panel prose">
+        <h3>Where the parameters are</h3>
+        <p>About 25B of the 25.2B total sit in the routed experts. Each token touches 8 of 128 per layer plus the shared expert, which is why active compute is ~3.8B. Attention, norms and routers are small but run on every token.</p>
+        <p>Rough expert size: 25.2B ÷ (30 × 128) ≈ 5–6M parameters. E00 replaces this estimate with the real breakdown from the config.</p>
+      </div>
+      <div class="panel prose">
+        <h3>Why the MoE and not the 31B</h3>
+        <p>Experts are a set of separate FFNs, so you can remove, mask, add or retrain one without touching the others. The 31B dense model has nothing like that to edit, and it costs ~8× more FLOPs per token for every training run.</p>
+        <p>Pruning and adding experts keep the standard format: change <code>num_experts</code> and llama.cpp and vLLM still load it.</p>
+      </div>
+    </div>
+  </article>
+
+  <!-- Experts -->
+  <article class="track" id="tr-experts">
+    <figure>
+      <svg viewBox="0 0 860 300" role="img" aria-label="Two ways to add experts. Left: appending experts to the router pool lets new experts win top-8 slots that old tokens used, causing routing drift. Right: a separate gated pool leaves the original top-8 choice unchanged.">
+        <defs>
+          <marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+          <marker id="ar2a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker>
+          <marker id="ar2b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--bad)"/></marker>
+        </defs>
+        <text class="d-txt b" x="20" y="24">A · Append to the pool (128 → 136)</text>
+        <rect class="d-box" x="20" y="50" width="96" height="44" rx="6"/><text class="d-txt" x="68" y="77" text-anchor="middle">router</text>
+        <text class="d-txt mono m" x="68" y="110" text-anchor="middle">d → 136</text>
+        <rect class="d-soft" x="150" y="40" width="200" height="64" rx="6"/>
+        <text class="d-txt m" x="250" y="62" text-anchor="middle">old 128 experts</text>
+        <text class="d-txt mono" x="250" y="84" text-anchor="middle">top-8 competes over all</text>
+        <rect class="d-acc" x="150" y="122" width="200" height="40" rx="6"/>
+        <text class="d-txt acc" x="250" y="147" text-anchor="middle">8 new experts</text>
+        <line class="d-line" x1="116" y1="72" x2="148" y2="72" marker-end="url(#ar2)"/>
+        <line class="d-accline" x1="116" y1="84" x2="148" y2="138" marker-end="url(#ar2a)"/>
+        <path class="d-bad" d="M350 72 C 390 72, 390 140, 352 142" marker-end="url(#ar2b)"/>
+        <text class="d-txt bad" x="396" y="104">drift: old tokens</text>
+        <text class="d-txt bad" x="396" y="120">get pulled to new</text>
+        <text class="d-txt m" x="20" y="198">+ stock runtimes load it unchanged</text>
+        <text class="d-txt m" x="20" y="216">− new rows must start low and old rows stay frozen</text>
+        <text class="d-txt m" x="20" y="234">− even then, top-k competition shifts some old routes</text>
+
+        <line class="d-line" x1="520" y1="20" x2="520" y2="280" stroke-dasharray="2 4" opacity=".4"/>
+
+        <text class="d-txt b" x="550" y="24">B · Separate gated pool</text>
+        <rect class="d-box" x="550" y="50" width="96" height="44" rx="6"/><text class="d-txt" x="598" y="77" text-anchor="middle">router</text>
+        <text class="d-txt mono m" x="598" y="110" text-anchor="middle">d → 128, frozen</text>
+        <rect class="d-soft" x="680" y="40" width="160" height="64" rx="6"/>
+        <text class="d-txt m" x="760" y="62" text-anchor="middle">old 128 experts</text>
+        <text class="d-txt mono" x="760" y="84" text-anchor="middle">top-8, bit-identical</text>
+        <line class="d-line" x1="646" y1="72" x2="678" y2="72" marker-end="url(#ar2)"/>
+        <rect class="d-box" x="550" y="140" width="96" height="40" rx="6"/><text class="d-txt acc" x="598" y="165" text-anchor="middle">gate g_new</text>
+        <rect class="d-acc" x="680" y="140" width="160" height="40" rx="6"/>
+        <text class="d-txt acc" x="760" y="165" text-anchor="middle">new pool (top-1 of N)</text>
+        <line class="d-accline" x1="646" y1="160" x2="678" y2="160" marker-end="url(#ar2a)"/>
+        <text class="d-txt m" x="550" y="214">+ old behaviour exactly preserved at g_new ≈ 0</text>
+        <text class="d-txt m" x="550" y="232">+ one extra small FFN of compute per token</text>
+        <text class="d-txt m" x="550" y="250">− needs a custom forward (kairos-engine)</text>
+      </svg>
+      <figcaption>Removing experts is cheap and safe to try. Adding them is mechanically easy; the hard part is keeping the router from moving traffic away from the experts that already work. Option B sidesteps that by design.</figcaption>
+    </figure>
+    <div class="panel tablewrap">
+      <table>
+        <thead><tr><th>Edit</th><th>What changes</th><th>Training</th><th>Cost</th><th>Stock runtime</th></tr></thead>
+        <tbody>
+          <tr><td><b>REAP prune</b></td><td>Drop lowest router-weighted-activation experts per layer, renormalise router</td><td class="no">none</td><td class="num">calibration pass</td><td class="yes">yes</td></tr>
+          <tr><td><b>Targeted drop map</b></td><td>Prune using your own workload as calibration, protecting what you use</td><td class="no">none</td><td class="num">calibration pass</td><td class="yes">yes</td></tr>
+          <tr><td><b>Merge</b></td><td>Cluster similar experts, average them (better at high ratios)</td><td class="no">optional heal</td><td class="num">low</td><td class="yes">yes</td></tr>
+          <tr><td><b>Runtime mask</b></td><td>Router logit −∞ for chosen experts; reversible</td><td class="no">none</td><td class="num">free</td><td class="no">custom</td></tr>
+          <tr><td><b>ESFT</b></td><td>Train or LoRA only the experts a task routes to</td><td class="yes">yes</td><td class="num">$20–40</td><td class="yes">yes (merged)</td></tr>
+          <tr><td><b>Add (append)</b></td><td>128 → 128+N, new router rows, frozen old rows</td><td class="yes">yes</td><td class="num">$30–80</td><td class="yes">yes</td></tr>
+          <tr><td><b>Add (side pool)</b></td><td>Separate gated pool, old routing untouched</td><td class="yes">yes</td><td class="num">$30–80</td><td class="no">custom</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid g2">
+      <div class="panel prose">
+        <h3>Already shown on this model</h3>
+        <ul>
+          <li>REAP at 20% (128 → 103 experts/layer) cut ~18% of memory; a 30% prune keeps 90.</li>
+          <li>A code-protecting 98-expert drop map matched the full model on HumanEval (96.95 vs 96.95).</li>
+          <li>Common advice: full fine-tuning breaks routing on this model; use LoRA and freeze the router.</li>
+        </ul>
+      </div>
+      <div class="panel prose">
+        <h3>What to look for</h3>
+        <ul>
+          <li>Specialisation: do some experts take most of their traffic from one corpus (companion chat vs code vs Primer)?</li>
+          <li>Dead weight: experts under 0.1/128 of traffic on all your workloads are prune candidates.</li>
+          <li>Layer shape: early and late layers usually route more evenly than middle ones; specialists cluster mid-stack.</li>
+          <li>Prune damage shows up first on long multi-turn chats and rare-language prompts, not on short benchmarks.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="panel stack"><h4>Experiments in this track</h4><div class="pchips" data-trackchips="X"></div></div>
+    <div class="panel"><h4>Sources</h4><ul class="srcs">
+      <li><a href="https://arxiv.org/abs/2510.13999">REAP: Router-weighted Expert Activation Pruning</a> · <a href="https://github.com/cerebras/reap">code</a></li>
+      <li><a href="https://huggingface.co/0xSero/Gemma-4-21B">0xSero Gemma-4-21B (20% REAP)</a> · <a href="https://huggingface.co/0xSero/Gemma-4-19B">19B (30%)</a></li>
+      <li><a href="https://huggingface.co/ManniX-ITA/gemma-4-A4B-98e-v7-coder-it">ManniX 98-expert drop-map prunes</a></li>
+      <li><a href="https://arxiv.org/abs/2407.01906">ESFT: expert-specialised fine-tuning</a></li>
+      <li><a href="https://icml.cc/virtual/2026/67405">LEGO: expert expansion for continual learning (ICML 2026)</a></li>
+      <li><a href="https://arxiv.org/abs/2605.17571">Stable Routing for MoE in class-incremental learning</a></li>
+    </ul></div>
+  </article>
+
+  <!-- Routing -->
+  <article class="track" id="tr-routing">
+    <figure>
+      <svg viewBox="0 0 860 250" role="img" aria-label="Router logits for one token across experts, showing how a per-expert bias raises or lowers individual experts relative to the top-8 cut line, and how masking removes an expert entirely.">
+        <text class="d-txt b" x="20" y="24">Router logits for one token (first 32 of 128 experts)</text>
+        <g id="rbars"></g>
+        <line class="d-accline" x1="40" y1="96" x2="840" y2="96" stroke-dasharray="6 4"/>
+        <text class="d-txt acc" x="842" y="92" text-anchor="end">top-8 cut line</text>
+        <text class="d-txt m" x="20" y="232">grey = routed out · accent = selected · ▲ bias pushed over the line · ✕ masked (logit −∞)</text>
+      </svg>
+      <figcaption>Routing edits move bars relative to the cut line. A bias vector shifts whole experts up or down for every token; router-only tuning learns new logits from data; top-k moves the line itself.</figcaption>
+    </figure>
+    <div class="panel tablewrap">
+      <table>
+        <thead><tr><th>Knob</th><th>Size</th><th>Training</th><th>Effect</th></tr></thead>
+        <tbody>
+          <tr><td><b>Top-k at runtime</b></td><td class="num">1 int</td><td class="no">none</td><td>8→6 faster with mild loss; 8→10 sometimes helps hard prompts. llama.cpp: override <code>expert_used_count</code>.</td></tr>
+          <tr><td><b>Per-expert bias</b></td><td class="num">30 × 128</td><td class="no">none / searched</td><td>Soft dial between mask and boost. Same mechanism as DeepSeek's aux-loss-free balancing bias.</td></tr>
+          <tr><td><b>Mask</b></td><td class="num">bitmask</td><td class="no">none</td><td>Behaviour steering: find experts correlated with a behaviour on contrastive prompts, then switch them off.</td></tr>
+          <tr><td><b>Router-only tuning</b></td><td class="num">~0.1% params</td><td class="yes">yes</td><td>Re-learns which existing experts carry a domain. Cheap and reversible (swap router weights back).</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid g2">
+      <div class="panel prose">
+        <h3>What to look for</h3>
+        <ul>
+          <li>Does a bias found on one corpus generalise to held-out prompts from the same domain, or does it overfit?</li>
+          <li>Load balance after edits: if a handful of experts take most of the traffic, quality usually collapses on long outputs.</li>
+          <li>Top-k sensitivity per layer: some layers may tolerate k=4; a per-layer k is a free speed win in a custom engine.</li>
+        </ul>
+      </div>
+      <div class="panel prose">
+        <h3>Why routing first</h3>
+        <p>Every routing edit is cheap to try and easy to undo, and it tells you how much behaviour already sits in the existing experts before you pay to add new ones. If router-only tuning gets most of a domain gain, adding experts is not worth it.</p>
+      </div>
+    </div>
+    <div class="panel stack"><h4>Experiments in this track</h4><div class="pchips" data-trackchips="R"></div></div>
+  </article>
+
+  <!-- Attention -->
+  <article class="track" id="tr-attention">
+    <figure>
+      <svg viewBox="0 0 860 300" role="img" aria-label="The 30 decoder layers as a strip of local sliding-window layers and global full-attention layers, with the last layer always global. Below, the local layers see a 1,024-token window while global layers see the whole context.">
+        <text class="d-txt b" x="20" y="24">30 decoder layers · local (sliding 1,024) vs global</text>
+        <g id="lstrip"></g>
+        <text class="d-txt m" x="20" y="100">Assumed 5 local : 1 global with the last layer global. E00 reads the real pattern from <tspan class="mono">layer_types</tspan>.</text>
+        <!-- local window -->
+        <text class="d-txt b" x="20" y="140">Local layer</text>
+        <rect class="d-soft" x="20" y="152" width="380" height="18" rx="3"/>
+        <rect class="d-acc" x="290" y="152" width="100" height="18" rx="3"/>
+        <circle class="d-accfill" cx="394" cy="161" r="4"/>
+        <text class="d-txt m" x="20" y="190">attends to the last 1,024 tokens only</text>
+        <text class="d-txt m" x="20" y="207">KV cache bounded · 16 KV heads × 256 dims</text>
+        <!-- global -->
+        <text class="d-txt b" x="450" y="140">Global layer</text>
+        <rect class="d-acc" x="450" y="152" width="380" height="18" rx="3"/>
+        <circle class="d-accfill" cx="824" cy="161" r="4"/>
+        <text class="d-txt m" x="450" y="190">attends to the whole context (up to 256K)</text>
+        <text class="d-txt m" x="450" y="207">4 KV heads × 512 dims · K = V · p-RoPE</text>
+        <text class="d-txt acc" x="450" y="232">← the only O(n²) part: sparse indexer and long-context tuning target these</text>
+        <text class="d-txt m" x="20" y="270">Head ablations and PASTA steering act on heads in both kinds of layer. Attention-only LoRA touches q/k/v/o everywhere.</text>
+      </svg>
+      <figcaption>Gemma 4 is already a hybrid: most layers are cheap local ones and a few global layers carry long-range recall. The 26B A4B's weak spot is long-context recall (MRCR v2 at 128K: 44.1% vs 66.4% for the 31B), which points at the global layers.</figcaption>
+    </figure>
+    <div class="panel tablewrap">
+      <table>
+        <thead><tr><th>Edit</th><th>Training</th><th>Cost</th><th>Stock runtime</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td><b>Window size / RoPE / logit scaling</b></td><td class="no">none</td><td class="num">free</td><td class="yes">yes</td><td>Shrinking the window below 1,024 degrades fast; widening sometimes helps mid-range recall.</td></tr>
+          <tr><td><b>KV cache quant / eviction</b></td><td class="no">none</td><td class="num">free</td><td class="yes">quant yes</td><td>Only global layers matter; 8-bit KV is near free.</td></tr>
+          <tr><td><b>Head ablation map</b></td><td class="no">none</td><td class="num">$5–15</td><td>n/a</td><td>Finds retrieval and instruction heads. Don't prune those.</td></tr>
+          <tr><td><b>PASTA steering</b></td><td class="no">none</td><td class="num">free</td><td class="no">custom</td><td>Upweight attention to marked spans (persona, lesson state) in chosen heads.</td></tr>
+          <tr><td><b>Attention-only LoRA</b></td><td class="yes">yes</td><td class="num">$20–40</td><td class="yes">yes</td><td>Shifts how context is used; leaves stored knowledge mostly alone.</td></tr>
+          <tr><td><b>Global-layers long-ctx tuning</b></td><td class="yes">yes</td><td class="num">$50–100</td><td class="yes">yes</td><td>Targets the MRCR gap. Memory-bound (long sequences), not FLOP-bound.</td></tr>
+          <tr><td><b>DSA-style sparse global</b></td><td class="yes">yes</td><td class="num">$100+</td><td class="no">custom</td><td>Train a lightning indexer to imitate dense scores (~2B tokens in DeepSeek's warm-up), then attend to top-k keys.</td></tr>
+          <tr><td><b>MLA conversion</b></td><td class="yes">yes</td><td class="num">$50+</td><td class="no">custom</td><td>Smaller payoff here: global KV is already lean (K=V, 4 heads).</td></tr>
+          <tr><td><b>Linearise</b></td><td class="yes">yes</td><td class="num">—</td><td class="no">custom</td><td>Poor fit: local layers are already cheap, and globals exist for exact recall.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid g2">
+      <div class="panel prose">
+        <h3>What to look for</h3>
+        <ul>
+          <li>A small set of heads whose ablation kills needle retrieval while barely moving perplexity: those are retrieval heads.</li>
+          <li>Heads that track the system prompt across long chats: steering candidates for companion persona drift.</li>
+          <li>Whether MRCR failures are positional (lost in the middle) or interference (wrong needle). That decides RoPE fix vs tuning.</li>
+        </ul>
+      </div>
+      <div class="panel prose">
+        <h3>Pairing with the other tracks</h3>
+        <p>Attention-only LoRA edits behaviour; Engram and expert edits add knowledge. Running them together keeps the two kinds of change separate, so each can be evaluated and rolled back on its own.</p>
+      </div>
+    </div>
+    <div class="panel stack"><h4>Experiments in this track</h4><div class="pchips" data-trackchips="A"></div></div>
+    <div class="panel"><h4>Sources</h4><ul class="srcs">
+      <li><a href="https://sebastianraschka.com/blog/2026/gemma-4-release-notes.html">Raschka: Gemma 4 architecture notes</a></li>
+      <li><a href="https://kaitchup.substack.com/p/gemma-4-31b-and-26b-a4b-architecture">Kaitchup: 31B / 26B A4B architecture and memory</a></li>
+      <li><a href="https://arxiv.org/abs/2404.15574">Retrieval heads</a> · <a href="https://arxiv.org/abs/2311.02262">PASTA attention steering</a></li>
+      <li><a href="https://arxiv.org/abs/2502.14837">MHA2MLA conversion</a> · <a href="https://arxiv.org/abs/2410.10254">LoLCATs linearisation</a></li>
+      <li><a href="https://github.com/deepseek-ai/DeepSeek-V3.2-Exp">DeepSeek V3.2 sparse attention (DSA)</a></li>
+    </ul></div>
+  </article>
+
+  <!-- Engram -->
+  <article class="track" id="tr-engram">
+    <figure>
+      <svg viewBox="0 0 860 280" role="img" aria-label="Engram data flow: the last few token ids are normalised and hashed into rows of large tables in host RAM, prefetched before the layer runs; the retrieved vectors are projected and gated by the hidden state, then added to the residual stream at early layers.">
+        <defs>
+          <marker id="ar4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+          <marker id="ar4a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker>
+        </defs>
+        <text class="d-txt mono" x="20" y="60">tᵢ₋₂ tᵢ₋₁ tᵢ</text>
+        <text class="d-txt m" x="20" y="78">token ids</text>
+        <line class="d-line" x1="110" y1="56" x2="140" y2="56" marker-end="url(#ar4)"/>
+        <rect class="d-box" x="142" y="32" width="120" height="48" rx="6"/>
+        <text class="d-txt" x="202" y="53" text-anchor="middle">normalise</text>
+        <text class="d-txt m" x="202" y="70" text-anchor="middle">NFKC + lower</text>
+        <line class="d-line" x1="262" y1="56" x2="292" y2="56" marker-end="url(#ar4)"/>
+        <rect class="d-box" x="294" y="32" width="140" height="48" rx="6"/>
+        <text class="d-txt" x="364" y="53" text-anchor="middle">hash heads</text>
+        <text class="d-txt m" x="364" y="70" text-anchor="middle">2-gram, 3-gram × K</text>
+        <line class="d-accline" x1="434" y1="56" x2="474" y2="56" marker-end="url(#ar4a)"/>
+        <rect class="d-acc" x="476" y="20" width="170" height="74" rx="6"/>
+        <text class="d-txt b acc" x="561" y="44" text-anchor="middle">embedding tables</text>
+        <text class="d-txt" x="561" y="62" text-anchor="middle">1–4B params</text>
+        <text class="d-txt m" x="561" y="80" text-anchor="middle">host RAM, int8/fp8</text>
+        <text class="d-txt acc" x="561" y="114" text-anchor="middle">prefetched: rows known from ids before the layer runs</text>
+        <line class="d-line" x1="646" y1="56" x2="686" y2="56" marker-end="url(#ar4)"/>
+        <rect class="d-box" x="688" y="32" width="150" height="48" rx="6"/>
+        <text class="d-txt" x="763" y="53" text-anchor="middle">concat → W_proj</text>
+        <text class="d-txt m" x="763" y="70" text-anchor="middle">→ d_model</text>
+        <!-- gate -->
+        <line class="d-line" x1="763" y1="80" x2="763" y2="150" marker-end="url(#ar4)"/>
+        <rect class="d-acc" x="688" y="152" width="150" height="48" rx="6"/>
+        <text class="d-txt b" x="763" y="173" text-anchor="middle">gate σ(h · k)</text>
+        <text class="d-txt m" x="763" y="190" text-anchor="middle">init ≈ 0 → no-op</text>
+        <!-- residual stream -->
+        <line class="d-line" x1="20" y1="236" x2="840" y2="236" marker-end="url(#ar4)"/>
+        <text class="d-txt m" x="20" y="226">residual stream through the 30 layers</text>
+        <line class="d-line" x1="600" y1="236" x2="686" y2="186" marker-end="url(#ar4)"/>
+        <text class="d-txt m" x="560" y="214">h queries the gate</text>
+        <line class="d-accline" x1="763" y1="200" x2="763" y2="230" marker-end="url(#ar4a)"/>
+        <text class="d-txt acc" x="778" y="222">+ at layer 2 and ~8</text>
+        <text class="d-txt m" x="20" y="266">Backbone frozen; only tables, projection and gate train. Gradients still flow back through every layer above the injection point.</text>
+      </svg>
+      <figcaption>A retrofit gives the memory capacity but probably not the paper's reasoning gains, which came from a backbone trained alongside the table. Expect it to act like a large, sparse knowledge adapter. It performed best paired with LoRA.</figcaption>
+    </figure>
+    <div class="grid g2">
+      <div class="panel prose">
+        <h3>Cost on 26B A4B (estimates)</h3>
+        <ul>
+          <li>~4N FLOPs/token with a frozen backbone → ~1.5e10 active. H100 ~12–20k tok/s → 1B tokens in 15–25 GPU-hours, ~$40–70.</li>
+          <li>Table plus fp32 Adam state in host RAM: ~28 GB for a 2B table. Sparse Adam or Adagrad for the rows.</li>
+          <li>Memory Grafting alternative: fill values with one offline forward pass over frequent n-grams, then train only gate and projection.</li>
+        </ul>
+      </div>
+      <div class="panel prose">
+        <h3>Gemma-specific gotchas</h3>
+        <ul>
+          <li>√d embedding scaling plus sandwich RMSNorm gives a large residual: gate starts near zero, check projection scale.</li>
+          <li>Hook only the text decoder; the checkpoint includes a vision tower.</li>
+          <li>262K vocab: tokenizer compression matters more than in the paper. Build the mapping once offline.</li>
+          <li>Train on chat-formatted data or the base checkpoint, or chat behaviour drifts.</li>
+          <li>RTX 2060 has no bf16: keep tables in fp16/fp32 for local pipeline tests.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="panel stack"><h4>Experiments in this track</h4><div class="pchips" data-trackchips="G"></div></div>
+    <div class="panel"><h4>Sources</h4><ul class="srcs">
+      <li><a href="https://arxiv.org/abs/2601.07372">Engram: Conditional Memory via Scalable Lookup (DeepSeek)</a> · <a href="https://github.com/deepseek-ai/Engram">code</a></li>
+      <li><a href="https://github.com/QingGo/engram-peft">engram-peft (unofficial retrofit, PEFT-style API)</a></li>
+      <li><a href="https://arxiv.org/abs/2605.20948">Memory Grafting: offline conditional memory</a></li>
+      <li><a href="https://arxiv.org/abs/2604.05248">Improving Sparse Memory Finetuning (retrofit pipeline)</a></li>
+    </ul></div>
+  </article>
+</section>
+
+<!-- ============ EXPERIMENTS ============ -->
+<section class="view" id="v-experiments">
+  <div class="row" style="justify-content:space-between">
+    <h2>Experiments</h2>
+    <span class="small muted" id="exp-count"></span>
+  </div>
+  <div class="panel filters" role="search">
+    <label for="f-q">Search<input type="search" id="f-q" placeholder="id, title, notes"></label>
+    <label for="f-track">Track<select id="f-track"><option value="all">All tracks</option></select></label>
+    <label for="f-status">Status<select id="f-status"><option value="all">Any status</option></select></label>
+    <label for="f-where">Runs on<select id="f-where"><option value="all">Anywhere</option><option value="local">beast (local)</option><option value="runpod">RunPod</option><option value="both">Both</option></select></label>
+    <label for="f-tag">Marked<select id="f-tag"><option value="all">Any</option></select></label>
+    <button class="btn" id="f-reset" type="button">Clear filters</button>
+  </div>
+  <div class="cards" id="exp-list"></div>
+  <div class="panel">
+    <details class="newexp" id="newexp">
+      <summary>+ Add an experiment</summary>
+      <form class="form" id="newexp-form">
+        <label for="ne-id">Id (e.g. X08)<input type="text" id="ne-id" required pattern="[A-Za-z0-9_-]+"></label>
+        <label for="ne-track">Track<select id="ne-track"></select></label>
+        <label for="ne-where">Runs on<select id="ne-where"><option value="local">beast (local)</option><option value="runpod">RunPod</option><option value="both">Both</option></select></label>
+        <label for="ne-cost">Cost / time<input type="text" id="ne-cost" placeholder="$10, 2h on L40S"></label>
+        <label class="full" for="ne-title">Title<input type="text" id="ne-title" required></label>
+        <label class="full" for="ne-summary">One-line summary<input type="text" id="ne-summary"></label>
+        <label class="full" for="ne-steps">Steps (one per line)<textarea id="ne-steps"></textarea></label>
+        <label class="full" for="ne-look">What to look for (one per line)<textarea id="ne-look"></textarea></label>
+        <label class="full" for="ne-cmd">Command<textarea id="ne-cmd" class="mono"></textarea></label>
+        <div class="full row"><button class="btn primary" type="submit">Add experiment</button><span class="saved" id="ne-msg"></span></div>
+      </form>
+    </details>
+  </div>
+</section>
+
+<!-- ============ FEED ============ -->
+<section class="view" id="v-feed">
+  <div class="stack">
+    <h2>Ideas &amp; feed</h2>
+    <p class="lede">Papers, models, repos and follow-ups found by the research sweep every second day, plus your own ideas. Keep what matters, dismiss the rest, promote anything worth running into an experiment.</p>
+  </div>
+  <div class="panel filters">
+    <label for="ff-state">Show<select id="ff-state"><option value="active">New + kept</option><option value="new">New only</option><option value="kept">Kept</option><option value="promoted">Promoted</option><option value="dismissed">Dismissed</option><option value="all">Everything</option></select></label>
+    <label for="ff-track">Track<select id="ff-track"><option value="all">All tracks</option></select></label>
+  </div>
+  <div class="stack" id="feed-list"></div>
+  <div class="panel">
+    <details class="newexp">
+      <summary>+ Add an idea</summary>
+      <form class="form" id="idea-form">
+        <label class="full" for="id-title">Idea<input type="text" id="id-title" required></label>
+        <label for="id-track">Track<select id="id-track"></select></label>
+        <label for="id-url">Link (optional)<input type="text" id="id-url"></label>
+        <label class="full" for="id-sum">Details<textarea id="id-sum"></textarea></label>
+        <div class="full row"><button class="btn primary" type="submit">Add idea</button><span class="saved" id="id-msg"></span></div>
+      </form>
+    </details>
+  </div>
+</section>
+
+<!-- ============ RUNBOOK ============ -->
+<section class="view" id="v-runbook">
+  <div class="stack">
+    <h2>Runbook</h2>
+    <p class="lede">How a run happens, end to end. Prototype on beast, rent only for the real pass, log everything back here.</p>
+  </div>
+  <div class="grid g2">
+    <div class="panel stack">
+      <h3>beast · RTX 2060 12 GB · 32 GB RAM</h3>
+      <ol class="run">
+        <li><b>Get the repo</b><div class="cmdwrap"><div class="cmd">cd D:\Files\Projects\Gemma4-Research
+git pull</div><button class="btn small copy" type="button">Copy</button></div></li>
+        <li><b>Python env</b><div class="cmdwrap"><div class="cmd">python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt</div><button class="btn small copy" type="button">Copy</button></div></li>
+        <li><b>E00 · architecture from config (no weights)</b><div class="cmdwrap"><div class="cmd">python scripts/inspect_model.py --model google/gemma-4-26B-A4B-it</div><button class="btn small copy" type="button">Copy</button></div></li>
+        <li><b>Pipeline test on a random 2-layer model</b><div class="cmdwrap"><div class="cmd">python scripts/profile_experts.py --tiny --out results/X01-tiny</div><button class="btn small copy" type="button">Copy</button></div></li>
+        <li><b>Real inference: experts on CPU, rest on GPU</b><div class="cmdwrap"><div class="cmd">hf download unsloth/gemma-4-26B-A4B-it-GGUF --include "*Q4_K_M*" --local-dir models/gemma4-26b-a4b
+llama-server -m models/gemma4-26b-a4b/&lt;file&gt;.gguf -ngl 99 -ot ".ffn_.*_exps.=CPU" -c 16384</div><button class="btn small copy" type="button">Copy</button></div></li>
+      </ol>
+      <div class="note">No bf16 on Turing and no FlashAttention 2. Anything that loads 26B A4B in PyTorch (~50 GB bf16) goes to RunPod.</div>
+    </div>
+    <div class="panel stack">
+      <h3>RunPod</h3>
+      <ol class="run">
+        <li><b>Network volume once</b> 120+ GB in one region; the model downloads to it a single time.</li>
+        <li><b>Launch a pod</b> PyTorch template, GPU from the experiment card, volume at <code>/workspace</code>, env <code>HF_TOKEN</code> and <code>GH_TOKEN</code>.</li>
+        <li><b>Bootstrap</b><div class="cmdwrap"><div class="cmd">bash /workspace/gemma4-research/runpod/bootstrap.sh</div><button class="btn small copy" type="button">Copy</button></div></li>
+        <li><b>Run the card's command</b>, outputs to <code>results/&lt;id&gt;/</code>.</li>
+        <li><b>Push and stop</b><div class="cmdwrap"><div class="cmd">git add results/ &amp;&amp; git commit -m "results: X01" &amp;&amp; git push</div><button class="btn small copy" type="button">Copy</button></div>Then stop the pod. Billing is per second.</li>
+        <li><b>Close the loop</b>: log line, status and verdict on the card here.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="panel tablewrap">
+    <h3 style="margin-bottom:8px">GPU menu (Community Cloud, Nov 2026; check before launching)</h3>
+    <table>
+      <thead><tr><th>GPU</th><th>VRAM</th><th>~$/hr</th><th>26B A4B fits as</th><th>Use for</th></tr></thead>
+      <tbody>
+        <tr><td>RTX A6000</td><td class="num">48 GB</td><td class="num">0.33</td><td>4-bit</td><td>Profiling, masking and bias sweeps, small LoRA</td></tr>
+        <tr><td>L40S</td><td class="num">48 GB</td><td class="num">0.79</td><td>4-bit, fp16 tight</td><td>Head ablations, PASTA tests</td></tr>
+        <tr><td>A100 80GB</td><td class="num">80 GB</td><td class="num">1.19–1.39</td><td>bf16</td><td>Exact-weight profiling, router-only tuning</td></tr>
+        <tr><td>H100 80GB</td><td class="num">80 GB</td><td class="num">1.99–2.69</td><td>bf16</td><td>ESFT, attention LoRA, Engram, long-context tuning</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="grid g3">
+    <div class="panel prose"><h3>Gate to RunPod</h3><p>The script ran end to end on the tiny model, outputs land in <code>results/&lt;id&gt;/</code>, and the card says what result would change the plan.</p></div>
+    <div class="panel prose"><h3>Gate to training</h3><p>A forward-only experiment showed a signal: specialised experts, steerable heads, or a gap a knob almost closed.</p></div>
+    <div class="panel prose"><h3>Gate to custom kernels</h3><p>The edit wins on held-out prompts and needs a non-standard forward. Then it moves into kairos-engine (track K).</p></div>
+  </div>
+  <div class="panel prose">
+    <h3>The loop</h3>
+    <p>Pick a queued card → run it → push results → mark status and verdict, write notes → the sweep reads the dashboard and the repo every second day, then adds papers, follow-ups and suggestions to the feed and a digest to <code>research/journal/</code>.</p>
+  </div>
+</section>
+
+<!-- ============ LOG ============ -->
+<section class="view" id="v-log">
+  <div class="stack">
+    <h2>Log</h2>
+    <p class="lede">Everything that happened, newest first: runs, findings, decisions, sweep summaries.</p>
+  </div>
+  <form class="panel form" id="log-form">
+    <label class="full" for="lg-text">Entry<input type="text" id="lg-text" required placeholder="Ran X01 on A6000, 3 corpora, specialists cluster in layers 10–20"></label>
+    <label for="lg-exp">Experiment (optional)<select id="lg-exp"><option value="">—</option></select></label>
+    <div class="row" style="align-items:end"><button class="btn primary" type="submit">Add to log</button><span class="saved" id="lg-msg"></span></div>
+  </form>
+  <div class="panel" id="log-list"></div>
+</section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+"use strict";
+const TRACKS = {E:"Foundations", X:"Experts", R:"Routing", A:"Attention", G:"Engram", K:"Kairos integration"};
+const STATUSES = ["idea","queued","running","done","parked"];
+const TAGS = [["promising","Promising"],["interesting","Interesting"],["dead-end","Dead end"],["blocked","Blocked"]];
+const PHASES = [
+  {n:0, name:"Map the model", desc:"Read the architecture, run it on beast, build calibration sets, profile experts and heads.", gate:"Gate: we know which experts and heads matter for our workloads."},
+  {n:1, name:"Knobs, no training", desc:"Top-k, bias, masks, prunes, steering, KV policy. All reversible.", gate:"Gate: a knob moves a metric we care about on held-out prompts."},
+  {n:2, name:"Light training", desc:"Router-only tuning, ESFT, attention-only LoRA, Engram pipeline on a small model.", gate:"Gate: training beats the best knob by a clear margin."},
+  {n:3, name:"Structural", desc:"New expert pools, sparse global attention, Engram on 26B, kernels in kairos-engine.", gate:"Gate: worth the custom inference path."}
+];
+
+const S = {exps:[], feed:[], log:[], meta:null, open:new Set(), db:null, state:"loading", fresh:{e:false,f:false,l:false}, pendingRender:false};
+const $ = (s,r=document)=>r.querySelector(s);
+const $$ = (s,r=document)=>Array.from(r.querySelectorAll(s));
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmtDate = ts => { if(!ts) return ""; const d = new Date(ts); if(isNaN(d)) return esc(ts); return d.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}); };
+const fmtTime = ts => { if(!ts) return ""; const d = new Date(ts); if(isNaN(d)) return esc(ts); return d.toLocaleString(undefined,{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}); };
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("on"); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove("on"),2200); }
+const safeUrl = u => { try{ const x=new URL(u); return (x.protocol==="https:"||x.protocol==="http:")? x.href : ""; }catch(e){ return ""; } };
+
+/* ---------- writes: one at a time per document ---------- */
+const chains = new Map();
+function write(path, fn){
+  if(!S.db){ toast("Not connected: changes can't be saved right now"); return Promise.resolve(false); }
+  const prev = chains.get(path) || Promise.resolve();
+  const next = prev.then(async ()=>{
+    try{ await fn(S.db.doc(path)); return true; }
+    catch(e){
+      if(e && e.code==="unavailable"){ await new Promise(r=>setTimeout(r, 400+Math.random()*600)); try{ await fn(S.db.doc(path)); return true; }catch(e2){ e=e2; } }
+      toast(e && e.code==="invalid_argument" ? "You don't have edit access to this page" : "Couldn't save: " + (e && e.code || "error"));
+      return false;
+    }
+  });
+  chains.set(path, next.catch(()=>{}));
+  return next;
+}
+const upd = (path, data) => write(path, ref => ref.update(Object.assign({}, data, {updatedAt:new Date().toISOString()})));
+const put = (path, data) => write(path, ref => ref.set(data));
+
+/* ---------- routing ---------- */
+const VIEWS = ["overview","tracks","experiments","feed","runbook","log"];
+function show(view){
+  if(!VIEWS.includes(view)) view = "overview";
+  $$(".view").forEach(v=>v.classList.toggle("on", v.id==="v-"+view));
+  $$(".tab").forEach(t=>{ if(t.dataset.view===view) t.setAttribute("aria-current","page"); else t.removeAttribute("aria-current"); });
+}
+function route(){ show((location.hash||"").slice(1) || "overview"); }
+$$(".tab").forEach(t=>t.addEventListener("click",()=>{ location.hash = t.dataset.view; }));
+window.addEventListener("hashchange", route);
+
+function openExp(id){
+  S.open.add(id);
+  location.hash = "experiments";
+  renderExperiments(true);
+  requestAnimationFrame(()=>{ const el=document.getElementById("card-"+id); if(el){ el.scrollIntoView({behavior:"smooth",block:"start"}); } });
+}
+
+/* ---------- explainer subnav ---------- */
+$$(".subnav button").forEach(b=>b.addEventListener("click",()=>{
+  $$(".subnav button").forEach(x=>x.setAttribute("aria-pressed", x===b?"true":"false"));
+  $$("article.track").forEach(a=>a.classList.toggle("on", a.id==="tr-"+b.dataset.tr));
+}));
+
+/* ---------- static diagram parts ---------- */
+(function drawGrid(){
+  const g = $("#egrid"); const NS="http://www.w3.org/2000/svg";
+  const picked = new Set([3,17,22,40,58,71,93,110]); const cut = new Set([9,45,77,101,126]);
+  for(let i=0;i<128;i++){
+    const c = i%16, r = Math.floor(i/16);
+    const rect = document.createElementNS(NS,"rect");
+    rect.setAttribute("x", 358 + c*10.5); rect.setAttribute("y", 40 + r*10.5);
+    rect.setAttribute("width", 8); rect.setAttribute("height", 8); rect.setAttribute("rx", 1.5);
+    rect.setAttribute("class", "d-cell" + (picked.has(i)?" on":"") + (cut.has(i)?" cut":""));
+    g.appendChild(rect);
+  }
+})();
+(function drawBars(){
+  const g = $("#rbars"); const NS="http://www.w3.org/2000/svg";
+  const vals=[.22,.35,.81,.18,.44,.9,.3,.12,.62,.27,.74,.2,.55,.38,.15,.86,.33,.41,.25,.69,.19,.58,.29,.95,.36,.14,.48,.77,.23,.31,.66,.21];
+  const sorted=[...vals].sort((a,b)=>b-a); const cutv=sorted[7];
+  const masked=new Set([15]); const biased=new Set([12]);
+  vals.forEach((v,i)=>{
+    let val=v; if(biased.has(i)) val = cutv+0.06;
+    const x = 40 + i*25, h = Math.round(val*130), y = 196 - h;
+    const rect=document.createElementNS(NS,"rect");
+    rect.setAttribute("x",x); rect.setAttribute("y",y); rect.setAttribute("width",16); rect.setAttribute("height",h); rect.setAttribute("rx",2);
+    const sel = !masked.has(i) && (val>=cutv);
+    rect.setAttribute("class", masked.has(i) ? "d-cell cut" : (sel ? "d-cell on" : "d-cell"));
+    g.appendChild(rect);
+    if(masked.has(i)){ const t=document.createElementNS(NS,"text"); t.setAttribute("x",x+8); t.setAttribute("y",y-4); t.setAttribute("text-anchor","middle"); t.setAttribute("class","d-txt bad b"); t.textContent="✕"; g.appendChild(t); }
+    if(biased.has(i)){ const t=document.createElementNS(NS,"text"); t.setAttribute("x",x+8); t.setAttribute("y",y-4); t.setAttribute("text-anchor","middle"); t.setAttribute("class","d-txt acc b"); t.textContent="▲"; g.appendChild(t); }
+  });
+  const base=document.createElementNS(NS,"line"); base.setAttribute("x1",36); base.setAttribute("x2",840); base.setAttribute("y1",196); base.setAttribute("y2",196); base.setAttribute("class","d-line"); g.appendChild(base);
+  // cut line position from value
+  const cutY = 196 - Math.round(cutv*130) + 1;
+  const line = $("#tr-routing svg line.d-accline"); line.setAttribute("y1",cutY); line.setAttribute("y2",cutY);
+  const lbl = line.nextElementSibling; lbl.setAttribute("y", cutY-6);
+})();
+(function drawStrip(){
+  const g=$("#lstrip"); const NS="http://www.w3.org/2000/svg";
+  for(let i=0;i<30;i++){
+    const glob = (i%6===5);
+    const x = 20 + i*27.3;
+    const r=document.createElementNS(NS,"rect");
+    r.setAttribute("x",x); r.setAttribute("y",40); r.setAttribute("width",23); r.setAttribute("height",30); r.setAttribute("rx",3);
+    r.setAttribute("class", glob ? "d-cell on" : "d-cell"); g.appendChild(r);
+    const t=document.createElementNS(NS,"text"); t.setAttribute("x",x+11.5); t.setAttribute("y",84); t.setAttribute("text-anchor","middle"); t.setAttribute("class","d-txt mono m"); t.textContent=i; g.appendChild(t);
+  }
+  const t=document.createElementNS(NS,"text"); t.setAttribute("x",20+29*27.3+11.5); t.setAttribute("y",34); t.setAttribute("text-anchor","middle"); t.setAttribute("class","d-txt acc"); t.textContent="global"; g.appendChild(t);
+})();
+
+/* ---------- filters + selects ---------- */
+function fillSelect(sel, pairs, keepFirst=true){ const first = keepFirst ? sel.options[0]?.outerHTML || "" : ""; sel.innerHTML = first + pairs.map(([v,l])=>`<option value="${esc(v)}">${esc(l)}</option>`).join(""); }
+fillSelect($("#f-track"), Object.entries(TRACKS).map(([k,v])=>[k,`${k} · ${v}`]));
+fillSelect($("#ff-track"), Object.entries(TRACKS).map(([k,v])=>[k,`${k} · ${v}`]));
+fillSelect($("#ne-track"), Object.entries(TRACKS).map(([k,v])=>[k,`${k} · ${v}`]), false);
+fillSelect($("#id-track"), Object.entries(TRACKS).map(([k,v])=>[k,`${k} · ${v}`]), false);
+fillSelect($("#f-status"), STATUSES.map(s=>[s,s]));
+fillSelect($("#f-tag"), TAGS.concat([["none","Not marked yet"]]));
+["f-q","f-track","f-status","f-where","f-tag"].forEach(id=>$("#"+id).addEventListener("input",()=>renderExperiments(true)));
+$("#f-reset").addEventListener("click",()=>{ $("#f-q").value=""; ["f-track","f-status","f-where","f-tag"].forEach(id=>$("#"+id).value="all"); renderExperiments(true); });
+["ff-state","ff-track"].forEach(id=>$("#"+id).addEventListener("input",renderFeed));
+
+/* ---------- render: overview ---------- */
+function expChip(e){
+  const tags = e.tags||[];
+  const cls = (tags.includes("promising")?" promising":"") + (tags.includes("dead-end")?" dead-end":"");
+  return `<button class="pchip${cls}" type="button" data-open="${esc(e.id)}" title="${esc(e.title)}"><i class="${esc(e.status||"idea")}"></i>${esc(e.id)}</button>`;
+}
+function miniExp(e){
+  return `<button class="mini-item" type="button" data-open="${esc(e.id)}"><span class="trk ${esc(e.track)}">${esc(e.id)}</span><span class="t">${esc(e.title)}</span><span class="st ${esc(e.status)}">${esc(e.status)}</span></button>`;
+}
+function renderOverview(){
+  const ex = S.exps;
+  const sc = Object.fromEntries(STATUSES.map(s=>[s,0])); const tc = Object.fromEntries(TAGS.map(([t])=>[t,0]));
+  ex.forEach(e=>{ sc[e.status||"idea"] = (sc[e.status||"idea"]||0)+1; (e.tags||[]).forEach(t=>{ if(t in tc) tc[t]++; }); });
+  $("#ov-status").innerHTML = STATUSES.map(s=>`<div class="count"><b>${sc[s]||0}</b><span>${s}</span></div>`).join("");
+  $("#ov-tags").innerHTML = TAGS.map(([t,l])=>`<div class="count ${t}"><b>${tc[t]}</b><span>${l}</span></div>`).join("");
+  const m = S.meta;
+  $("#ov-sweep").innerHTML = m && m.lastSweep ? `Last research sweep ${fmtDate(m.lastSweep)}${m.sweepSummary? " · "+esc(m.sweepSummary):""}${m.focus? `<br>Suggested focus: <b>${esc(m.focus)}</b>`:""}` : "The research sweep hasn't run yet. It runs every second day.";
+  const running = ex.filter(e=>e.status==="running");
+  const queued = ex.filter(e=>e.status==="queued").sort((a,b)=>(a.order||0)-(b.order||0));
+  const next = running.concat(queued).slice(0,7);
+  $("#ov-next").innerHTML = next.length ? next.map(miniExp).join("") : `<div class="empty">Nothing queued. Set a card's status to queued to line it up here.</div>`;
+  const prom = ex.filter(e=>(e.tags||[]).includes("promising"));
+  $("#ov-promising").innerHTML = prom.length ? prom.map(miniExp).join("") : `<div class="empty">Nothing marked promising yet. Use the verdict buttons on a card.</div>`;
+  const nf = S.feed.filter(f=>(f.state||"new")==="new").slice(0,6);
+  $("#ov-feed").innerHTML = nf.length ? nf.map(f=>`<button class="mini-item" type="button" data-goto="feed"><span class="kind">${esc(f.kind||"note")}</span><span class="t">${esc(f.title)}</span><span class="trk ${esc(f.track||"E")}">${esc(f.track||"·")}</span></button>`).join("") : `<div class="empty">No unread items.</div>`;
+  $("#ov-phases").innerHTML = PHASES.map(p=>{
+    const list = ex.filter(e=>Number(e.phase)===p.n).sort((a,b)=>(a.order||0)-(b.order||0));
+    return `<div class="phase"><h3>Phase ${p.n} · ${esc(p.name)}</h3><p>${esc(p.desc)}</p><div class="pchips">${list.map(expChip).join("") || '<span class="empty">No cards yet</span>'}</div><div class="gate">${esc(p.gate)}</div></div>`;
+  }).join("");
+  $$("[data-trackchips]").forEach(el=>{
+    const list = ex.filter(e=>e.track===el.dataset.trackchips).sort((a,b)=>(a.order||0)-(b.order||0));
+    el.innerHTML = list.map(expChip).join("") || '<span class="empty">No cards yet</span>';
+  });
+  $("#n-exp").textContent = ex.length || "";
+  const nNew = S.feed.filter(f=>(f.state||"new")==="new").length;
+  $("#n-feed").textContent = nNew ? nNew+" new" : "";
+}
+
+/* ---------- render: experiments ---------- */
+function filtered(){
+  const q = $("#f-q").value.trim().toLowerCase(), tr=$("#f-track").value, st=$("#f-status").value, wh=$("#f-where").value, tg=$("#f-tag").value;
+  return S.exps.filter(e=>{
+    if(tr!=="all" && e.track!==tr) return false;
+    if(st!=="all" && (e.status||"idea")!==st) return false;
+    if(wh!=="all" && e.where!==wh && !(wh!=="both" && e.where==="both")) return false;
+    const tags = e.tags||[];
+    if(tg==="none" && tags.length) return false;
+    if(tg!=="all" && tg!=="none" && !tags.includes(tg)) return false;
+    if(q && !(`${e.id} ${e.title} ${e.summary} ${e.notes||""}`.toLowerCase().includes(q))) return false;
+    return true;
+  }).sort((a,b)=>(a.phase-b.phase)||((a.order||0)-(b.order||0)));
+}
+const whereLabel = w => w==="local" ? "<b>beast</b>" : w==="runpod" ? "<b>RunPod</b>" : w==="both" ? "<b>beast → RunPod</b>" : "";
+function cardHTML(e){
+  const tags=e.tags||[]; const open = S.open.has(e.id);
+  const logs = S.log.filter(l=>l.exp===e.id).slice(0,20);
+  const rating = Number(e.rating||0);
+  return `<div class="card ${esc(e.track)}${open?" open":""}" id="card-${esc(e.id)}" data-id="${esc(e.id)}">
+    <button class="card-head" type="button" aria-expanded="${open}" data-toggle="${esc(e.id)}">
+      <span class="id">${esc(e.id)}</span>
+      <span class="title">${esc(e.title)}</span>
+      <span class="meta">${tags.map(t=>`<span class="tagstatic ${esc(t)}">${esc((TAGS.find(x=>x[0]===t)||[t,t])[1])}</span>`).join("")}<span class="st ${esc(e.status||"idea")}">${esc(e.status||"idea")}</span></span>
+      <span class="sum">${esc(e.summary||"")} <span class="where">· ${whereLabel(e.where)}${e.gpu? " · "+esc(e.gpu):""}${e.cost? " · "+esc(e.cost):""}</span></span>
+    </button>
+    <div class="card-body">
+      <div class="stack">
+        ${e.why? `<p>${esc(e.why)}</p>`:""}
+        ${(e.steps||[]).length? `<h4>Steps</h4><ol class="steps">${e.steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>`:""}
+        ${(e.lookFor||[]).length? `<h4>What to look for</h4><ul class="look">${e.lookFor.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>`:""}
+        ${e.cmd? `<h4>Command</h4><div class="cmdwrap"><div class="cmd">${esc(e.cmd)}</div><button class="btn small copy" type="button">Copy</button></div>`:""}
+        ${(e.deps||[]).length? `<p class="small muted">Needs: ${e.deps.map(d=>`<button class="pchip" type="button" data-open="${esc(d)}">${esc(d)}</button>`).join(" ")}</p>`:""}
+        ${e.refs? `<p class="small muted">Refs: ${esc(e.refs)}</p>`:""}
+      </div>
+      <div class="controls">
+        <div class="ctl"><span>Status</span><select data-f="status" aria-label="Status for ${esc(e.id)}">${STATUSES.map(s=>`<option ${s===(e.status||"idea")?"selected":""}>${s}</option>`).join("")}</select></div>
+        <div class="ctl"><span>Verdict</span><div class="row">${TAGS.map(([t,l])=>`<button class="tag ${t}" type="button" data-tag="${t}" aria-pressed="${tags.includes(t)}">${l}</button>`).join("")}</div></div>
+        <div class="ctl"><span>How interesting (1–5)</span><div class="stars">${[1,2,3,4,5].map(n=>`<button class="star${n<=rating?" on":""}" type="button" data-star="${n}" aria-label="${n} of 5">★</button>`).join("")}</div></div>
+        <div class="ctl"><span>Notes</span><textarea data-f="notes" aria-label="Notes for ${esc(e.id)}" placeholder="Findings, numbers, surprises, links to results/${esc(e.id)}/">${esc(e.notes||"")}</textarea><span class="saved" data-saved></span></div>
+        <div class="ctl"><span>Log for this experiment</span>
+          <form class="row" data-logform><input type="text" aria-label="New log entry for ${esc(e.id)}" placeholder="What happened" style="flex:1;min-width:160px"><button class="btn small" type="submit">Add</button></form>
+          <div class="elog">${logs.map(l=>`<div><time>${fmtTime(l.ts)}</time>${esc(l.text)}</div>`).join("") || '<span class="empty">No entries yet.</span>'}</div>
+        </div>
+        <dl class="kv">${e.updatedAt? `<dt>Updated</dt><dd>${fmtTime(e.updatedAt)}</dd>`:""}${e.source? `<dt>Source</dt><dd>${esc(e.source)}</dd>`:""}</dl>
+      </div>
+    </div>
+  </div>`;
+}
+function renderExperiments(force){
+  const list = $("#exp-list");
+  if(!force && list.contains(document.activeElement) && /TEXTAREA|INPUT/.test(document.activeElement.tagName)){ S.pendingRender = true; return; }
+  S.pendingRender = false;
+  const items = filtered();
+  $("#exp-count").textContent = `${items.length} of ${S.exps.length} shown`;
+  if(!S.exps.length){
+    list.innerHTML = `<div class="panel empty">${S.state==="loading"||S.state==="slow" ? "Loading experiments…" : S.db ? "No experiments yet. Add one below." : "Experiments live in this page's database, which isn't reachable in this view."}</div>`;
+  } else {
+    list.innerHTML = items.map(cardHTML).join("") || `<div class="panel empty">No experiments match these filters.</div>`;
+  }
+  const sel = $("#lg-exp"); const cur = sel.value;
+  sel.innerHTML = `<option value="">—</option>` + S.exps.slice().sort((a,b)=>a.id.localeCompare(b.id)).map(e=>`<option value="${esc(e.id)}">${esc(e.id)} · ${esc(e.title)}</option>`).join("");
+  sel.value = cur;
+}
+document.addEventListener("focusout", ()=>{ setTimeout(()=>{ if(S.pendingRender && !( $("#exp-list").contains(document.activeElement) && /TEXTAREA|INPUT/.test(document.activeElement.tagName))) renderExperiments(true); }, 50); });
+
+/* card interactions (delegated) */
+$("#exp-list").addEventListener("click", ev=>{
+  const tg = ev.target.closest("[data-toggle]");
+  if(tg){ const id=tg.dataset.toggle; if(S.open.has(id)) S.open.delete(id); else S.open.add(id); const card=document.getElementById("card-"+id); card.classList.toggle("open"); tg.setAttribute("aria-expanded", card.classList.contains("open")); return; }
+  const card = ev.target.closest(".card"); if(!card) return; const id = card.dataset.id; const e = S.exps.find(x=>x.id===id); if(!e) return;
+  const tagBtn = ev.target.closest("[data-tag]");
+  if(tagBtn){ const t=tagBtn.dataset.tag; const tags=new Set(e.tags||[]); if(tags.has(t)) tags.delete(t); else { tags.add(t); if(t==="promising") tags.delete("dead-end"); if(t==="dead-end") tags.delete("promising"); } upd("experiments/"+id,{tags:[...tags]}); return; }
+  const star = ev.target.closest("[data-star]");
+  if(star){ const n=Number(star.dataset.star); upd("experiments/"+id,{rating: n===Number(e.rating)? 0 : n}); return; }
+});
+$("#exp-list").addEventListener("change", ev=>{
+  const f = ev.target.dataset.f; if(f!=="status") return;
+  const id = ev.target.closest(".card").dataset.id; const val = ev.target.value;
+  upd("experiments/"+id,{status:val}).then(ok=>{ if(ok) addLog(`Status → ${val}`, id, true); });
+});
+$("#exp-list").addEventListener("focusout", ev=>{
+  if(ev.target.dataset.f!=="notes") return;
+  const card = ev.target.closest(".card"); const id = card.dataset.id; const e = S.exps.find(x=>x.id===id);
+  const val = ev.target.value; if(e && (e.notes||"")===val) return;
+  const flag = card.querySelector("[data-saved]");
+  upd("experiments/"+id,{notes:val}).then(ok=>{ if(flag && ok){ flag.textContent="Saved"; setTimeout(()=>flag.textContent="",1500);} });
+});
+$("#exp-list").addEventListener("submit", ev=>{
+  if(!ev.target.matches("[data-logform]")) return; ev.preventDefault();
+  const inp = ev.target.querySelector("input"); const txt = inp.value.trim(); if(!txt) return;
+  const id = ev.target.closest(".card").dataset.id; addLog(txt, id).then(ok=>{ if(ok) inp.value=""; });
+});
+
+/* global: open chips, copy buttons, goto */
+document.addEventListener("click", ev=>{
+  const o = ev.target.closest("[data-open]"); if(o){ openExp(o.dataset.open); return; }
+  const g = ev.target.closest("[data-goto]"); if(g){ location.hash = g.dataset.goto; return; }
+  const c = ev.target.closest(".copy"); if(c){ const txt = c.previousElementSibling.textContent; navigator.clipboard.writeText(txt).then(()=>toast("Copied")).catch(()=>toast("Copy blocked here: select the text instead")); }
+});
+
+/* new experiment */
+$("#newexp-form").addEventListener("submit", async ev=>{
+  ev.preventDefault();
+  const id = $("#ne-id").value.trim(); if(!id) return;
+  if(S.exps.some(e=>e.id===id)){ $("#ne-msg").textContent = "That id exists already"; return; }
+  const lines = s => s.split("\n").map(x=>x.trim()).filter(Boolean);
+  const track = $("#ne-track").value;
+  const maxOrder = Math.max(0, ...S.exps.map(e=>e.order||0));
+  const ok = await put("experiments/"+id, {id, track, phase: 1, title: $("#ne-title").value.trim(), summary: $("#ne-summary").value.trim(), where: $("#ne-where").value, cost: $("#ne-cost").value.trim(), steps: lines($("#ne-steps").value), lookFor: lines($("#ne-look").value), cmd: $("#ne-cmd").value, status:"idea", tags:[], rating:0, notes:"", order: maxOrder+10, source:"added on dashboard", createdAt:new Date().toISOString(), updatedAt:new Date().toISOString()});
+  if(ok){ ev.target.reset(); $("#ne-msg").textContent = "Added"; S.open.add(id); setTimeout(()=>$("#ne-msg").textContent="",1500); }
+});
+
+/* ---------- feed ---------- */
+function renderFeed(){
+  const st = $("#ff-state").value, tr = $("#ff-track").value;
+  const items = S.feed.filter(f=>{
+    const s = f.state||"new";
+    if(st==="active" && !(s==="new"||s==="kept")) return false;
+    if(!["active","all"].includes(st) && s!==st) return false;
+    if(tr!=="all" && f.track!==tr) return false;
+    return true;
+  });
+  $("#feed-list").innerHTML = items.length ? items.map(f=>{
+    const s=f.state||"new"; const url = safeUrl(f.url);
+    return `<div class="feeditem ${esc(s)}" data-fid="${esc(f.id)}">
+      <div class="row"><span class="kind">${esc(f.kind||"note")}</span>${f.track? `<span class="trk ${esc(f.track)}">${esc(f.track)}</span>`:""}<span class="small muted">${fmtDate(f.date)}${f.source? " · "+esc(f.source):""}</span>${s!=="new"? `<span class="st">${esc(s)}</span>`:""}</div>
+      <h3>${url? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(f.title)}</a>` : esc(f.title)}</h3>
+      ${f.summary? `<p class="why">${esc(f.summary)}</p>`:""}
+      ${f.suggest? `<p class="small"><b>Suggested next step:</b> ${esc(f.suggest)}</p>`:""}
+      <div class="row">
+        ${s!=="kept"? `<button class="btn small" type="button" data-fact="kept">Keep</button>`:""}
+        ${s!=="dismissed"? `<button class="btn small" type="button" data-fact="dismissed">Dismiss</button>`:`<button class="btn small" type="button" data-fact="new">Restore</button>`}
+        ${s!=="promoted"? `<button class="btn small primary" type="button" data-fact="promote">Promote to experiment</button>`: (f.expId? `<button class="pchip" type="button" data-open="${esc(f.expId)}">${esc(f.expId)}</button>`:"")}
+      </div>
+    </div>`;
+  }).join("") : `<div class="panel empty">${S.state==="loading"? "Loading…" : "Nothing here. The research sweep adds items every second day."}</div>`;
+}
+$("#feed-list").addEventListener("click", async ev=>{
+  const b = ev.target.closest("[data-fact]"); if(!b) return;
+  const fid = b.closest("[data-fid]").dataset.fid; const f = S.feed.find(x=>x.id===fid); if(!f) return;
+  const act = b.dataset.fact;
+  if(act!=="promote"){ upd("feed/"+fid,{state:act}); return; }
+  const track = f.track || "E";
+  const nums = S.exps.filter(e=>e.track===track).map(e=>parseInt(String(e.id).replace(/\D/g,""),10)).filter(n=>!isNaN(n));
+  const id = track + String((nums.length? Math.max(...nums):0)+1).padStart(2,"0");
+  const maxOrder = Math.max(0, ...S.exps.map(e=>e.order||0));
+  const ok = await put("experiments/"+id, {id, track, phase: 1, title: f.title, summary: f.summary||"", where: "runpod", cost:"", steps: f.suggest? [f.suggest] : [], lookFor: [], cmd:"", status:"idea", tags:[], rating:0, notes: f.url? "From feed: "+f.url : "", order:maxOrder+10, source:"promoted from feed", createdAt:new Date().toISOString(), updatedAt:new Date().toISOString()});
+  if(ok){ await upd("feed/"+fid,{state:"promoted", expId:id}); toast(`Created ${id}`); }
+});
+$("#idea-form").addEventListener("submit", async ev=>{
+  ev.preventDefault();
+  const id = "idea-" + Date.now().toString(36);
+  const ok = await put("feed/"+id, {kind:"idea", title:$("#id-title").value.trim(), track:$("#id-track").value, url:$("#id-url").value.trim(), summary:$("#id-sum").value.trim(), date:new Date().toISOString(), state:"kept", source:"you"});
+  if(ok){ ev.target.reset(); $("#id-msg").textContent="Added"; setTimeout(()=>$("#id-msg").textContent="",1500); }
+});
+
+/* ---------- log ---------- */
+function addLog(text, exp, quiet){
+  const id = "l" + Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+  return put("log/"+id, {ts:new Date().toISOString(), text, exp: exp||"", author:"you"}).then(ok=>{ if(ok && !quiet) toast("Logged"); return ok; });
+}
+function renderLog(){
+  $("#log-list").innerHTML = S.log.length ? S.log.map(l=>`<div class="logrow"><time>${fmtTime(l.ts)}</time><span>${l.exp? `<button class="pchip" type="button" data-open="${esc(l.exp)}">${esc(l.exp)}</button>`: `<span class="muted small">${esc(l.author||"")}</span>`}</span><span>${esc(l.text)}</span></div>`).join("") : `<div class="empty">${S.state==="loading"?"Loading…":"No log entries yet."}</div>`;
+}
+$("#log-form").addEventListener("submit", ev=>{
+  ev.preventDefault(); const t=$("#lg-text").value.trim(); if(!t) return;
+  addLog(t, $("#lg-exp").value).then(ok=>{ if(ok){ $("#lg-text").value=""; } });
+});
+
+/* ---------- sync status ---------- */
+function renderSync(){
+  const dot=$("#syncdot"), txt=$("#synctxt"), ban=$("#banner");
+  dot.className="dot"; ban.classList.remove("on");
+  if(S.state==="ok"){ dot.classList.add("ok"); txt.textContent="Saved to this page"; }
+  else if(S.state==="slow"){ dot.classList.add("warn"); txt.textContent="Data not reachable yet"; ban.textContent="The page's data hasn't loaded in 10 seconds. It keeps trying; anything shown may be out of date."; ban.classList.add("on"); }
+  else if(S.state==="nodb"){ dot.classList.add("err"); txt.textContent="Read-only view"; ban.textContent="This view can't reach the page's saved data (signed out, or opened outside claude.ai). Explainers and runbook still work; experiments, feed and log need the saved data."; ban.classList.add("on"); }
+  else if(S.state==="err"){ dot.classList.add("err"); txt.textContent="Data connection lost"; ban.textContent="The connection to the page's data stopped ("+esc(S.err||"error")+"). Reload the page to reconnect."; ban.classList.add("on"); }
+  else { txt.textContent="Connecting…"; }
+}
+function renderAll(){ renderSync(); renderOverview(); renderExperiments(false); renderFeed(); renderLog(); }
+
+/* ---------- boot ---------- */
+route(); renderAll();
+(async ()=>{
+  let db = null;
+  try{ db = (window.claude && typeof window.claude.use==="function") ? await window.claude.use("db") : null; }catch(e){ db = null; }
+  if(!db){ S.state="nodb"; renderAll(); return; }
+  S.db = db;
+  const timer = setTimeout(()=>{ if(S.state==="loading"){ S.state="slow"; renderAll(); } }, 10000);
+  const settle = (k, snap)=>{ if(!snap.metadata.fromCache) S.fresh[k]=true; if(S.fresh.e){ clearTimeout(timer); if(S.state!=="err") S.state="ok"; } };
+  const fail = e=>{ clearTimeout(timer); S.state="err"; S.err = e && e.code; renderAll(); };
+  db.collection("experiments").onSnapshot(snap=>{ S.exps = snap.docs.map(d=>Object.assign({id:d.id}, d.data())); settle("e",snap); renderAll(); }, fail);
+  db.collection("feed").orderBy("date","desc").limit(300).onSnapshot(snap=>{ S.feed = snap.docs.map(d=>Object.assign({id:d.id}, d.data())); settle("f",snap); renderOverview(); renderFeed(); }, fail);
+  db.collection("log").orderBy("ts","desc").limit(400).onSnapshot(snap=>{ S.log = snap.docs.map(d=>Object.assign({id:d.id}, d.data())); settle("l",snap); renderLog(); renderExperiments(false); }, fail);
+  db.doc("meta/program").onSnapshot(snap=>{ S.meta = snap.exists ? snap.data() : null; renderOverview(); }, fail);
+})();
+})();
+</script>
+</body>
+</html>

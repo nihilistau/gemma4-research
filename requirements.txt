@@ -1,0 +1,13 @@
+torch>=2.5
+transformers>=5.0
+accelerate>=1.2
+peft>=0.14
+bitsandbytes>=0.45
+datasets>=3.0
+numpy
+scipy
+matplotlib
+huggingface_hub>=1.0
+# optional per track
+# engram-peft        # G-track
+# git+https://github.com/cerebras/reap   # X03 pruning

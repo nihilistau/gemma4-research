@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.gguf
+*.safetensors
+*.bin
+*.pt
+hf_cache/
+models/
+data/calib/**/large/
+.env
+wandb/

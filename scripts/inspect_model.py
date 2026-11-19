@@ -27,7 +27,7 @@ def build_empty(model_id):
 BUCKETS = [
     ("vision", r"vision|image|siglip|mm_|multi_modal"),
     ("embeddings", r"embed|lm_head"),
-    ("router", r"(router|\.gate)(\.|$)(?!.*proj)"),
+    ("router", r"router"),
     ("shared_expert", r"shared"),
     ("routed_experts", r"experts"),
     ("attention", r"self_attn|attention|q_proj|k_proj|v_proj|o_proj"),

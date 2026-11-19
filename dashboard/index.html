@@ -330,7 +330,7 @@ ol.run li b{display:block}
         <text class="d-txt mono" x="243" y="102" text-anchor="middle">d → 128 logits</text>
         <!-- grid of experts 16x8 -->
         <g id="egrid"></g>
-        <text class="d-txt m" x="440" y="30" text-anchor="middle">128 routed experts (one FFN each, ~5M params)</text>
+        <text class="d-txt m" x="440" y="30" text-anchor="middle">128 routed experts (one FFN each, ~6M params)</text>
         <line class="d-accline" x1="308" y1="90" x2="356" y2="90" marker-end="url(#ara)"/>
         <text class="d-txt acc" x="332" y="80" text-anchor="middle">top-8</text>
         <!-- shared -->
@@ -366,7 +366,7 @@ ol.run li b{display:block}
       <div class="panel prose">
         <h3>Where the parameters are</h3>
         <p>About 25B of the 25.2B total sit in the routed experts. Each token touches 8 of 128 per layer plus the shared expert, which is why active compute is ~3.8B. Attention, norms and routers are small but run on every token.</p>
-        <p>Rough expert size: 25.2B ÷ (30 × 128) ≈ 5–6M parameters. E00 replaces this estimate with the real breakdown from the config.</p>
+        <p>Measured by E00: each routed expert is 3 × 2,816 × 704 ≈ 5.95M parameters (22.8B across 3,840 experts, 86% of the checkpoint). The shared expert is 3× bigger (intermediate 2,112). All 30 routers together are only 10.8M parameters.</p>
       </div>
       <div class="panel prose">
         <h3>Why the MoE and not the 31B</h3>
@@ -511,20 +511,20 @@ ol.run li b{display:block}
       <svg viewBox="0 0 860 300" role="img" aria-label="The 30 decoder layers as a strip of local sliding-window layers and global full-attention layers, with the last layer always global. Below, the local layers see a 1,024-token window while global layers see the whole context.">
         <text class="d-txt b" x="20" y="24">30 decoder layers · local (sliding 1,024) vs global</text>
         <g id="lstrip"></g>
-        <text class="d-txt m" x="20" y="100">Assumed 5 local : 1 global with the last layer global. E00 reads the real pattern from <tspan class="mono">layer_types</tspan>.</text>
+        <text class="d-txt m" x="20" y="100">Confirmed by E00: 5 local : 1 global, globals at layers 5, 11, 17, 23, 29.</text>
         <!-- local window -->
         <text class="d-txt b" x="20" y="140">Local layer</text>
         <rect class="d-soft" x="20" y="152" width="380" height="18" rx="3"/>
         <rect class="d-acc" x="290" y="152" width="100" height="18" rx="3"/>
         <circle class="d-accfill" cx="394" cy="161" r="4"/>
         <text class="d-txt m" x="20" y="190">attends to the last 1,024 tokens only</text>
-        <text class="d-txt m" x="20" y="207">KV cache bounded · 16 KV heads × 256 dims</text>
+        <text class="d-txt m" x="20" y="207">KV cache bounded · 16 query heads, 8 KV heads × 256</text>
         <!-- global -->
         <text class="d-txt b" x="450" y="140">Global layer</text>
         <rect class="d-acc" x="450" y="152" width="380" height="18" rx="3"/>
         <circle class="d-accfill" cx="824" cy="161" r="4"/>
         <text class="d-txt m" x="450" y="190">attends to the whole context (up to 256K)</text>
-        <text class="d-txt m" x="450" y="207">4 KV heads × 512 dims · K = V · p-RoPE</text>
+        <text class="d-txt m" x="450" y="207">2 KV heads × 512 · K = V · p-RoPE (25% rotary)</text>
         <text class="d-txt acc" x="450" y="232">← the only O(n²) part: sparse indexer and long-context tuning target these</text>
         <text class="d-txt m" x="20" y="270">Head ablations and PASTA steering act on heads in both kinds of layer. Attention-only LoRA touches q/k/v/o everywhere.</text>
       </svg>
@@ -541,7 +541,7 @@ ol.run li b{display:block}
           <tr><td><b>Attention-only LoRA</b></td><td class="yes">yes</td><td class="num">$20–40</td><td class="yes">yes</td><td>Shifts how context is used; leaves stored knowledge mostly alone.</td></tr>
           <tr><td><b>Global-layers long-ctx tuning</b></td><td class="yes">yes</td><td class="num">$50–100</td><td class="yes">yes</td><td>Targets the MRCR gap. Memory-bound (long sequences), not FLOP-bound.</td></tr>
           <tr><td><b>DSA-style sparse global</b></td><td class="yes">yes</td><td class="num">$100+</td><td class="no">custom</td><td>Train a lightning indexer to imitate dense scores (~2B tokens in DeepSeek's warm-up), then attend to top-k keys.</td></tr>
-          <tr><td><b>MLA conversion</b></td><td class="yes">yes</td><td class="num">$50+</td><td class="no">custom</td><td>Smaller payoff here: global KV is already lean (K=V, 4 heads).</td></tr>
+          <tr><td><b>MLA conversion</b></td><td class="yes">yes</td><td class="num">$50+</td><td class="no">custom</td><td>Smaller payoff here: global KV is already lean (K=V, 2 KV heads).</td></tr>
           <tr><td><b>Linearise</b></td><td class="yes">yes</td><td class="num">—</td><td class="no">custom</td><td>Poor fit: local layers are already cheap, and globals exist for exact recall.</td></tr>
         </tbody>
       </table>

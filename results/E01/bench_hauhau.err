@@ -1,0 +1,5 @@
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 12287 MiB):
+  Device 0: NVIDIA GeForce RTX 2060, compute capability 7.5, VMM: yes, VRAM: 12287 MiB
+load_backend: loaded CUDA backend from D:\F\shannon-prime-repos\llama-cpp-b11963-cuda\ggml-cuda.dll
+load_backend: loaded RPC backend from D:\F\shannon-prime-repos\llama-cpp-b11963-cuda\ggml-rpc.dll
+load_backend: loaded CPU backend from D:\F\shannon-prime-repos\llama-cpp-b11963-cuda\ggml-cpu-icelake.dll

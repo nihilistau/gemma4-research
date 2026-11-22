@@ -21,3 +21,19 @@ Traceback (most recent call last):
     return codecs.charmap_encode(input,self.errors,encoding_table)[0]
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 UnicodeEncodeError: 'charmap' codec can't encode character '\u0394' in position 48: character maps to <undefined>
+To https://github.com/nihilistau/gemma4-research.git
+   72ad391..d9bb0e3  main -> main
+2026-11-23T08:18:11  scoring mask random88
+2026-11-23T09:55:32  random88 exit 0
+Traceback (most recent call last):
+  File "D:\Files\Projects\Gemma4-Research\local\x02_compare.py", line 56, in <module>
+    main()
+  File "D:\Files\Projects\Gemma4-Research\local\x02_compare.py", line 47, in main
+    r = compare(btag, f"x02-{name}", s); res[s] = r
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Files\Projects\Gemma4-Research\local\x02_compare.py", line 22, in compare
+    m = b[f"{n}_mask"]
+        ~^^^^^^^^^^^^^
+  File "C:\Users\Knack\AppData\Local\Programs\Python\Python311\Lib\site-packages\numpy\lib\_npyio_impl.py", line 261, in __getitem__
+    raise KeyError(f"{key} is not a file in the archive")
+KeyError: '16_mask is not a file in the archive'

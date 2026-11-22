@@ -1,0 +1,40 @@
+{
+ "tag": "x02-random88",
+ "env": [
+  "SP_G4_EXPERT_MASK=D:\\Files\\Projects\\Gemma4-Research\\results\\X02\\masks\\random88.txt"
+ ],
+ "sets": {
+  "companion": {
+   "docs": 16,
+   "model_tokens": 38594,
+   "nll_model": 2.1480737407046746,
+   "ppl_model": 8.568337650620407,
+   "truncated": 4,
+   "secs": 1061
+  },
+  "primer": {
+   "docs": 83,
+   "model_tokens": 23535,
+   "nll_model": 0.8155637566790076,
+   "ppl_model": 2.2604496567989196,
+   "truncated": 0,
+   "secs": 1328
+  },
+  "code": {
+   "docs": 26,
+   "model_tokens": 52285,
+   "nll_model": 2.3093346181216337,
+   "ppl_model": 10.067723545058971,
+   "truncated": 0,
+   "secs": 1943
+  },
+  "generic": {
+   "docs": 91,
+   "model_tokens": 59400,
+   "nll_model": 2.934703272135571,
+   "ppl_model": 18.81591909926449,
+   "truncated": 0,
+   "secs": 1505
+  }
+ }
+}

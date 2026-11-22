@@ -1,0 +1,127 @@
+2026-11-22T09:50:40.869590Z  INFO sp_daemon::daemon: sp-daemon inner starting (model=D:/F/shannon-prime-repos/models/gemma4-26b-a4b.sp-model)
+2026-11-22T09:50:40.950219Z  INFO sp_daemon::daemon: arch: vocab=262144 n_layers=30 hidden=2816
+2026-11-22T09:50:40.950278Z  INFO sp_daemon::daemon: C2 recall geometry: 5 global layers x g_kvd 1024 (g_nkv 2 x g_hd 512) x 16 q-heads, L5 layer 3 (tag g5x512h16L3)
+2026-11-22T09:50:40.950309Z  INFO sp_daemon::routes: PERSIST-KV: caches tagged for model gemma4-26b-a4b.sp-model|a11|L30|h2816|g5x512h16L3
+2026-11-22T09:50:41.214341Z  INFO sp_daemon::daemon: L1 FFI OK — session_position=0
+2026-11-22T09:50:41.487880Z  INFO sp_daemon::daemon: tokenizer built: arch_id=11 eos_ids=[1, 106]
+2026-11-22T09:50:41.488167Z  INFO sp_daemon::daemon: no draft model — single-model mode
+2026-11-22T09:50:41.488180Z  INFO sp_daemon::daemon: no memo model — /v1/dialogue endpoint will return HTTP 501
+2026-11-22T09:50:41.488184Z  INFO sp_daemon::daemon: ledger-autowire: PoUW ledger autowire disabled (--pouw-ledger-path empty)
+2026-11-22T09:50:41.488393Z  INFO sp_daemon::daemon: node pubkey: fcad9b06999ec8a589d22b16fe526deb60a38af743e3851de969b32db14ee56c
+2026-11-22T09:50:41.488402Z  INFO sp_daemon::daemon: WIRE-CUDA: feature linked but SP_DAEMON_BACKEND!=cuda — staying on math-core reference forward
+2026-11-22T09:50:41.488576Z  INFO sp_daemon::daemon: PoUW: mining off (SP_POUW_MINING unset) — no sieve, no receipts
+2026-11-22T09:50:41.488580Z  INFO sp_daemon::daemon: QUIC mesh disabled (quic_port=0); pass --quic-port <N> or SP_QUIC_PORT=<N> to enable
+2026-11-22T09:50:41.490382Z  INFO sp_daemon::daemon: listening on 127.0.0.1:3091
+2026-11-22T09:50:41.934613Z  WARN sp_daemon::routes: DEVICE-GUARD: no kvdecode handle — oneshot serializing on the fallback lock
+    [g4-moe] EXPERT STREAMING armed: 128 experts x 30 layers stay HOST-side (~10.63 GB not uploaded); per-expert slot = 2.84 MB (gate_up 1.89 + down 0.95), 8 used/token/layer
+    [g4-moe] EXPERT CACHE: 1765/3840 slots resident (5.50 GB, 46.0% of all experts), eviction LRU
+2026-11-22T09:51:47.018265Z  WARN sp_daemon::routes: DEVICE-GUARD: no kvdecode handle — oneshot serializing on the fallback lock
+2026-11-22T09:53:16.941780Z  INFO sp_daemon::daemon: sp-daemon inner starting (model=D:/F/shannon-prime-repos/models/gemma4-26b-a4b.sp-model)
+2026-11-22T09:53:16.984606Z  INFO sp_daemon::daemon: arch: vocab=262144 n_layers=30 hidden=2816
+2026-11-22T09:53:16.984638Z  INFO sp_daemon::daemon: C2 recall geometry: 5 global layers x g_kvd 1024 (g_nkv 2 x g_hd 512) x 16 q-heads, L5 layer 3 (tag g5x512h16L3)
+2026-11-22T09:53:16.984654Z  INFO sp_daemon::routes: PERSIST-KV: caches tagged for model gemma4-26b-a4b.sp-model|a11|L30|h2816|g5x512h16L3
+2026-11-22T09:53:17.049400Z  INFO sp_daemon::daemon: L1 FFI OK — session_position=0
+2026-11-22T09:53:17.336361Z  INFO sp_daemon::daemon: tokenizer built: arch_id=11 eos_ids=[1, 106]
+2026-11-22T09:53:17.336416Z  INFO sp_daemon::daemon: no draft model — single-model mode
+2026-11-22T09:53:17.336422Z  INFO sp_daemon::daemon: no memo model — /v1/dialogue endpoint will return HTTP 501
+2026-11-22T09:53:17.336429Z  INFO sp_daemon::daemon: ledger-autowire: PoUW ledger autowire disabled (--pouw-ledger-path empty)
+2026-11-22T09:53:17.336721Z  INFO sp_daemon::daemon: node pubkey: a17c6235ab867ab0157079e35c8e37e5f4e7d55e5011984f0cfd4dd65f99ca9a
+2026-11-22T09:53:17.336742Z  INFO sp_daemon::daemon: WIRE-CUDA: sp_session_register_forward_backend OK on TARGET session — prefill routes to gemma3_forward_cuda / qwen3_forward_cuda (CUDA PTX)
+2026-11-22T09:53:17.336748Z  INFO sp_daemon::daemon: WIRE-CUDA-DECODE: feature linked + cuda backend active, but SP_DAEMON_KVDECODE!=1 — decode stays on math-core reference (prefill bridge unaffected)
+2026-11-22T09:53:17.337017Z  INFO sp_daemon::daemon: PoUW: mining off (SP_POUW_MINING unset) — no sieve, no receipts
+2026-11-22T09:53:17.337025Z  INFO sp_daemon::daemon: QUIC mesh disabled (quic_port=0); pass --quic-port <N> or SP_QUIC_PORT=<N> to enable
+2026-11-22T09:53:17.339452Z  INFO sp_daemon::daemon: listening on 127.0.0.1:3091
+2026-11-22T09:53:17.813952Z  WARN sp_daemon::routes: DEVICE-GUARD: no kvdecode handle — oneshot serializing on the fallback lock
+    [g4-moe] EXPERT STREAMING armed: 128 experts x 30 layers stay HOST-side (~10.63 GB not uploaded); per-expert slot = 2.84 MB (gate_up 1.89 + down 0.95), 8 used/token/layer
+    [g4-moe] EXPERT CACHE: 1765/3840 slots resident (5.50 GB, 46.0% of all experts), eviction LRU
+2026-11-22T09:54:19.114799Z  WARN sp_daemon::routes: DEVICE-GUARD: no kvdecode handle — oneshot serializing on the fallback lock
+2026-11-22T09:55:03.396267Z  INFO sp_daemon::daemon: sp-daemon inner starting (model=D:/F/shannon-prime-repos/models/gemma4-26b-a4b.sp-model)
+2026-11-22T09:55:03.438371Z  INFO sp_daemon::daemon: arch: vocab=262144 n_layers=30 hidden=2816
+2026-11-22T09:55:03.438404Z  INFO sp_daemon::daemon: C2 recall geometry: 5 global layers x g_kvd 1024 (g_nkv 2 x g_hd 512) x 16 q-heads, L5 layer 3 (tag g5x512h16L3)
+2026-11-22T09:55:03.438419Z  INFO sp_daemon::routes: PERSIST-KV: caches tagged for model gemma4-26b-a4b.sp-model|a11|L30|h2816|g5x512h16L3
+2026-11-22T09:55:03.505163Z  INFO sp_daemon::daemon: L1 FFI OK — session_position=0
+2026-11-22T09:55:03.791773Z  INFO sp_daemon::daemon: tokenizer built: arch_id=11 eos_ids=[1, 106]
+2026-11-22T09:55:03.791834Z  INFO sp_daemon::daemon: no draft model — single-model mode
+2026-11-22T09:55:03.791840Z  INFO sp_daemon::daemon: no memo model — /v1/dialogue endpoint will return HTTP 501
+2026-11-22T09:55:03.791847Z  INFO sp_daemon::daemon: ledger-autowire: PoUW ledger autowire disabled (--pouw-ledger-path empty)
+2026-11-22T09:55:03.792144Z  INFO sp_daemon::daemon: node pubkey: 1a36b29dcd5e096700653f01b09527bf0ffdaac269c6298b9b6e187ec41dee1b
+2026-11-22T09:55:03.792166Z  INFO sp_daemon::daemon: WIRE-CUDA: sp_session_register_forward_backend OK on TARGET session — prefill routes to gemma3_forward_cuda / qwen3_forward_cuda (CUDA PTX)
+    [g4-moe] EXPERT STREAMING armed: 128 experts x 30 layers stay HOST-side (~10.63 GB not uploaded); per-expert slot = 2.84 MB (gate_up 1.89 + down 0.95), 8 used/token/layer
+    [g4-moe] EXPERT CACHE: 1765/3840 slots resident (5.50 GB, 46.0% of all experts), eviction LRU
+2026-11-22T09:55:04.618554Z  WARN sp_daemon::daemon: WIRE-CUDA-DECODE: registration failed: gemma4_kv_open: tied head needs SP_CUDA_DECODE_INT8=1 — staying on math-core reference decode
+2026-11-22T09:55:04.618967Z  INFO sp_daemon::daemon: PoUW: mining off (SP_POUW_MINING unset) — no sieve, no receipts
+2026-11-22T09:55:04.618978Z  INFO sp_daemon::daemon: QUIC mesh disabled (quic_port=0); pass --quic-port <N> or SP_QUIC_PORT=<N> to enable
+2026-11-22T09:55:04.621627Z  INFO sp_daemon::daemon: listening on 127.0.0.1:3091
+2026-11-22T09:55:04.796420Z  WARN sp_daemon::routes: DEVICE-GUARD: no kvdecode handle — oneshot serializing on the fallback lock
+2026-11-22T09:57:05.698716Z  INFO sp_daemon::daemon: sp-daemon inner starting (model=D:/F/shannon-prime-repos/models/gemma4-26b-a4b.sp-model)
+2026-11-22T09:57:05.740136Z  INFO sp_daemon::daemon: arch: vocab=262144 n_layers=30 hidden=2816
+2026-11-22T09:57:05.740171Z  INFO sp_daemon::daemon: C2 recall geometry: 5 global layers x g_kvd 1024 (g_nkv 2 x g_hd 512) x 16 q-heads, L5 layer 3 (tag g5x512h16L3)
+2026-11-22T09:57:05.740187Z  INFO sp_daemon::routes: PERSIST-KV: caches tagged for model gemma4-26b-a4b.sp-model|a11|L30|h2816|g5x512h16L3
+2026-11-22T09:57:05.801410Z  INFO sp_daemon::daemon: L1 FFI OK — session_position=0
+2026-11-22T09:57:06.037566Z  INFO sp_daemon::daemon: tokenizer built: arch_id=11 eos_ids=[1, 106]
+2026-11-22T09:57:06.037635Z  INFO sp_daemon::daemon: no draft model — single-model mode
+2026-11-22T09:57:06.037642Z  INFO sp_daemon::daemon: no memo model — /v1/dialogue endpoint will return HTTP 501
+2026-11-22T09:57:06.037649Z  INFO sp_daemon::daemon: ledger-autowire: PoUW ledger autowire disabled (--pouw-ledger-path empty)
+2026-11-22T09:57:06.037960Z  INFO sp_daemon::daemon: node pubkey: e72dd78706fc7b3e269cbbe3e12e1f4119fd3d213722b5db93091a4d1953aa80
+2026-11-22T09:57:06.037983Z  INFO sp_daemon::daemon: WIRE-CUDA: sp_session_register_forward_backend OK on TARGET session — prefill routes to gemma3_forward_cuda / qwen3_forward_cuda (CUDA PTX)
+2026-11-22T09:57:06.038170Z  INFO sp_daemon::daemon: WIRE-CUDA-DECODE B2: SWA-ring mode armed at open (SP_G4_KV_RING_W=2048, CRT-bridged)
+    [g4-moe] EXPERT STREAMING armed: 128 experts x 30 layers stay HOST-side (~10.63 GB not uploaded); per-expert slot = 2.84 MB (gate_up 1.89 + down 0.95), 8 used/token/layer
+    [g4-hf] P1 ARMED: slot table mapped (3840 entries), device top-8 speculation + parity against moe_topk_host
+    [g4-moe] EXPERT CACHE: 1765/3840 slots resident (5.50 GB, 46.0% of all experts), eviction decayed-frequency (SP_MOE_EVICT_HL)
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.77 GB
+    [g4-kv] RING mode: Wring=2048 Jmax=64 (SWA owners ring+journal; globals full-cache)
+2026-11-22T09:57:06.876450Z  INFO sp_daemon::daemon: WIRE-CUDA-DECODE: sp_session_register_kvdecode_backend OK on TARGET session (Pmax=20000) — sp_decode_step routes to gemma4_kv_decode_logits (persistent-KV dense model decode)
+2026-11-22T09:57:06.876850Z  WARN sp_daemon::daemon: B3 AUTONOMOUS RECALL: failed to read registry D:\Files\Projects\Gemma4-Research\results\X01-local\probe-var\memory\registry.jsonl: The system cannot find the path specified. (os error 3) — auto_recall disabled
+2026-11-22T09:57:06.876923Z  INFO sp_daemon::daemon: STORE-MERGE: 0 memory-okf concept(s) merged into the recall set from 0
+2026-11-22T09:57:06.876932Z  INFO sp_daemon::daemon: PoUW: mining off (SP_POUW_MINING unset) — no sieve, no receipts
+2026-11-22T09:57:06.876938Z  INFO sp_daemon::daemon: QUIC mesh disabled (quic_port=0); pass --quic-port <N> or SP_QUIC_PORT=<N> to enable
+2026-11-22T09:57:06.878887Z  INFO sp_daemon::daemon: listening on 127.0.0.1:3091
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.77 GB
+    [g4-kv] VRAM budget at batched prefill (first): budget 11118 MiB, usage 9436 MiB, headroom 1682 MiB, batched scratch 319 MiB; commit headroom 47808 MiB of a 84279 MiB limit
+    [g4-gemm] weight GEMM: FP16 tensor-core (cublasGemmEx, fp32 accumulate)
+    [g4-gemm] Q4 -> fp16 dequant: 8 weights per thread
+    [g4-kv] prefill attention: V2 (coalesced QK)
+    [g4-kv] prefill attention: GEMM (tensor-core S = QK^T, softmax, O = PV) serves
+    [g4-moe] arena pin: 60 ok / 0 refused, 12.85 GB in 0.01s -> DIRECT H2D from the arena (block scales pinned: 60 ok / 0 refused)
+    [g4-moe] MoE branch LIVE, expert-major (L=0 n_tok=2048 NE=128 NU=8)
+    [g4-moe] prefill lane: batched-prefill misses evict only from the top 256 of 1765 slots (SP_G4_MOE_PF_LANE)
+    [g4-moe] overlap: PREFILL too (SP_G4_MOE_OVERLAP_PREFILL=1; needs SP_G4_MOE_OVERLAP=1)
+    [g4-moe] EXPERT STAGING OVERLAP ON (SP_G4_MOE_OVERLAP=1): misses copy on a second stream and the compute waits per expert
+    [g4-moe] GROUPED expert launch ON (SP_G4_MOE_GROUPED=1)
+    [g4-ck] phase reached: prefill_batched:end
+    [g4-ck] phase reached: prefill_batched:after_free
+    [g4-kv] TILED decode attention armed: tile=1024 (shared = tile+HD floats, not Pmax)
+    [g4-ck] phase reached: decode_logits:entry
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] decode attention: SPLIT-K (flash-decoding) serves
+    [g4-moe] CPU-miss path ON (SP_G4_MOE_CPU=1, threads 4, admit in-flight cap 16, GELU on the CPU, bit-exact via this card's MUFU tables)
+2026-11-22T09:57:20.934443Z  INFO sp_daemon::routes: ONESHOT: 3668 prompt tok, BATCHED batched, 13836 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.74 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+2026-11-22T09:57:25.469907Z  INFO sp_daemon::routes: ONESHOT: 3528 prompt tok, BATCHED batched, 4529 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.81 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+2026-11-22T09:57:30.233405Z  INFO sp_daemon::routes: ONESHOT: 3869 prompt tok, BATCHED batched, 4758 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.99 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+2026-11-22T09:57:36.575275Z  INFO sp_daemon::routes: ONESHOT: 4694 prompt tok, BATCHED batched, 6337 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.08 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+2026-11-22T09:57:37.901753Z  INFO sp_daemon::routes: ONESHOT: 364 prompt tok, BATCHED batched, 1325 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.12 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+2026-11-22T09:57:45.058488Z  INFO sp_daemon::routes: ONESHOT: 579 prompt tok, BATCHED batched, 1995 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 1.16 GB
+    [g4-kv] VRAM budget at batched prefill (tight): budget 9487 MiB, usage 9960 MiB, headroom -473 MiB, batched scratch 319 MiB; commit headroom 32267 MiB of a 84279 MiB limit
+    [g4-kv] BATCH-PREFILL: cudaMemGetInfo reports free=0 (WDDM per-process budget) — the VRAM veto is unusable on this platform. Attempting the batched path; a failed alloc falls back to per-token cleanly.
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+2026-11-22T09:58:44.810757Z  INFO sp_daemon::routes: ONESHOT: 5500 prompt tok, BATCHED batched, 59748 ms — the resident cache was not touched
+2026-11-22T09:58:44.814279Z  WARN sp_daemon::routes: ONESHOT: refused — 6440 prompt tok needs a 6449-position scratch, over the 6144 ceiling (a scratch is ring-off: every layer pays Pmax, so this would allocate into WDDM paging and wedge the device). Bound the caller's prompt.

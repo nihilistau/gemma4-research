@@ -56,9 +56,22 @@ def run_corpus(a, name, docs, out):
     trace = out / f"{name}.trace"
     if trace.exists():
         trace.unlink()
+    # Engine env = Kairos's production profile via jlens_probe.build_env (the isolated probe
+    # door: same forward she is served, every memory store redirected to a scratch dir).
+    # Hand-picked SP_* knobs left the daemon on the math-core fallback (HTTP 500 on oneshot).
+    kairos = r"D:/F/shannon-prime-repos/shannon-prime-kairos"
+    sys.path.insert(0, kairos)
+    sys.path.insert(0, kairos + "/tools")
+    import jlens_probe
+    scratch = str((out / "probe-var").resolve())
+    os.makedirs(scratch, exist_ok=True)
     env = dict(os.environ)
+    env.update(jlens_probe.build_env(scratch=scratch))
+    bad = jlens_probe.violations(env) if hasattr(jlens_probe, "violations") else []
+    if bad:
+        raise RuntimeError(f"probe env points into Kairos's live stores: {bad}")
     env.update({
-        "SP_MOE_TRACE": "1", "SP_MOE_TRACE_FILE": str(trace).replace("\\", "/"),
+        "SP_DAEMON_BACKEND": "cuda", "SP_DAEMON_KVDECODE": "1", "SP_MOE_TRACE": "1", "SP_MOE_TRACE_FILE": str(trace).replace("\\", "/"),
         "SP_G4_MOE_CACHE_GB": str(a.cache_gb), "SP_G4_MOE_CPU": "1",
         "SP_G4_MOE_CPU_THREADS": "4", "SP_KV_PREFILL_BATCH": "1",
         "SP_ONESHOT_PMAX_MAX": "6144", "SP_DAEMON_LOG": str(out / f"{name}.daemon.log"),

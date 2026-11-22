@@ -17,3 +17,21 @@ Consistent with kairos-engine's 2026-10-19 reference (`-ncmoe 14`: 34.4 tok/s de
 ## Decisions
 - See `docs/engines.md`: llama.cpp = yardstick, kairos-engine = instrument (read-only), HF/RunPod = training.
 - Stock QAT GGUF (`unsloth/gemma-4-26B-A4B-it-qat-GGUF`, UD-Q4_K_XL) downloading to `D:\Files\Models\Gemma4\stock-qat` (~3.5 MB/s line, ~70 min).
+
+## Run 2026-11-22 (queue restarted)
+The 19 Nov queue never got past `WaitQuiet`: it treated any `llama-server` as busy, and three small CPU-only LFM/embedding servers have been up since 20 Nov. Gate now only counts compilers, sp-daemon, Gemma llama-servers or >4 GB VRAM in use. The hauhau KL base file is deleted after its runs (D: had 5.8 GB free).
+
+Stock QAT speed (`bench_stock.md`, UD-Q4_K_XL 13.26 GiB, `-ncmoe 14`): **448 ± 26 pp512 / 41.6 ± 0.2 tg128**, ~10% faster than hauhau Q4_K_M (smaller file).
+
+Top-k vs the model's own k=8 logits (`wikitext` 4 × 1024 tokens, `-ncmoe 14`):
+
+| model | k | PPL(k)/PPL(8) | mean KLD | 99% KLD | same top-1 |
+|---|---:|---:|---:|---:|---:|
+| hauhau | 4 | 1.264 | 0.864 | 4.18 | 54.0% |
+| hauhau | 6 | 1.212 | 0.444 | 2.67 | 65.2% |
+| hauhau | 10 | 0.948 | 0.272 | 2.02 | 72.9% |
+| stock | 4 | 1.054 | 0.931 | 4.40 | 53.6% |
+| stock | 6 | 0.987 | 0.457 | 2.62 | 65.9% |
+| stock | 10 | 0.800 | 0.337 | 2.21 | 70.0% |
+
+**Caveat: the yardstick text is the problem.** Base PPL is 975 (hauhau) / 1173 (stock). `data/eval/wiki_head64k.txt` is raw wikitext-2 (` @-@ `, `= Title =`), which IT checkpoints score as near-noise, so distributions are flat and KLD is inflated. k=10 diverging as much as k=6 from k=8 and *lowering* PPL by 20% on stock says the same thing. Treat these as relative only, and rerun on clean chat-formatted text once E02 exists before reading anything into top-k.

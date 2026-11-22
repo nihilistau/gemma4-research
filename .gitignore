@@ -11,3 +11,5 @@ models/
 data/calib/**/large/
 .env
 wandb/
+*.trace
+probe-var/

@@ -28,3 +28,275 @@ resume: 0 seeds done, 0 tokens; 60 to go
 [  17431] The printing press:context0  375 tok in 33.5s
 [  18200] Plate tectonics:story  456 tok in 44.7s
 [  19064] The printing press:context1  406 tok in 37.3s
+[  20517] The printing press:story  486 tok in 46.5s
+[  21533] Vaccines:page  837 tok in 77.5s
+[  22486] Vaccines:highlights  59 tok in 13.4s
+[  23070] The Roman aqueducts:page  401 tok in 46.0s
+[  23902] Vaccines:context0  395 tok in 40.6s
+[  24427] The Roman aqueducts:highlights  67 tok in 11.2s
+[  25287] The Roman aqueducts:context0  387 tok in 36.1s
+[  26151] Vaccines:context1  411 tok in 42.5s
+[  27001] The Roman aqueducts:context1  383 tok in 41.5s
+[  28426] Vaccines:story  451 tok in 48.8s
+[  29432] The Roman aqueducts:story  464 tok in 45.8s
+[  30494] Honeybee colonies:page  857 tok in 77.7s
+[  31479] Honeybee colonies:highlights  71 tok in 10.9s
+[  32348] Honeybee colonies:context0  381 tok in 34.6s
+[  33495] Prime numbers:page  943 tok in 91.2s
+[  34557] Prime numbers:highlights  62 tok in 10.8s
+[  35425] Honeybee colonies:context1  375 tok in 41.6s
+[  36320] Prime numbers:context0  404 tok in 41.1s
+[  37774] Honeybee colonies:story  458 tok in 44.2s
+[  38656] Prime numbers:context1  384 tok in 36.3s
+[  39291] The water cycle:page  414 tok in 42.7s
+[  39829] The water cycle:highlights  67 tok in 8.8s
+[  41429] Prime numbers:story  519 tok in 54.6s
+[  42294] The water cycle:context0  378 tok in 36.8s
+[  42902] Ancient Egyptian writing:page  383 tok in 35.4s
+[  43402] Ancient Egyptian writing:highlights  60 tok in 8.4s
+[  44289] The water cycle:context1  403 tok in 40.7s
+[  45194] Ancient Egyptian writing:context0  400 tok in 40.3s
+[  46181] The water cycle:story  434 tok in 42.6s
+[  47073] Ancient Egyptian writing:context1  397 tok in 38.0s
+[  47652] Volcanoes:page  349 tok in 44.2s
+[  48114] Volcanoes:highlights  56 tok in 8.1s
+[  49072] Ancient Egyptian writing:story  436 tok in 55.2s
+[  49931] Volcanoes:context0  357 tok in 36.3s
+[  50562] The Apollo 11 landing:page  398 tok in 38.4s
+[  51091] The Apollo 11 landing:highlights  74 tok in 9.5s
+[  51966] Volcanoes:context1  372 tok in 39.1s
+[  52843] The Apollo 11 landing:context0  382 tok in 38.4s
+[  53799] Volcanoes:story  469 tok in 43.1s
+[  54674] The Apollo 11 landing:context1  364 tok in 32.9s
+[  55680] The Apollo 11 landing:story  466 tok in 42.0s
+[  56097] How bridges stand up:page  180 tok in 17.2s
+[  56376] How bridges stand up:highlights  42 tok in 6.2s
+[  57495] Coral reefs:page  885 tok in 85.9s
+[  58520] Coral reefs:highlights  83 tok in 11.8s
+[  59333] How bridges stand up:context0  374 tok in 41.1s
+[  60216] Coral reefs:context0  379 tok in 34.6s
+[  61030] How bridges stand up:context1  377 tok in 33.1s
+[  61924] Coral reefs:context1  393 tok in 35.9s
+[  62588] How bridges stand up:story  344 tok in 35.3s
+resume: 16 seeds done, 62588 tokens; 44 to go
+[  62873] The human heart:page  177 tok in 9.6s
+[  63157] Mount Everest:page  177 tok in 9.6s
+[  63450] Mount Everest:highlights  59 tok in 4.2s
+[  63751] The human heart:highlights  67 tok in 6.5s
+[  64435] Mount Everest:context0  359 tok in 17.9s
+[  65121] The human heart:context0  354 tok in 16.8s
+[  65825] Mount Everest:context1  372 tok in 17.1s
+[  66543] The human heart:context1  375 tok in 18.1s
+[  67173] The human heart:story  314 tok in 14.4s
+[  67898] Mount Everest:story  410 tok in 21.7s
+[  68438] Dinosaur extinction:page  393 tok in 19.1s
+[  68960] Dinosaur extinction:highlights  72 tok in 4.8s
+[  69519] The invention of the telephone:page  410 tok in 22.0s
+[  70060] The invention of the telephone:highlights  74 tok in 5.0s
+[  70864] Dinosaur extinction:context0  373 tok in 21.0s
+[  71696] The invention of the telephone:context0  386 tok in 18.7s
+[  72520] Dinosaur extinction:context1  384 tok in 18.0s
+[  73347] The invention of the telephone:context1  374 tok in 18.6s
+[  74310] Dinosaur extinction:story  432 tok in 22.1s
+[  75282] The invention of the telephone:story  421 tok in 20.5s
+[  75627] Penguins of Antarctica:page  172 tok in 9.6s
+[  75908] Penguins of Antarctica:highlights  52 tok in 3.9s
+[  76642] Penguins of Antarctica:context0  364 tok in 16.7s
+[  77676] Fractals:page  864 tok in 41.9s
+[  78424] Penguins of Antarctica:context1  375 tok in 20.1s
+[  79425] Fractals:highlights  80 tok in 8.4s
+[  80124] Penguins of Antarctica:story  388 tok in 19.7s
+[  80968] Fractals:context0  378 tok in 19.1s
+[  81851] Fractals:context1  413 tok in 17.9s
+[  82891] The Great Barrier Reef:page  857 tok in 40.8s
+[  83878] The Great Barrier Reef:highlights  73 tok in 6.2s
+[  85381] Fractals:story  502 tok in 29.3s
+[  86226] The Great Barrier Reef:context0  379 tok in 19.9s
+[  86789] Medieval castles:page  375 tok in 18.5s
+[  87298] Medieval castles:highlights  77 tok in 5.1s
+[  88145] The Great Barrier Reef:context1  378 tok in 20.5s
+[  88984] Medieval castles:context0  372 tok in 20.5s
+[  90469] The Great Barrier Reef:story  488 tok in 24.8s
+[  91346] Medieval castles:context1  404 tok in 20.0s
+[  92293] Medieval castles:story  434 tok in 20.2s
+[  93314] Electricity:page  819 tok in 39.7s
+[  94249] Electricity:highlights  59 tok in 5.6s
+[  95097] Electricity:context0  368 tok in 17.1s
+[  96191] The Amazon rainforest:page  887 tok in 44.4s
+[  97210] The Amazon rainforest:highlights  75 tok in 6.3s
+[  98078] Electricity:context1  385 tok in 22.1s
+[  98945] The Amazon rainforest:context0  380 tok in 20.7s
+[ 100384] Electricity:story  483 tok in 24.3s
+[ 101269] The Amazon rainforest:context1  389 tok in 19.0s
+[ 101880] Comets:page  391 tok in 21.1s
+[ 102392] Comets:highlights  64 tok in 4.6s
+[ 103893] The Amazon rainforest:story  475 tok in 26.7s
+[ 104772] Comets:context0  378 tok in 19.6s
+[ 105364] The Renaissance:page  371 tok in 18.6s
+[ 105856] The Renaissance:highlights  64 tok in 4.6s
+[ 106723] Comets:context1  372 tok in 20.6s
+[ 107585] The Renaissance:context0  359 tok in 19.0s
+[ 108538] Comets:story  424 tok in 21.0s
+[ 109442] The Renaissance:context1  400 tok in 19.5s
+[ 110036] Sound waves:page  375 tok in 19.6s
+[ 110526] Sound waves:highlights  58 tok in 4.4s
+[ 111515] The Renaissance:story  480 tok in 26.1s
+[ 112391] Sound waves:context0  388 tok in 19.8s
+[ 112978] Ants:page  371 tok in 18.3s
+[ 113474] Ants:highlights  68 tok in 4.8s
+[ 114347] Sound waves:context1  388 tok in 21.2s
+[ 115193] Ants:context0  380 tok in 19.8s
+[ 116150] Sound waves:story  444 tok in 21.5s
+[ 116995] Ants:context1  380 tok in 18.6s
+[ 117923] Ants:story  420 tok in 19.8s
+[ 118321] Viking voyages:page  183 tok in 9.4s
+[ 118607] Viking voyages:highlights  46 tok in 3.7s
+[ 119710] The Moon's phases:page  886 tok in 46.0s
+[ 120731] The Moon's phases:highlights  78 tok in 6.6s
+[ 121504] Viking voyages:context0  356 tok in 21.9s
+[ 122403] The Moon's phases:context0  405 tok in 19.7s
+[ 123228] Viking voyages:context1  404 tok in 18.9s
+[ 124114] The Moon's phases:context1  390 tok in 19.2s
+[ 124842] Viking voyages:story  407 tok in 21.9s
+[ 125245] Rainbows:page  180 tok in 9.2s
+[ 125536] Rainbows:highlights  54 tok in 4.1s
+[ 127044] The Moon's phases:story  481 tok in 28.5s
+[ 127881] Rainbows:context0  417 tok in 21.8s
+[ 128503] Tardigrades:page  402 tok in 20.4s
+[ 129021] Tardigrades:highlights  59 tok in 4.5s
+[ 129824] Rainbows:context1  384 tok in 21.6s
+[ 130701] Tardigrades:context0  375 tok in 19.9s
+[ 131448] Rainbows:story  429 tok in 21.2s
+[ 132317] Tardigrades:context1  364 tok in 18.4s
+[ 132932] The Industrial Revolution:page  395 tok in 20.5s
+[ 133918] Tardigrades:story  445 tok in 22.6s
+[ 134441] The Industrial Revolution:highlights  71 tok in 6.8s
+[ 135055] Magnets:page  393 tok in 20.0s
+[ 135919] The Industrial Revolution:context0  380 tok in 19.6s
+[ 136436] Magnets:highlights  67 tok in 6.0s
+[ 137281] The Industrial Revolution:context1  359 tok in 29.9s
+[ 138102] Magnets:context0  333 tok in 29.9s
+[ 138992] Magnets:context1  402 tok in 20.4s
+[ 139970] The Industrial Revolution:story  444 tok in 26.8s
+[ 140591] The Great Wall of China:page  397 tok in 28.2s
+[ 141545] Magnets:story  423 tok in 33.6s
+[ 142064] The Great Wall of China:highlights  65 tok in 6.7s
+[ 142649] Clouds:page  362 tok in 18.9s
+[ 143535] The Great Wall of China:context0  383 tok in 19.6s
+[ 144027] Clouds:highlights  73 tok in 6.3s
+[ 144903] The Great Wall of China:context1  373 tok in 18.4s
+[ 145760] Clouds:context0  374 tok in 19.5s
+[ 146612] Clouds:context1  369 tok in 16.4s
+[ 147559] The Great Wall of China:story  409 tok in 22.5s
+[ 148176] The periodic table:page  390 tok in 17.8s
+[ 149150] Clouds:story  475 tok in 25.2s
+[ 149662] The periodic table:highlights  65 tok in 6.6s
+[ 150271] Whales' songs:page  380 tok in 19.6s
+[ 151160] The periodic table:context0  400 tok in 20.4s
+[ 151663] Whales' songs:highlights  66 tok in 6.0s
+[ 152536] The periodic table:context1  374 tok in 18.9s
+[ 153438] Whales' songs:context0  394 tok in 20.7s
+[ 154377] The periodic table:story  410 tok in 20.8s
+[ 155284] Whales' songs:context1  389 tok in 19.5s
+[ 155917] The Inca road system:page  401 tok in 20.5s
+[ 156877] Whales' songs:story  440 tok in 22.3s
+[ 157406] The Inca road system:highlights  71 tok in 5.0s
+[ 157822] Earthquakes:page  181 tok in 10.5s
+[ 158107] Earthquakes:highlights  47 tok in 3.6s
+[ 159015] The Inca road system:context0  397 tok in 22.8s
+[ 159827] Earthquakes:context0  378 tok in 18.5s
+[ 160745] The Inca road system:context1  406 tok in 18.8s
+[ 161567] Earthquakes:context1  388 tok in 19.3s
+[ 162604] The Inca road system:story  496 tok in 24.6s
+[ 163358] Earthquakes:story  435 tok in 21.6s
+[ 163974] Paper and how it is made:page  379 tok in 19.1s
+[ 164472] Paper and how it is made:highlights  62 tok in 4.5s
+[ 165097] The Sahara desert:page  391 tok in 21.6s
+[ 165607] The Sahara desert:highlights  62 tok in 4.5s
+[ 166502] Paper and how it is made:context0  391 tok in 22.1s
+[ 167412] The Sahara desert:context0  388 tok in 19.3s
+[ 168288] Paper and how it is made:context1  371 tok in 17.7s
+[ 169204] The Sahara desert:context1  397 tok in 19.6s
+[ 170107] Paper and how it is made:story  382 tok in 19.8s
+[ 171082] The Sahara desert:story  445 tok in 22.0s
+[ 171698] Lighthouses:page  383 tok in 19.1s
+[ 172193] Lighthouses:highlights  55 tok in 4.1s
+[ 172802] DNA:page  378 tok in 21.0s
+[ 173322] DNA:highlights  85 tok in 5.4s
+[ 174184] Lighthouses:context0  377 tok in 21.3s
+[ 175078] DNA:context0  391 tok in 19.3s
+[ 175977] Lighthouses:context1  404 tok in 18.9s
+[ 176888] DNA:context1  408 tok in 20.3s
+[ 177824] Lighthouses:story  414 tok in 21.4s
+[ 178804] DNA:story  465 tok in 23.0s
+[ 179424] Ancient Greek theatre:page  387 tok in 19.5s
+[ 179936] Ancient Greek theatre:highlights  68 tok in 4.7s
+[ 180555] Glaciers:page  386 tok in 21.3s
+[ 181066] Glaciers:highlights  68 tok in 4.8s
+[ 181970] Ancient Greek theatre:context0  403 tok in 22.3s
+[ 182850] Glaciers:context0  376 tok in 18.8s
+[ 183743] Ancient Greek theatre:context1  394 tok in 18.7s
+[ 184624] Glaciers:context1  377 tok in 18.8s
+[ 185607] Ancient Greek theatre:story  457 tok in 23.0s
+[ 186536] Glaciers:story  404 tok in 20.4s
+[ 187129] Steam engines:page  360 tok in 18.1s
+[ 187543] Monarch butterfly migration:page  176 tok in 10.7s
+[ 188017] Steam engines:highlights  57 tok in 5.9s
+[ 188302] Monarch butterfly migration:highlights  52 tok in 6.0s
+[ 189203] Steam engines:context0  397 tok in 20.5s
+[ 190032] Monarch butterfly migration:context0  395 tok in 19.6s
+[ 190926] Steam engines:context1  390 tok in 18.4s
+[ 191723] Monarch butterfly migration:context1  361 tok in 18.1s
+[ 192446] Monarch butterfly migration:story  408 tok in 18.6s
+[ 193369] Steam engines:story  425 tok in 23.3s
+[ 193986] Northern lights:page  383 tok in 17.5s
+[ 194485] Northern lights:highlights  59 tok in 4.3s
+[ 195380] Northern lights:context0  392 tok in 18.2s
+[ 196467] The Polynesian navigators:page  849 tok in 42.3s
+[ 197453] The Polynesian navigators:highlights  80 tok in 8.4s
+[ 198369] Northern lights:context1  413 tok in 24.1s
+[ 199285] The Polynesian navigators:context0  401 tok in 20.7s
+[ 200233] Northern lights:story  427 tok in 20.8s
+[ 201119] The Polynesian navigators:context1  373 tok in 18.3s
+[ 201533] Bread and yeast:page  180 tok in 12.6s
+[ 201841] Bread and yeast:highlights  71 tok in 4.7s
+[ 203291] The Polynesian navigators:story  461 tok in 25.9s
+[ 204083] Bread and yeast:context0  360 tok in 18.6s
+[ 204900] Bread and yeast:context1  386 tok in 17.1s
+[ 206001] Mars:page  872 tok in 40.7s
+[ 206665] Bread and yeast:story  345 tok in 16.2s
+[ 207661] Mars:highlights  67 tok in 6.9s
+[ 208559] Mars:context0  390 tok in 18.4s
+[ 209590] The first computers:page  801 tok in 40.5s
+[ 210468] Mars:context1  371 tok in 19.7s
+[ 211397] The first computers:highlights  71 tok in 9.5s
+[ 212277] The first computers:context0  377 tok in 18.0s
+[ 213746] Mars:story  460 tok in 26.1s
+[ 214163] Origami:page  182 tok in 9.3s
+[ 214452] Origami:highlights  50 tok in 3.9s
+[ 215358] The first computers:context1  401 tok in 23.2s
+[ 216141] Origami:context0  347 tok in 19.5s
+[ 217560] The first computers:story  479 tok in 24.5s
+[ 218397] Origami:context1  400 tok in 19.8s
+[ 219012] Origami:story  296 tok in 14.1s
+[ 220133] Rivers and deltas:page  886 tok in 41.9s
+[ 221163] Rivers and deltas:highlights  87 tok in 6.7s
+[ 222242] The Terracotta Army:page  842 tok in 41.7s
+[ 223136] Rivers and deltas:context0  384 tok in 21.0s
+[ 224121] The Terracotta Army:highlights  86 tok in 8.0s
+[ 225007] Rivers and deltas:context1  374 tok in 18.8s
+[ 225914] The Terracotta Army:context0  399 tok in 21.7s
+[ 226806] The Terracotta Army:context1  381 tok in 17.1s
+[ 228342] Rivers and deltas:story  510 tok in 28.9s
+[ 228969] Bioluminescence:page  391 tok in 18.3s
+[ 230445] The Terracotta Army:story  494 tok in 27.8s
+[ 230973] Bioluminescence:highlights  80 tok in 7.2s
+[ 231389] Clocks and timekeeping:page  175 tok in 11.1s
+[ 231675] Clocks and timekeeping:highlights  54 tok in 4.0s
+[ 232598] Bioluminescence:context0  406 tok in 22.3s
+[ 233409] Clocks and timekeeping:context0  369 tok in 18.3s
+[ 234326] Bioluminescence:context1  400 tok in 18.8s
+[ 235165] Clocks and timekeeping:context1  396 tok in 19.5s
+[ 236137] Bioluminescence:story  443 tok in 22.1s
+[ 236839] Clocks and timekeeping:story  386 tok in 16.8s
+done 236839

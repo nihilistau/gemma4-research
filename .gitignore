@@ -19,3 +19,4 @@ data/eval/companion/
 data/tokenizer/
 results/E02/server.*.log
 results/E02/server.pid
+results/E02/gpu.lock

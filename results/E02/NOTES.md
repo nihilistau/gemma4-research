@@ -32,3 +32,5 @@ Counts are Gemma 4 tokens (HF `google/gemma-4-26B-A4B-it` tokenizer) of the rend
 - Spotted in Primer's DB: the stored "Battering ram" page describes a trebuchet. It's a Primer content bug and is kept as-is.
 
 ## Primer generation status
+
+- **primer (final):** calib 240628 tokens / 341 docs, eval 54988 tokens / 83 docs (built 2026-11-22T22:25:20).

@@ -135,16 +135,16 @@
    "draft": 24,
    "highlights": 49,
    "story": 3,
-   "gen_page": 6,
-   "gen_highlights": 5,
-   "gen_context": 9,
-   "gen_story": 4
+   "gen_page": 60,
+   "gen_highlights": 60,
+   "gen_context": 120,
+   "gen_story": 59
   },
   "calib": {
-   "groups": 35,
-   "docs": 121,
-   "tokens": 60051,
-   "max_doc_tokens": 1031,
+   "groups": 78,
+   "docs": 341,
+   "tokens": 240628,
+   "max_doc_tokens": 1597,
    "docs_over_8k": 0,
    "by_source": {
     "primer-db-page-storyteller": 13,
@@ -153,17 +153,17 @@
     "primer-db-draft-reference": 19,
     "primer-db-story": 3,
     "primer-db-page-web": 2,
-    "primer-gen-page": 5,
-    "primer-gen-highlights": 4,
-    "primer-gen-context": 7,
-    "primer-gen-story": 3
+    "primer-gen-page": 48,
+    "primer-gen-highlights": 48,
+    "primer-gen-context": 96,
+    "primer-gen-story": 47
    }
   },
   "eval": {
-   "groups": 8,
-   "docs": 28,
-   "tokens": 14491,
-   "max_doc_tokens": 857,
+   "groups": 19,
+   "docs": 83,
+   "tokens": 54988,
+   "max_doc_tokens": 1498,
    "docs_over_8k": 0,
    "by_source": {
     "primer-db-page-reference": 7,
@@ -171,15 +171,15 @@
     "primer-db-highlights": 9,
     "primer-db-page-web": 1,
     "primer-db-page-storyteller": 1,
-    "primer-gen-page": 1,
-    "primer-gen-highlights": 1,
-    "primer-gen-context": 2,
-    "primer-gen-story": 1
+    "primer-gen-page": 12,
+    "primer-gen-highlights": 12,
+    "primer-gen-context": 24,
+    "primer-gen-story": 12
    },
    "dup_with_calib": 0,
    "group_overlap": 0
   },
-  "built": "2026-11-22T21:32:30",
+  "built": "2026-11-22T22:25:20",
   "secs": 1
  }
 }

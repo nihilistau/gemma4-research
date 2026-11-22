@@ -1,0 +1,116 @@
+2026-11-22T22:08:39  start
+Cloning into 'C:\Projects\llama-cpp-b11963-ppl'...
+Note: switching to '39febd2adb947b70da35e95f9351b3bf58ad170a'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+Updating files:  11% (456/3942)
+Updating files:  12% (474/3942)
+Updating files:  13% (513/3942)
+Updating files:  14% (552/3942)
+Updating files:  15% (592/3942)
+Updating files:  16% (631/3942)
+Updating files:  17% (671/3942)
+Updating files:  18% (710/3942)
+Updating files:  19% (749/3942)
+Updating files:  20% (789/3942)
+Updating files:  21% (828/3942)
+Updating files:  22% (868/3942)
+Updating files:  23% (907/3942)
+Updating files:  24% (947/3942)
+Updating files:  24% (981/3942)
+Updating files:  25% (986/3942)
+Updating files:  26% (1025/3942)
+Updating files:  27% (1065/3942)
+Updating files:  28% (1104/3942)
+Updating files:  29% (1144/3942)
+Updating files:  30% (1183/3942)
+Updating files:  31% (1223/3942)
+Updating files:  32% (1262/3942)
+Updating files:  33% (1301/3942)
+Updating files:  34% (1341/3942)
+Updating files:  35% (1380/3942)
+Updating files:  36% (1420/3942)
+Updating files:  37% (1459/3942)
+Updating files:  38% (1498/3942)
+Updating files:  39% (1538/3942)
+Updating files:  40% (1577/3942)
+Updating files:  41% (1617/3942)
+Updating files:  42% (1656/3942)
+Updating files:  43% (1696/3942)
+Updating files:  44% (1735/3942)
+Updating files:  45% (1774/3942)
+Updating files:  46% (1814/3942)
+Updating files:  47% (1853/3942)
+Updating files:  48% (1893/3942)
+Updating files:  49% (1932/3942)
+Updating files:  50% (1971/3942)
+Updating files:  51% (2011/3942)
+Updating files:  52% (2050/3942)
+Updating files:  52% (2057/3942)
+Updating files:  53% (2090/3942)
+Updating files:  54% (2129/3942)
+Updating files:  55% (2169/3942)
+Updating files:  56% (2208/3942)
+Updating files:  57% (2247/3942)
+Updating files:  58% (2287/3942)
+Updating files:  59% (2326/3942)
+Updating files:  60% (2366/3942)
+Updating files:  61% (2405/3942)
+Updating files:  62% (2445/3942)
+Updating files:  62% (2473/3942)
+Updating files:  63% (2484/3942)
+Updating files:  64% (2523/3942)
+Updating files:  65% (2563/3942)
+Updating files:  66% (2602/3942)
+Updating files:  67% (2642/3942)
+Updating files:  68% (2681/3942)
+Updating files:  69% (2720/3942)
+Updating files:  70% (2760/3942)
+Updating files:  71% (2799/3942)
+Updating files:  72% (2839/3942)
+Updating files:  73% (2878/3942)
+Updating files:  74% (2918/3942)
+Updating files:  75% (2957/3942)
+Updating files:  76% (2996/3942)
+Updating files:  77% (3036/3942)
+Updating files:  78% (3075/3942)
+Updating files:  79% (3115/3942)
+Updating files:  80% (3154/3942)
+Updating files:  81% (3194/3942)
+Updating files:  82% (3233/3942)
+Updating files:  83% (3272/3942)
+Updating files:  84% (3312/3942)
+Updating files:  85% (3351/3942)
+Updating files:  86% (3391/3942)
+Updating files:  87% (3430/3942)
+Updating files:  88% (3469/3942)
+Updating files:  89% (3509/3942)
+Updating files:  90% (3548/3942)
+Updating files:  90% (3576/3942)
+Updating files:  91% (3588/3942)
+Updating files:  92% (3627/3942)
+Updating files:  93% (3667/3942)
+Updating files:  94% (3706/3942)
+Updating files:  95% (3745/3942)
+Updating files:  96% (3785/3942)
+Updating files:  97% (3824/3942)
+Updating files:  98% (3864/3942)
+Updating files:  99% (3903/3942)
+Updating files: 100% (3942/3942)
+Updating files: 100% (3942/3942), done.
+2026-11-22T22:08:59  patched 2 tokenize calls
+2026-11-22T22:08:59  waiting for E02 finisher + gpu.lock

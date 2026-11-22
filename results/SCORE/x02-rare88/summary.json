@@ -1,0 +1,40 @@
+{
+ "tag": "x02-rare88",
+ "env": [
+  "SP_G4_EXPERT_MASK=D:\\Files\\Projects\\Gemma4-Research\\results\\X02\\masks\\rare88.txt"
+ ],
+ "sets": {
+  "companion": {
+   "docs": 16,
+   "model_tokens": 38594,
+   "nll_model": 2.1435099392534753,
+   "ppl_model": 8.529322555108996,
+   "truncated": 4,
+   "secs": 1059
+  },
+  "primer": {
+   "docs": 83,
+   "model_tokens": 23535,
+   "nll_model": 0.8038198975446892,
+   "ppl_model": 2.234058524635996,
+   "truncated": 0,
+   "secs": 1329
+  },
+  "code": {
+   "docs": 26,
+   "model_tokens": 52285,
+   "nll_model": 2.3078047983525782,
+   "ppl_model": 10.052333517536033,
+   "truncated": 0,
+   "secs": 1531
+  },
+  "generic": {
+   "docs": 91,
+   "model_tokens": 59400,
+   "nll_model": 2.936195756229086,
+   "ppl_model": 18.84402252596696,
+   "truncated": 0,
+   "secs": 1467
+  }
+ }
+}

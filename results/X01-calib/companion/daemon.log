@@ -1,0 +1,431 @@
+[2m2026-11-22T14:12:35.331279Z[0m [32m INFO[0m [2msp_daemon::daemon[0m[2m:[0m sp-daemon inner starting (model=D:/F/shannon-prime-repos/models/gemma4-26b-a4b.sp-model)
+[2m2026-11-22T14:12:35.377351Z[0m [32m INFO[0m [2msp_daemon::daemon[0m[2m:[0m arch: vocab=262144 n_layers=30 hidden=2816
+[2m2026-11-22T14:12:35.377406Z[0m [32m INFO[0m [2msp_daemon::daemon[0m[2m:[0m C2 recall geometry: 5 global layers x g_kvd 1024 (g_nkv 2 x g_hd 512) x 16 q-heads, L5 layer 3 (tag g5x512h16L3)
+[2m2026-11-22T14:12:35.377436Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m PERSIST-KV: caches tagged for model gemma4-26b-a4b.sp-model|a11|L30|h2816|g5x512h16L3
+[2m2026-11-22T14:12:35.444366Z[0m [32m INFO[0m [2msp_daemon::daemon[0m[2m:[0m L1 FFI OK — session_position=0
+[2m2026-11-22T14:12:35.741042Z[0m [32m INFO[0m [2msp_daemon::daemon[0m[2m:[0m tokenizer built: arch_id=11 eos_ids=[1, 106]
+[2m2026-11-22T14:12:35.741118Z[0m [32m INFO[0m [2msp_daemon::daemon[0m[2m:[0m no draft model — single-model mode
+[2m2026-11-22T14:12:35.741123Z[0m [32m INFO[0m [2msp_daemon::daemon[0m[2m:[0m no memo model — /v1/dialogue endpoint will return HTTP 501
+[2m2026-11-22T14:12:35.741128Z[0m [32m INFO[0m [2msp_daemon::daemon[0m[2m:[0m ledger-autowire: PoUW ledger autowire disabled (--pouw-ledger-path empty)
+[2m2026-11-22T14:12:35.741382Z[0m [32m INFO[0m [2msp_daemon::daemon[0m[2m:[0m node pubkey: d5723ddd9ed8e25d80547a193dcbb9c501cd4b62b40d3eef6636bb30c90a4b11
+[2m2026-11-22T14:12:35.741404Z[0m [32m INFO[0m [2msp_daemon::daemon[0m[2m:[0m WIRE-CUDA: sp_session_register_forward_backend OK on TARGET session — prefill routes to gemma3_forward_cuda / qwen3_forward_cuda (CUDA PTX)
+[2m2026-11-22T14:12:35.741547Z[0m [32m INFO[0m [2msp_daemon::daemon[0m[2m:[0m WIRE-CUDA-DECODE B2: SWA-ring mode armed at open (SP_G4_KV_RING_W=2048, CRT-bridged)
+    [g4-moe] EXPERT STREAMING armed: 128 experts x 30 layers stay HOST-side (~10.63 GB not uploaded); per-expert slot = 2.84 MB (gate_up 1.89 + down 0.95), 8 used/token/layer
+    [g4-hf] P1 ARMED: slot table mapped (3840 entries), device top-8 speculation + parity against moe_topk_host
+    [g4-moe] EXPERT CACHE: 1765/3840 slots resident (5.50 GB, 46.0% of all experts), eviction decayed-frequency (SP_MOE_EVICT_HL)
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.77 GB
+    [g4-kv] RING mode: Wring=2048 Jmax=64 (SWA owners ring+journal; globals full-cache)
+[2m2026-11-22T14:12:36.725066Z[0m [32m INFO[0m [2msp_daemon::daemon[0m[2m:[0m WIRE-CUDA-DECODE: sp_session_register_kvdecode_backend OK on TARGET session (Pmax=20000) — sp_decode_step routes to gemma4_kv_decode_logits (persistent-KV dense model decode)
+[2m2026-11-22T14:12:36.725421Z[0m [33m WARN[0m [2msp_daemon::daemon[0m[2m:[0m B3 AUTONOMOUS RECALL: failed to read registry D:\Files\Projects\Gemma4-Research\results\X01-calib\companion\probe-var\memory\registry.jsonl: The system cannot find the path specified. (os error 3) — auto_recall disabled
+[2m2026-11-22T14:12:36.725500Z[0m [32m INFO[0m [2msp_daemon::daemon[0m[2m:[0m STORE-MERGE: 0 memory-okf concept(s) merged into the recall set from 0
+[2m2026-11-22T14:12:36.725510Z[0m [32m INFO[0m [2msp_daemon::daemon[0m[2m:[0m PoUW: mining off (SP_POUW_MINING unset) — no sieve, no receipts
+[2m2026-11-22T14:12:36.725516Z[0m [32m INFO[0m [2msp_daemon::daemon[0m[2m:[0m QUIC mesh disabled (quic_port=0); pass --quic-port <N> or SP_QUIC_PORT=<N> to enable
+[2m2026-11-22T14:12:36.727242Z[0m [32m INFO[0m [2msp_daemon::daemon[0m[2m:[0m listening on 127.0.0.1:3093
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.06 GB
+    [g4-kv] VRAM budget at batched prefill (first): budget 10989 MiB, usage 8656 MiB, headroom 2333 MiB, batched scratch 44 MiB; commit headroom 43375 MiB of a 84279 MiB limit
+    [g4-gemm] weight GEMM: FP16 tensor-core (cublasGemmEx, fp32 accumulate)
+    [g4-gemm] Q4 -> fp16 dequant: 8 weights per thread
+    [g4-kv] prefill attention: V2 (coalesced QK)
+    [g4-kv] prefill attention: GEMM (tensor-core S = QK^T, softmax, O = PV) serves
+    [g4-moe] arena pin: 60 ok / 0 refused, 12.85 GB in 0.00s -> DIRECT H2D from the arena (block scales pinned: 60 ok / 0 refused)
+    [g4-moe] MoE branch LIVE, expert-major (L=0 n_tok=286 NE=128 NU=8)
+    [g4-moe] prefill lane: batched-prefill misses evict only from the top 256 of 1765 slots (SP_G4_MOE_PF_LANE)
+    [g4-moe] overlap: PREFILL too (SP_G4_MOE_OVERLAP_PREFILL=1; needs SP_G4_MOE_OVERLAP=1)
+    [g4-moe] EXPERT STAGING OVERLAP ON (SP_G4_MOE_OVERLAP=1): misses copy on a second stream and the compute waits per expert
+    [g4-moe] GROUPED expert launch ON (SP_G4_MOE_GROUPED=1)
+    [g4-ck] phase reached: prefill_batched:end
+    [g4-ck] phase reached: prefill_batched:after_free
+    [g4-ck] phase reached: decode_logits:entry
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] decode attention: SPLIT-K (flash-decoding) serves
+    [g4-kv] TILED decode attention armed: tile=1024 (shared = tile+HD floats, not Pmax)
+    [g4-moe] CPU-miss path ON (SP_G4_MOE_CPU=1, threads 4, admit in-flight cap 16, GELU on the CPU, bit-exact via this card's MUFU tables)
+[2m2026-11-22T14:12:42.551707Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 288 tok, 1 scored from 287, prefix BATCHED, nll 0.8447, 5267 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 1.27 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:12:50.160678Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 6042 tok, 1 scored from 6041, prefix BATCHED, nll 0.7814, 7527 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.20 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:12:51.811045Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 928 tok, 1 scored from 927, prefix BATCHED, nll 2.6896, 1644 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.48 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:12:55.178958Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 2264 tok, 1 scored from 2263, prefix BATCHED, nll 1.4189, 3354 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.35 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:12:57.375064Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 1670 tok, 1 scored from 1669, prefix BATCHED, nll 0.6953, 2186 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.14 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:12:58.944907Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 676 tok, 1 scored from 675, prefix BATCHED, nll 1.2198, 1566 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 1.24 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:13:06.686894Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 5917 tok, 1 scored from 5916, prefix BATCHED, nll 5.2062, 7725 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 1.13 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:13:13.854334Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 5373 tok, 1 scored from 5372, prefix BATCHED, nll 0.9245, 7149 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 1.21 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:13:21.297353Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 5766 tok, 1 scored from 5765, prefix BATCHED, nll 0.2105, 7423 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 1.22 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:13:28.722510Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 5823 tok, 1 scored from 5822, prefix BATCHED, nll 0.3318, 7400 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 1.21 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:13:36.100893Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 5740 tok, 1 scored from 5739, prefix BATCHED, nll 3.7648, 7359 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 1.22 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:13:43.623078Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 5814 tok, 1 scored from 5813, prefix BATCHED, nll 1.8878, 7505 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 1.24 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:13:51.074204Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 5904 tok, 1 scored from 5903, prefix BATCHED, nll 6.0838, 7437 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.06 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:13:52.071221Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 256 tok, 1 scored from 255, prefix BATCHED, nll 1.2962, 994 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 1.25 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:13:59.544601Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 5933 tok, 1 scored from 5932, prefix BATCHED, nll 5.2148, 7460 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 1.24 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:14:07.073561Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 5880 tok, 1 scored from 5879, prefix BATCHED, nll 5.1132, 7514 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.16 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:14:08.618745Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 764 tok, 1 scored from 763, prefix BATCHED, nll 1.7058, 1542 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 1.24 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:14:16.134555Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 5919 tok, 1 scored from 5918, prefix BATCHED, nll 3.9012, 7498 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 1.27 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:14:23.672657Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 6023 tok, 1 scored from 6022, prefix BATCHED, nll 5.5727, 7523 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 1.18 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:14:30.779511Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 5631 tok, 1 scored from 5630, prefix BATCHED, nll 3.9125, 7092 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 1.25 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:14:38.202994Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 5966 tok, 1 scored from 5965, prefix BATCHED, nll 4.5463, 7410 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 1.23 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:14:45.475991Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 5831 tok, 1 scored from 5830, prefix BATCHED, nll 4.7703, 7258 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 1.19 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:14:52.574472Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 5685 tok, 1 scored from 5684, prefix BATCHED, nll 5.4568, 7086 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.18 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:14:54.056641Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 872 tok, 1 scored from 871, prefix BATCHED, nll 4.1200, 1478 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.18 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:14:55.737025Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 840 tok, 1 scored from 839, prefix BATCHED, nll 3.2546, 1677 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 1.16 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:15:02.975425Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 5537 tok, 1 scored from 5536, prefix BATCHED, nll 11.9490, 7218 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 1.15 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:15:10.194478Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 5471 tok, 1 scored from 5470, prefix BATCHED, nll 1.0307, 7201 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 1.21 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:15:17.632565Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 5765 tok, 1 scored from 5764, prefix BATCHED, nll 3.6671, 7427 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 1.27 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:15:25.366881Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 6048 tok, 1 scored from 6047, prefix BATCHED, nll 0.9297, 7701 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 1.20 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:15:32.726934Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 5726 tok, 1 scored from 5725, prefix BATCHED, nll 0.6850, 7338 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 1.23 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:15:40.072213Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 5848 tok, 1 scored from 5847, prefix BATCHED, nll 4.5570, 7327 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.14 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:15:41.509786Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 676 tok, 1 scored from 675, prefix BATCHED, nll 1.9526, 1434 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 1.27 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:15:49.152248Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 6047 tok, 1 scored from 6046, prefix BATCHED, nll 1.0381, 7618 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 1.26 GB
+    [g4-moe] expert cache: 47.9% hit (125684 hit / 136460 miss)
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:15:56.546733Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 5987 tok, 1 scored from 5986, prefix BATCHED, nll 0.1495, 7377 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 1.24 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:16:04.180342Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 5921 tok, 1 scored from 5920, prefix BATCHED, nll 3.6225, 7611 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.08 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:16:05.316456Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 365 tok, 1 scored from 364, prefix BATCHED, nll 3.2197, 1133 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 1.21 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:16:12.693730Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 5773 tok, 1 scored from 5772, prefix BATCHED, nll 2.3277, 7362 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 1.19 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:16:19.950645Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 5663 tok, 1 scored from 5662, prefix BATCHED, nll 7.7673, 7240 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.95 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:16:26.250592Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 4528 tok, 1 scored from 4527, prefix BATCHED, nll 1.3669, 6285 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 1.26 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:16:33.863730Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 5989 tok, 1 scored from 5988, prefix BATCHED, nll 3.0263, 7594 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 1.19 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:16:41.002432Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 5680 tok, 1 scored from 5679, prefix BATCHED, nll 3.8902, 7123 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 1.17 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:16:47.925957Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 5558 tok, 1 scored from 5557, prefix BATCHED, nll 6.7935, 6910 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 1.21 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:16:55.351277Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 5755 tok, 1 scored from 5754, prefix BATCHED, nll 5.3824, 7411 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.13 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:16:56.689770Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 631 tok, 1 scored from 630, prefix BATCHED, nll 1.2378, 1335 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 1.26 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:17:04.242792Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 6018 tok, 1 scored from 6017, prefix BATCHED, nll 0.7806, 7524 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.85 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:17:09.209348Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 4063 tok, 1 scored from 4062, prefix BATCHED, nll 0.9871, 4952 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 1.25 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:17:16.559781Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 5962 tok, 1 scored from 5961, prefix BATCHED, nll 1.8780, 7329 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.88 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:17:22.198419Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 4167 tok, 1 scored from 4166, prefix BATCHED, nll 0.8988, 5626 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 1.07 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:17:29.171596Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 5105 tok, 1 scored from 5104, prefix BATCHED, nll 0.4710, 6958 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 1.21 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:17:36.168070Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 5765 tok, 1 scored from 5764, prefix BATCHED, nll 0.7062, 6964 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 1.27 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:17:43.562894Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 6032 tok, 1 scored from 6031, prefix BATCHED, nll 0.7027, 7371 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.46 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:17:46.833162Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 2200 tok, 1 scored from 2199, prefix BATCHED, nll 0.1991, 3263 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 1.27 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:17:54.350636Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 6026 tok, 1 scored from 6025, prefix BATCHED, nll 0.2426, 7489 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.22 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:17:55.957270Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 1054 tok, 1 scored from 1053, prefix BATCHED, nll 0.9672, 1589 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.96 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:18:02.058410Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 4567 tok, 1 scored from 4566, prefix BATCHED, nll 0.8844, 6088 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 1.24 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:18:09.639275Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 5925 tok, 1 scored from 5924, prefix BATCHED, nll 1.0615, 7561 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.71 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:18:14.287323Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 3361 tok, 1 scored from 3360, prefix BATCHED, nll 1.7352, 4639 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.22 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:18:16.138743Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 1031 tok, 1 scored from 1030, prefix BATCHED, nll 2.2261, 1847 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.94 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:18:22.075259Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 4492 tok, 1 scored from 4491, prefix BATCHED, nll 0.2164, 5921 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.10 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:18:23.566520Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 483 tok, 1 scored from 482, prefix BATCHED, nll 3.9158, 1488 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.58 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:18:27.462857Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 2755 tok, 1 scored from 2754, prefix BATCHED, nll 1.7977, 3888 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.49 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:18:31.136698Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 2325 tok, 1 scored from 2324, prefix BATCHED, nll 2.0459, 3668 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.46 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:18:34.608482Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 2178 tok, 1 scored from 2177, prefix BATCHED, nll 2.7471, 3466 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.45 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:18:37.849337Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 2120 tok, 1 scored from 2119, prefix BATCHED, nll 5.1853, 3236 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.52 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:18:41.526683Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 2485 tok, 1 scored from 2484, prefix BATCHED, nll 1.4374, 3668 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.09 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:18:42.809523Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 442 tok, 1 scored from 441, prefix BATCHED, nll 2.9439, 1280 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.19 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:18:44.366510Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 885 tok, 1 scored from 884, prefix BATCHED, nll 1.1821, 1553 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.17 GB
+    [g4-moe] expert cache: 48.3% hit (253215 hit / 271073 miss)
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:18:46.057110Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 813 tok, 1 scored from 812, prefix BATCHED, nll 2.6083, 1686 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 1.14 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:18:53.177912Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 5419 tok, 1 scored from 5418, prefix BATCHED, nll 0.4197, 7100 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.33 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:18:55.447540Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 1586 tok, 1 scored from 1585, prefix BATCHED, nll 2.0821, 2265 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.02 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:18:56.428719Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 94 tok, 1 scored from 93, prefix BATCHED, nll 5.0506, 979 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 1.27 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:19:03.836108Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 6026 tok, 1 scored from 6025, prefix BATCHED, nll 0.3672, 7359 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.56 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:19:07.754652Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 2667 tok, 1 scored from 2666, prefix BATCHED, nll 1.8077, 3911 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.50 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:19:11.291292Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 2361 tok, 1 scored from 2360, prefix BATCHED, nll 2.1775, 3528 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.53 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:19:15.097732Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 2503 tok, 1 scored from 2502, prefix BATCHED, nll 4.0343, 3799 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.61 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:19:19.341485Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 2879 tok, 1 scored from 2878, prefix BATCHED, nll 3.3751, 4237 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.54 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:19:23.253680Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 2560 tok, 1 scored from 2559, prefix BATCHED, nll 3.9891, 3906 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.38 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:19:25.569223Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 1794 tok, 1 scored from 1793, prefix BATCHED, nll 3.4655, 2310 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.06 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:19:26.760945Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 300 tok, 1 scored from 299, prefix BATCHED, nll 3.0768, 1189 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.46 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:19:30.012355Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 2184 tok, 1 scored from 2183, prefix BATCHED, nll 2.2374, 3245 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.24 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:19:31.911971Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 1156 tok, 1 scored from 1155, prefix BATCHED, nll 3.0932, 1895 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 1.13 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:19:38.705334Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 5366 tok, 1 scored from 5365, prefix BATCHED, nll 0.4751, 6778 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 1.21 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:19:46.005559Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 5768 tok, 1 scored from 5767, prefix BATCHED, nll 0.8524, 7283 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.08 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:19:47.125924Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 375 tok, 1 scored from 374, prefix BATCHED, nll 4.7971, 1118 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.70 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:19:51.607481Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 3320 tok, 1 scored from 3319, prefix BATCHED, nll 0.7969, 4473 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.27 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:19:53.557160Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 1271 tok, 1 scored from 1270, prefix BATCHED, nll 2.4462, 1945 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 1.21 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:20:00.687918Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 5742 tok, 1 scored from 5741, prefix BATCHED, nll 3.3317, 7115 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.33 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:20:02.883948Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 1550 tok, 1 scored from 1549, prefix BATCHED, nll 2.3786, 2191 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 1.03 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:20:09.746573Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 4904 tok, 1 scored from 4903, prefix BATCHED, nll 1.6294, 6851 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.49 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:20:13.501319Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 2309 tok, 1 scored from 2308, prefix BATCHED, nll 2.4620, 3749 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 1.25 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:20:20.604552Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 5932 tok, 1 scored from 5931, prefix BATCHED, nll 2.9049, 7085 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 1.14 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:20:27.349527Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 5430 tok, 1 scored from 5429, prefix BATCHED, nll 0.2823, 6729 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.81 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:20:32.145252Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 3847 tok, 1 scored from 3846, prefix BATCHED, nll 1.4786, 4785 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.90 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:20:37.831101Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 4285 tok, 1 scored from 4284, prefix BATCHED, nll 0.2093, 5671 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.49 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:20:41.029835Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 2320 tok, 1 scored from 2319, prefix BATCHED, nll 0.7376, 3190 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.38 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:20:43.229492Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 1805 tok, 1 scored from 1804, prefix BATCHED, nll 0.3677, 2193 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.50 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T14:20:46.469117Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 2377 tok, 1 scored from 2376, prefix BATCHED, nll 0.2514, 3230 ms — the resident cache was not touched

@@ -1,1 +1,6 @@
 2026-11-22T23:00:45  waiting for e01b_chain
+2026-11-22T23:41:50  E01b finished: 2026-11-22T23:41:46  done
+2026-11-22T23:41:50  engine baseline (stock-k8) on eval sets
+2026-11-23T01:12:32  baseline exit 0
+2026-11-23T01:12:32  X01 calib trace
+2026-11-23T01:51:35  x01 exit 0

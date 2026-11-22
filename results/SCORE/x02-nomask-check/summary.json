@@ -1,0 +1,14 @@
+{
+ "tag": "x02-nomask-check",
+ "env": [],
+ "sets": {
+  "primer": {
+   "docs": 4,
+   "model_tokens": 1199,
+   "nll_model": 0.5205839445831579,
+   "ppl_model": 1.6830101474678563,
+   "truncated": 0,
+   "secs": 66
+  }
+ }
+}

@@ -1,0 +1,3 @@
+[code] 3/3 docs, 4217 tokens, 11s
+[code] parsed 4211 prefill tokens (sent 4217, skipped 0 over-cap docs, trace 15 MB)
+{"source": "kairos-engine SP_MOE_TRACE (stock QAT sp-model)"}

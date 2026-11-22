@@ -17,7 +17,7 @@ while (Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match 'sco
 Say "relinking sp-daemon"
 (Get-Item "$eng\tools\sp_daemon\src\main.rs").LastWriteTime = Get-Date
 cmd.exe /c "`"$eng\build-wirecuda.bat`"" *> "$root\results\X02\build.log"
-if ((Get-Content "$root\results\X02\build.log" -Tail 3) -notmatch 'EXITCODE=0') { Say "BUILD FAILED - stopping"; exit 1 }
+if (-not (Select-String "$root\results\X02\build.log" -Pattern 'EXITCODE=0' -Quiet)) { Say "BUILD FAILED - stopping"; exit 1 }
 $exe = Get-Item "$eng\tools\sp_daemon\target-wirecuda\release\sp-daemon.exe"
 Say "built $($exe.LastWriteTime)"
 

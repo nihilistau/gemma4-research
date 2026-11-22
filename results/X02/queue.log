@@ -1,1 +1,10 @@
 2026-11-23T06:08:17  waiting for the generic rescore + its finisher
+2026-11-23T06:20:20  relinking sp-daemon
+2026-11-23T06:21:11  BUILD FAILED - stopping
+2026-11-23T06:46:10  waiting for the generic rescore + its finisher
+2026-11-23T06:46:11  relinking sp-daemon
+2026-11-23T06:46:42  built 11/23/2026 06:46:42
+2026-11-23T06:46:42  verify 1: rare88 never routed (trace)
+2026-11-23T06:47:00  masked-expert selections / all selections: 0 1010640 ; mask banner: True
+2026-11-23T06:47:00  verify 2: no mask = byte-identical to last night
+2026-11-23T06:48:10  no-mask identical: True

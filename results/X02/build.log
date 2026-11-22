@@ -1,0 +1,300 @@
+[env-common] paths pinned: SP_REPO_ROOT=D:\F\shannon-prime-repos
+[env-common] toolchain pins: CPU=MinGW-gcc-15.2 (build/), CUDA-host=VS2019 BT + CUDA 13.2, Tier3-MSVC-parity=VS18 (D:), Vulkan >= 1.3.250, Hexagon SDK C:\Qualcomm\Hexagon_SDK\5.5.6.0
+[env-cuda] VS2019 BT + CUDA 13.2 activated.  SP_CUDA_ARCH=75  SP_BUILD_DIR=D:\F\shannon-prime-repos\shannon-prime-system-engine\build-cuda
+   Compiling sp-daemon v0.1.0 (D:\F\shannon-prime-repos\shannon-prime-kairos\engine\tools\sp_daemon)
+warning: sp-daemon@0.1.0: WIRE-CUDA: linking sp_cuda_daemon_backend + cudart + cublas + cublasLt
+warning: unused import: `std::collections::HashMap`
+  --> src\network\ring2_quic.rs:21:5
+   |
+21 | use std::collections::HashMap;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `sp_model_store_qm` redeclared with a different signature
+   --> D:\F\shannon-prime-repos\shannon-prime-kairos\engine\tools\sp_daemon\target-wirecuda\release\build\sp-daemon-75d37e5805f93591\out/sp_bindings.rs:321:5
+    |
+321 | /     pub fn sp_model_store_qm(
+322 | |         m: *mut sp_model,
+323 | |         qm: *mut qwen3_model,
+324 | |         free_fn: ::std::option::Option<unsafe extern "C" fn(arg1: *mut qwen3_model)>,
+325 | |     );
+    | |      ^
+    | |      |
+    | |______`sp_model_store_qm` previously declared here
+    |        this signature doesn't match the previous declaration
+    |
+    = note: expected `unsafe extern "C" fn(*mut ffi_l1::sp_model, *mut ffi_l1::qwen3_model, Option<unsafe extern "C" fn(*mut ffi_l1::qwen3_model)>)`
+               found `unsafe extern "C" fn(*mut memo_routing::ffi::sp_model, *mut memo_routing::ffi::qwen3_model, Option<unsafe extern "C" fn(*mut memo_routing::ffi::qwen3_model)>)`
+    = note: `#[warn(clashing_extern_declarations)]` on by default
+
+warning: `sp_session_register_kvdecode_backend` redeclared with a different signature
+   --> D:\F\shannon-prime-repos\shannon-prime-kairos\engine\tools\sp_daemon\target-wirecuda\release\build\sp-daemon-75d37e5805f93591\out/sp_bindings.rs:681:5
+    |
+681 | /     pub fn sp_session_register_kvdecode_backend(
+682 | |         s: *mut sp_session,
+683 | |         handle: *mut sp_kvdecode_handle,
+684 | |         dt: *const sp_kvdecode_dispatch_fn,
+685 | |     ) -> sp_status;
+    | |                   ^
+    | |                   |
+    | |___________________`sp_session_register_kvdecode_backend` previously declared here
+    |                     this signature doesn't match the previous declaration
+    |
+    = note: expected `unsafe extern "C" fn(*mut ffi_l1::sp_session, *mut ffi_l1::sp_kvdecode_handle, *const ffi_l1::sp_kvdecode_dispatch_fn) -> i32`
+               found `unsafe extern "C" fn(*mut memo_routing::ffi::sp_session, *mut memo_routing::ffi::sp_kvdecode_handle, *const memo_routing::ffi::sp_kvdecode_dispatch_fn) -> i32`
+
+warning: `sp_session_kvdecode_backend_dt` redeclared with a different signature
+   --> D:\F\shannon-prime-repos\shannon-prime-kairos\engine\tools\sp_daemon\target-wirecuda\release\build\sp-daemon-75d37e5805f93591\out/sp_bindings.rs:691:5
+    |
+691 |     pub fn sp_session_kvdecode_backend_dt(s: *const sp_session) -> *const sp_kvdecode_dispatch_fn;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |     |
+    |     `sp_session_kvdecode_backend_dt` previously declared here
+    |     this signature doesn't match the previous declaration
+    |
+    = note: expected `unsafe extern "C" fn(*const ffi_l1::sp_session) -> *const ffi_l1::sp_kvdecode_dispatch_fn`
+               found `unsafe extern "C" fn(*const memo_routing::ffi::sp_session) -> *const memo_routing::ffi::sp_kvdecode_dispatch_fn`
+
+warning: `sp-daemon` (lib) generated 4 warnings (run `cargo fix --lib -p sp-daemon` to apply 1 suggestion)
+warning: unnecessary parentheses around `let` scrutinee expression
+    --> src\routes.rs:4049:44
+     |
+4049 | ... = (if int2_decided || !cfg!(feature = "legacy_policy") { None } else { std::env::var("SP_B3_WC").ok().filter(|s| !s.is_empty()) }) { ...
+     |       ^                                                                                                                              ^
+     |
+     = note: `#[warn(unused_parens)]` (part of `#[warn(unused)]`) on by default
+help: remove these parentheses
+     |
+4049 -                         if let Some(wcp) = (if int2_decided || !cfg!(feature = "legacy_policy") { None } else { std::env::var("SP_B3_WC").ok().filter(|s| !s.is_empty()) }) {  // P1b: W_c = superseded
+4049 +                         if let Some(wcp) = if int2_decided || !cfg!(feature = "legacy_policy") { None } else { std::env::var("SP_B3_WC").ok().filter(|s| !s.is_empty()) }  {  // P1b: W_c = superseded
+     |
+
+warning: unnecessary parentheses around `let` scrutinee expression
+    --> src\routes.rs:5296:60
+     |
+5296 |                         } else if let Some((idx, score)) = (if int2_decided { None } else { best }) {
+     |                                                            ^                                      ^
+     |
+help: remove these parentheses
+     |
+5296 -                         } else if let Some((idx, score)) = (if int2_decided { None } else { best }) {
+5296 +                         } else if let Some((idx, score)) = if int2_decided { None } else { best }  {
+     |
+
+warning: value assigned to `t_prefill_ms` is never read
+    --> src\routes.rs:3107:28
+     |
+3107 |     let mut t_prefill_ms = 0u128;
+     |                            ^^^^^
+     |
+     = help: maybe it is overwritten before being read?
+     = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: value assigned to `judge_ok` is never read
+    --> src\routes.rs:4884:53
+     |
+4884 | ...                   judge_ok = false; break;
+     |                       ^^^^^^^^^^^^^^^^
+     |
+     = help: maybe it is overwritten before being read?
+
+warning: function `prefix_snapshot_restore` is never used
+    --> src\routes.rs:2351:4
+     |
+2351 | fn prefix_snapshot_restore(
+     |    ^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: field `0` is never read
+    --> src\routes.rs:6735:12
+     |
+6735 |     Handle(std::sync::MutexGuard<'a, crate::state::CudaKvDecodeHandle>, DeviceOwned),
+     |     ------ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |     |
+     |     field in this variant
+     |
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+     |
+6735 -     Handle(std::sync::MutexGuard<'a, crate::state::CudaKvDecodeHandle>, DeviceOwned),
+6735 +     Handle((), DeviceOwned),
+     |
+
+warning: field `0` is never read
+    --> src\routes.rs:6736:14
+     |
+6736 |     Fallback(std::sync::MutexGuard<'a, ()>, DeviceOwned),
+     |     -------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |     |
+     |     field in this variant
+     |
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+     |
+6736 -     Fallback(std::sync::MutexGuard<'a, ()>, DeviceOwned),
+6736 +     Fallback((), DeviceOwned),
+     |
+
+warning: associated function `new` is never used
+   --> src\sampler.rs:163:12
+    |
+162 | impl Sampler {
+    | ------------ associated function in this implementation
+163 |     pub fn new(params: SamplingParams) -> Self {
+    |            ^^^
+
+warning: method `rewind` is never used
+   --> src\session.rs:208:12
+    |
+ 91 | impl SpSession {
+    | -------------- method in this implementation
+...
+208 |     pub fn rewind(&mut self, n_tokens: usize) -> Result<(), String> {
+    |            ^^^^^^
+
+warning: method `name` is never used
+   --> src\spine.rs:164:8
+    |
+162 | pub trait Decider {
+    |           ------- method in this trait
+163 |     /// A stable name for telemetry.
+164 |     fn name(&self) -> &'static str;
+    |        ^^^^
+
+warning: function `live_pipeline` is never used
+   --> src\spine.rs:333:8
+    |
+333 | pub fn live_pipeline() -> Vec<Box<dyn Decider>> {
+    |        ^^^^^^^^^^^^^
+
+warning: struct `SpecResult` is never constructed
+  --> src\spec.rs:10:12
+   |
+10 | pub struct SpecResult {
+   |            ^^^^^^^^^^
+
+warning: function `spec_step` is never used
+  --> src\spec.rs:30:8
+   |
+30 | pub fn spec_step(
+   |        ^^^^^^^^^
+
+warning: function `argmax` is never used
+  --> src\spec.rs:89:8
+   |
+89 | pub fn argmax(logits: &[f32]) -> i32 {
+   |        ^^^^^^
+
+warning: fields `draft_session` and `node_signing_key` are never read
+   --> src\state.rs:67:9
+    |
+ 52 | pub struct AppState {
+    |            -------- fields in this struct
+...
+ 67 |     pub draft_session: Option<Mutex<SpSession>>,
+    |         ^^^^^^^^^^^^^
+...
+122 |     pub node_signing_key: SigningKey,
+    |         ^^^^^^^^^^^^^^^^
+
+warning: struct `TemplateError` is never constructed
+   --> src\tokenizer.rs:150:12
+    |
+150 | pub struct TemplateError {
+    |            ^^^^^^^^^^^^^
+
+warning: method `apply_template` is never used
+   --> src\tokenizer.rs:629:12
+    |
+344 | impl SptbTokenizer {
+    | ------------------ method in this implementation
+...
+629 |     pub fn apply_template(&self, messages: &[Message]) -> Result<String, TemplateError> {
+    |            ^^^^^^^^^^^^^^
+
+warning: field `forced_steps` is never read
+  --> src\tool_mask.rs:65:9
+   |
+53 | pub struct ToolMask {
+   |            -------- field in this struct
+...
+65 |     pub forced_steps: usize,
+   |         ^^^^^^^^^^^^
+
+warning: method `forced` is never used
+   --> src\tool_mask.rs:162:12
+    |
+ 68 | impl ToolMask {
+    | ------------- method in this implementation
+...
+162 |     pub fn forced(&mut self) -> Option<i32> {
+    |            ^^^^^^
+
+warning: constant `F_REJECT_FOREIGN` is never used
+  --> src\telepathy.rs:22:11
+   |
+22 | pub const F_REJECT_FOREIGN: u32  = 1 << 2;
+   |           ^^^^^^^^^^^^^^^^
+
+warning: fields `src`, `dst`, and `flags` are never read
+  --> src\telepathy.rs:92:9
+   |
+91 | pub struct LatentBridge {
+   |            ------------ fields in this struct
+92 |     pub src: String, pub dst: String, pub flags: u32, pub scale: f32,
+   |         ^^^              ^^^              ^^^^^
+
+warning: variable `REWIND_BOUND` should have a snake case name
+    --> src\routes.rs:2655:13
+     |
+2655 |         let REWIND_BOUND = rewind_bound;
+     |             ^^^^^^^^^^^^ help: convert the identifier to snake case: `rewind_bound`
+     |
+     = note: `#[warn(non_snake_case)]` (part of `#[warn(nonstandard_style)]`) on by default
+
+warning: `sp_model_to_gemma4` redeclared with a different signature
+    --> src\routes.rs:7868:9
+     |
+7868 |         pub fn sp_model_to_gemma4(m: *const c_void) -> *const c_void;
+     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ this signature doesn't match the previous declaration
+     |
+    ::: D:\F\shannon-prime-repos\shannon-prime-kairos\engine\tools\sp_daemon\target-wirecuda\release\build\sp-daemon-75d37e5805f93591\out/sp_bindings.rs:309:5
+     |
+ 309 |     pub fn sp_model_to_gemma4(m: *const sp_model) -> *mut qwen3_model;
+     |     ------------------------------------------------------------------ `sp_model_to_gemma4` previously declared here
+     |
+     = note: expected `unsafe extern "C" fn(*const ffi::sp_model) -> *mut ffi::qwen3_model`
+                found `unsafe extern "C" fn(*const c_void) -> *const c_void`
+     = note: `#[warn(clashing_extern_declarations)]` on by default
+
+warning: `sp_model_to_gemma4_moe` redeclared with a different signature
+    --> src\routes.rs:7872:9
+     |
+7872 |         pub fn sp_model_to_gemma4_moe(m: *const c_void) -> *const c_void;
+     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ this signature doesn't match the previous declaration
+     |
+    ::: D:\F\shannon-prime-repos\shannon-prime-kairos\engine\tools\sp_daemon\target-wirecuda\release\build\sp-daemon-75d37e5805f93591\out/sp_bindings.rs:318:5
+     |
+ 318 |     pub fn sp_model_to_gemma4_moe(m: *const sp_model) -> *mut qwen3_model;
+     |     ---------------------------------------------------------------------- `sp_model_to_gemma4_moe` previously declared here
+     |
+     = note: expected `unsafe extern "C" fn(*const ffi::sp_model) -> *mut ffi::qwen3_model`
+                found `unsafe extern "C" fn(*const c_void) -> *const c_void`
+
+warning: `sp_model_to_qwen36` redeclared with a different signature
+   --> src\qwen36_lane.rs:24:5
+    |
+ 24 |     fn sp_model_to_qwen36(m: *const crate::ffi::sp_model) -> *mut c_void;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ this signature doesn't match the previous declaration
+    |
+   ::: D:\F\shannon-prime-repos\shannon-prime-kairos\engine\tools\sp_daemon\target-wirecuda\release\build\sp-daemon-75d37e5805f93591\out/sp_bindings.rs:312:5
+    |
+312 |     pub fn sp_model_to_qwen36(m: *const sp_model) -> *mut qwen3_model;
+    |     ------------------------------------------------------------------ `sp_model_to_qwen36` previously declared here
+    |
+    = note: expected `unsafe extern "C" fn(*const ffi::sp_model) -> *mut ffi::qwen3_model`
+               found `unsafe extern "C" fn(*const ffi::sp_model) -> *mut c_void`
+
+warning: `sp-daemon` (bin "sp-daemon") generated 25 warnings (run `cargo fix --bin "sp-daemon" -p sp-daemon` to apply 2 suggestions)
+    Finished `release` profile [optimized] target(s) in 30.39s
+EXITCODE=0

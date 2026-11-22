@@ -1,7 +1,8 @@
 <bos><|turn>user
 Write `Design_files/components/core/Badge.d.ts` for the clockwork-dark project.<turn|>
 <|turn>model
-```typescript
+<|channel>thought
+<channel|>```typescript
 import * as React from "react";
 
 /**
@@ -21,7 +22,8 @@ export function Badge(props: BadgeProps): JSX.Element;
 <bos><|turn>user
 Write part 1 of 2 of `engine/social/typed.py` for the clockwork-dark project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
 """
 Typed world lines, read against the engine's offer (v0.23.0 addendum 4 §3, §3.1, W7; C2, R1).
 
@@ -282,7 +284,8 @@ def _reading_label(intent: dict[str, Any], result: dict[str, Any]) -> str:
 <bos><|turn>user
 Write part 2 of 2 of `engine/social/typed.py` for the clockwork-dark project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
     action, target = str(intent.get("action") or ""), str(intent.get("target") or "")
     if action == "do":
         row = next((r for r in world.activities() if r.get("id") == target), None) or {}
@@ -320,7 +323,8 @@ def mark(intent: Any, receipts: list[dict[str, Any]]) -> None:
 <bos><|turn>user
 Write `engine/hosting/admin/templates/sessions.html` for the clockwork-dark project.<turn|>
 <|turn>model
-```html
+<|channel>thought
+<channel|>```html
 {% extends "base.html" %}
 {% block title %}Sessions{% endblock %}
 {% block head %}<script src="/admin/static/admin.js" defer></script>{% endblock %}
@@ -390,7 +394,8 @@ Write `engine/hosting/admin/templates/sessions.html` for the clockwork-dark proj
 <bos><|turn>user
 Write `harness_tests/g_wardrobe_motion.py` for the Kairos project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
 """G-WARDROBE-MOTION — a still that is owed a loop must actually get one. OFFLINE.
 
 THE DEFECT, 2026-08-04, in his words: "stills are showing in her wardrobe". Three of her
@@ -511,7 +516,8 @@ sys.exit(1 if FAIL else 0)
 <bos><|turn>user
 Write `harness/skills/epdir.py` for the Kairos project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
 """epdir.py — where a registry row's episode actually is.
 
 THE EPISODE ROOT MOVED (2026-09-06; found stale 2026-10-19). The operator moved her
@@ -648,7 +654,8 @@ def census(rows) -> dict:
 <bos><|turn>user
 Write part 1 of 2 of `tests/test_simulate_social_world.py` for the clockwork-dark project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
 """READ RECEIPTS' balance harness, its world (v0.23.0 T29 Step 2; v0.24.0 §13, T11).
 
 `scripts/simulate_social.py`'s full sessions put the phone down and play the world through the engine's own
@@ -933,7 +940,8 @@ def test_the_real_clock_caps_the_phone_and_not_the_world() -> None:
 <bos><|turn>user
 Write part 2 of 2 of `tests/test_simulate_social_world.py` for the clockwork-dark project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
     clock.charge("send")                                         # 30 s on the phone
     assert clock.phone_spent == 30.0 and not clock.phone_over
     clock.spent += 35.0                                          # a world turn: the session's, not the phone's
@@ -1128,7 +1136,8 @@ def test_a_full_session_keeps_its_promises_before_the_worlds_next_step(phone, mo
 <bos><|turn>user
 Write `include/sp_engine/sp_status.h` for the kairos-engine project.<turn|>
 <|turn>model
-```c
+<|channel>thought
+<channel|>```c
 /* sp_status.h — the frozen L1 ABI status surface (PPT-LAT-L1-ABI-v0 Appendix A
  * section 7, tag lat-phase2-contract-frozen). The CUDA backend wraps any
  * cudaError_t / cublasStatus_t into SP_ECUDA and stashes the human-readable
@@ -1199,7 +1208,8 @@ const char *sp_last_error(void);
 <bos><|turn>user
 Write `tools/primer_export.py` for the illustrated-primer project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
 """primer_export.py — build the public Primer tree from this repo.
 
 A FILTERED, SCRUBBED COPY with fresh history, never a clone. Copy the tracked files the
@@ -1334,7 +1344,8 @@ if __name__ == "__main__":
 <bos><|turn>user
 Write `tools/sp_daemon/src/swarm.rs` for the kairos-engine project.<turn|>
 <|turn>model
-```rust
+<|channel>thought
+<channel|>```rust
 //! SP-SWARM daemon integration — spawn the private memory mesh alongside the served the dense reference model.
 //!
 //! Default-off: `SP_SWARM` unset ⇒ `spawn_if_enabled` returns immediately (null floor; the daemon
@@ -1396,7 +1407,8 @@ pub fn spawn_if_enabled() {
 <bos><|turn>user
 Write `tests/test_effects_single_writer.py` for the clockwork-dark project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
 """
 The effect kinds added when the last direct writes were routed through.
 
@@ -1512,7 +1524,8 @@ def test_assistant_cooldowns_keep_their_turn_numbers() -> None:
 <bos><|turn>user
 Write `harness/observability/__init__.py` for the Kairos project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
 """Observability — the Oracle: structured logging + error aggregation."""
 
 from harness.observability.oracle import (
@@ -1536,7 +1549,8 @@ __all__ = [
 <bos><|turn>user
 Write `engine/api/archetypes.py` for the clockwork-dark project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
 """
 Archetypes HTTP API
 ===================
@@ -1636,7 +1650,8 @@ __all__ = ["BLUEPRINT_NAME", "archetypes_blueprint"]
 <bos><|turn>user
 Write `engine/skills/builtin/law.py` for the clockwork-dark project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
 """
 Law Skills
 ==========
@@ -1745,7 +1760,8 @@ def serve_sentence() -> str:
 <bos><|turn>user
 Write `tools/kairos/calibrate.py` for the Kairos project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
 """KAIROS CALIBRATION — set the continuation threshold from DATA, not from a guess.
 
 The whole design rests on one number: how far below the stop/continue logit margin does
@@ -1920,7 +1936,8 @@ if __name__ == "__main__":
 <bos><|turn>user
 Write part 1 of 2 of `tests/test_browse_agent.py` for the illustrated-primer project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
 """Ask about a page and the click-through agent: fake engine, fake page graph, fake clock."""
 import json
 
@@ -2179,7 +2196,8 @@ def test_agent_stops_when_client_goes():
 <bos><|turn>user
 Write part 2 of 2 of `tests/test_browse_agent.py` for the illustrated-primer project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
     emit.alive = lambda: "step" not in sent  # dies after the first step
     calls, engine = [], FakeEngine([follow(1), follow(1), answer("x")])
     run_agent("https://a.test/", "g", opener(GRAPH, calls), engine, None, emit)
@@ -2249,7 +2267,8 @@ def test_history_is_inside_the_untrusted_element():
 <bos><|turn>user
 Write `Design_files/components/scene/ScenePanel.d.ts` for the clockwork-dark project.<turn|>
 <|turn>model
-```typescript
+<|channel>thought
+<channel|>```typescript
 import * as React from "react";
 
 /**
@@ -2274,7 +2293,8 @@ export function ScenePanel(props: ScenePanelProps): JSX.Element;
 <bos><|turn>user
 Write part 1 of 2 of `harness_tests/g_remember_pipeline.py` for the Kairos project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
 """G-REMEMBER-PIPELINE — the writer's phases, in order, each with exactly one caller. OFFLINE.
 
 `remember()` is the authoritative writer: every fact that ever enters the store comes through
@@ -2514,7 +2534,8 @@ check("...and they appear in the pipeline's order", _actual == _order,
 <bos><|turn>user
 Write part 2 of 2 of `harness_tests/g_remember_pipeline.py` for the Kairos project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
 # EXACTLY ONE CALL EACH. A phase called twice is the shape §0 keeps producing: two paths,
 # and the rule lands on one of them.
 _dupes = {n: _r.count(m) for n, m in _ph if _r.count(m) != 1}
@@ -2557,7 +2578,8 @@ finish("G-REMEMBER-PIPELINE")
 <bos><|turn>user
 Write `harness/voice/service.py` for the Kairos project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
 """/v1/voice — the P0 voice turn (ADR-KAI4).
 
 Browser sends one VAD-segmented utterance (PCM16 mono 16k, base64) + session_id.
@@ -2759,7 +2781,8 @@ def _clean(s: str) -> str:
 <bos><|turn>user
 Write part 1 of 2 of `tests/test_structural_systems.py` for the clockwork-dark project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
 """
 Progress clocks, threads, ending eligibility, deck-drawn scenes, per-beat gates.
 
@@ -3053,7 +3076,8 @@ def test_a_challenge_may_adjust_a_meter_but_never_set_one(garden: GameState) -> 
 <bos><|turn>user
 Write part 2 of 2 of `tests/test_structural_systems.py` for the clockwork-dark project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
 def test_a_clock_beat_fires_at_its_threshold_and_only_once(garden: GameState) -> None:
     _set(garden, "briar_hunger", 2)
     first = clocks.resolve(garden)
@@ -3360,7 +3384,8 @@ def test_a_law_cannot_be_invoked_by_someone_who_has_not_read_it(
 <bos><|turn>user
 Write `tools/sp_daemon/src/tool_mask.rs` for the kairos-engine project.<turn|>
 <|turn>model
-```rust
+<|channel>thought
+<channel|>```rust
 //! TOOL MASK — the calls that do not exist become UNREACHABLE, not merely wrong.
 //!
 //! ## What this replaces
@@ -3591,7 +3616,8 @@ mod tests {
 <bos><|turn>user
 Write `tests/test_paths_saves_retired.py` for the clockwork-dark project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
 """
 ``paths.saves`` retires from the manifests (v0.20.0 T3; spec §4.2, survey
 finding 4, v0.19.0 carried item 3).
@@ -3782,7 +3808,8 @@ def test_storage_is_refused_as_a_story_setting(
 <bos><|turn>user
 Write part 1 of 2 of `harness/skills/memclass.py` for the Kairos project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
 """memclass — THE class vocabulary. One registry, everyone consumes, a gate pins the rest.
 (INVARIANT-ROADMAP.md Tier 1.2; the recipe of INVARIANT-MEMORY.md at the vocabulary level.)
 
@@ -4001,7 +4028,8 @@ def delivery_map(classes=None) -> dict:
 <bos><|turn>user
 Write part 2 of 2 of `harness/skills/memclass.py` for the Kairos project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
     return {c: REGISTRY[c]["delivery"] for c in keys if c in REGISTRY}
 
 
@@ -4030,7 +4058,8 @@ def produced_by(site: str) -> frozenset:
 <bos><|turn>user
 Write part 1 of 2 of `engine/llm/gate.py` for the clockwork-dark project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
 """
 Inference Gate
 ==============
@@ -4320,7 +4349,8 @@ class FifoSemaphore:
 <bos><|turn>user
 Write part 2 of 2 of `engine/llm/gate.py` for the clockwork-dark project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
     @property
     def waiting(self) -> int:
         """Waiters in line now."""
@@ -4641,7 +4671,8 @@ def inference_slot(
 <bos><|turn>user
 Write part 1 of 2 of `tools/kairos_phase.py` for the Kairos project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
 #!/usr/bin/env python
 """Does her speech/silence have an attractor, or is it memoryless?
 
@@ -4930,7 +4961,8 @@ def main(argv=None):
 <bos><|turn>user
 Write part 2 of 2 of `tools/kairos_phase.py` for the Kairos project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
         screen([r["margin"] for r in mg], "eot_margin, all")
 
     # ── B. memoryless? ────────────────────────────────────────────────────────────
@@ -5079,7 +5111,8 @@ if __name__ == "__main__":
 <bos><|turn>user
 Write part 1 of 2 of `engine/mcp/skills_server.py` for the clockwork-dark project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
 """
 Skills MCP Server
 =================
@@ -5355,7 +5388,8 @@ def _request_identity() -> tuple[str, str]:
 <bos><|turn>user
 Write part 2 of 2 of `engine/mcp/skills_server.py` for the clockwork-dark project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
     headers = {k.lower(): v for k, v in request.headers.items()}
     params = request.query_params
     session_id = str(headers.get(SESSION_HEADER) or params.get(SESSION_PARAM) or "")
@@ -5660,7 +5694,8 @@ class SkillsServer:
 <bos><|turn>user
 Write `engine/social/places.py` for the clockwork-dark project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
 """
 Places (v0.23.0 spec §8.1, §10.5): the flat and the building, the cast's homes, the venues.
 
@@ -5878,7 +5913,8 @@ def home_label(state: GameState, pid: str) -> str:
 <bos><|turn>user
 Write `harness_tests/g_admission.py` for the Kairos project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
 """G-ADMISSION — is the B4 firehose actually off? OFFLINE.
 
 The registry audit found 487 rows, ~375 of them voice/ASR TEST CORPUS that the B4
@@ -6016,7 +6052,8 @@ finish("G-ADMISSION")
 <bos><|turn>user
 Write `harness_tests/g_sleep_interval.py` for the Kairos project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
 #!/usr/bin/env python
 """G-SLEEP-INTERVAL — when he fell asleep is a band, and when he woke is a ceiling.
 
@@ -6211,7 +6248,8 @@ sys.exit(1 if FAIL else 0)
 <bos><|turn>user
 Write `harness_tests/g_task_table.py` for the Kairos project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
 #!/usr/bin/env python
 """G-TASK-TABLE — who may do what to a task, walked cell by cell.
 
@@ -6419,7 +6457,8 @@ sys.exit(1 if FAIL else 0)
 <bos><|turn>user
 Write `engine/persistence/storage.py` for the clockwork-dark project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
 """
 Storage Root
 ============
@@ -6551,7 +6590,8 @@ __all__ = [
 <bos><|turn>user
 Write `engine/hosting/supervisor/logs.py` for the clockwork-dark project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
 """
 The Supervisor's Logs
 =====================
@@ -6818,7 +6858,8 @@ __all__ = ["ECHO_QUEUE_LINES", "HubHandler", "LogHub", "MAX_LINE_BYTES", "ROTATE
 <bos><|turn>user
 Write part 1 of 2 of `harness_tests/g_salience.py` for the Kairos project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
 """G-SALIENCE — a repeat is not a duplicate. It is a second data point.
 
 HER IDEA, UNPROMPTED, ON A KAIROS CHECK-IN:
@@ -7047,7 +7088,8 @@ def main() -> int:
 <bos><|turn>user
 Write part 2 of 2 of `harness_tests/g_salience.py` for the Kairos project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
     # point on it. It has a name, a unit, and a hundred years of theory.
     from harness.model.person import PersonModel
     pm = PersonModel()
@@ -7209,7 +7251,8 @@ if __name__ == "__main__":
 <bos><|turn>user
 Write `tools/sp_daemon/src/nightshift_curator.rs` for the kairos-engine project.<turn|>
 <|turn>model
-```rust
+<|channel>thought
+<channel|>```rust
 //! NIGHTSHIFT offline curator — G-NIGHTSHIFT-CURATOR (lattice CONTRACT-NIGHTSHIFT-CURATOR.md).
 //!
 //! Iterates the live B4 episodes in `_nightshift_live/`, uses the dense reference model to EXTRACT
@@ -7422,7 +7465,8 @@ pub fn run_kairos_curator(
 <bos><|turn>user
 Write `ui/src/core/hooks/useMedia.js` for the clockwork-dark project.<turn|>
 <|turn>model
-```javascript
+<|channel>thought
+<channel|>```javascript
 /**
  * A media query, live. `matchMedia` is read once on mount and followed on
  * change; a host without it (a test, an old browser) answers false.
@@ -7458,7 +7502,8 @@ export function useMedia(text) {
 <bos><|turn>user
 Write `engine/api/media.py` for the clockwork-dark project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
 """
 Generated-Media HTTP API
 ========================
@@ -7543,7 +7588,8 @@ __all__ = ["BLUEPRINT_NAME", "media_blueprint", "send_generated"]
 <bos><|turn>user
 Write `tools/moe_cpu_bench/mufu_test.cu` for the kairos-engine project.<turn|>
 <|turn>model
-```cuda
+<|channel>thought
+<channel|>```cuda
 /* Can the CPU reproduce the decode GELU bit for bit? CUDA tanhf on sm_75 compiles to
  *   y2=|y|*2.88539; e=MUFU.EX2(y2); r=MUFU.RCP(e+1); th=fma(r,-2,1); ... (see bench_sass.txt)
  * Hypotheses tested here, exhaustively over the input ranges the GELU can produce:
@@ -7658,7 +7704,8 @@ int main() {
 <bos><|turn>user
 Write part 1 of 2 of `tests/test_social_turn_cost.py` for the clockwork-dark project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
 """READ RECEIPTS' world turn at day 60: what it costs, and that making it cheaper moved nothing (v0.23.0 T29a).
 
 A day-60 run (``scripts/simulate_social.py``'s ``write_day_save``: seed 7, attentive, phone-only sessions) is
@@ -7921,7 +7968,8 @@ def test_the_save_copy_hands_every_other_kind_to_the_standard_library() -> None:
 <bos><|turn>user
 Write part 2 of 2 of `tests/test_social_turn_cost.py` for the clockwork-dark project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
     from engine.game import state as state_module
     from engine.game.state import EvilPhase, Wound
 
@@ -7970,7 +8018,8 @@ def test_an_atomic_write_is_the_text_json_dump_wrote(tmp_path, compact) -> None:
 <bos><|turn>user
 Write `tests/test_storyteller_disposition.py` for the clockwork-dark project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
 """
 The storyteller's disposition is the story's to declare, and absent by default.
 
@@ -8067,7 +8116,8 @@ def test_patience_still_wears_down_on_a_flat_turn() -> None:
 <bos><|turn>user
 Write `ui/src/kit/kit.css` for the Kairos project.<turn|>
 <|turn>model
-```css
+<|channel>thought
+<channel|>```css
 /* kit.css — the `ui-` family. Reads only tokens.css roles. */
 
 /* CURSORS. Every one falls back to a system keyword: a browser that refuses the image
@@ -8250,7 +8300,8 @@ html { transition: --mood-h 2.4s var(--ease-out); }
 <bos><|turn>user
 Write `tests/test_doctor_orchestration.py` for the clockwork-dark project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
 """
 The doctor's orchestration rows (v0.20.0 T10, spec §7.4).
 
@@ -8510,7 +8561,8 @@ def test_a_key_outside_the_allowlist_fails_the_admin_layer_row(cfg_dir: Path, tm
 <bos><|turn>user
 Write `primer/setup/github.py` for the illustrated-primer project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
 """GitHub releases: the newest release carrying a matching asset that has a published SHA-256."""
 
 from __future__ import annotations
@@ -8571,7 +8623,8 @@ def latest_asset(repo: str, pattern: str, *, prefer_tag_prefix: str | None = Non
 <bos><|turn>user
 Write part 1 of 2 of `tools/sp_daemon/src/cuda_kvdecode_dispatch.rs` for the kairos-engine project.<turn|>
 <|turn>model
-```rust
+<|channel>thought
+<channel|>```rust
 //! Sprint WIRE-CUDA-DECODE-GEMMA4 — persistent-KV decode backend dispatch.
 //!
 //! Symmetric to `cuda_forward_dispatch.rs` (WIRE-CUDA, PREFILL), but for the
@@ -8811,7 +8864,8 @@ unsafe extern "C" {
 <bos><|turn>user
 Write part 2 of 2 of `tools/sp_daemon/src/cuda_kvdecode_dispatch.rs` for the kairos-engine project.<turn|>
 <|turn>model
-```rust
+<|channel>thought
+<channel|>```rust
     /// B4 NIGHTSHIFT Option-2 PROVENANCE FIX — capture a live episode through the
     /// SAME batched `gemma4_decode_cuda` forward the curator used, writing
     /// ep.k/ep.v/ep.mf into `out_dir` (via SP_XBAR_RECALL_WRITE set+unset around
@@ -9064,7 +9118,8 @@ pub unsafe fn shear(handle: *mut c_void, p: i32) -> Result<(), String> {
 <bos><|turn>user
 Write `ui/src/stories/wicked-garden/demo/kit.css` for the clockwork-dark project.<turn|>
 <|turn>model
-```css
+<|channel>thought
+<channel|>```css
 /* The kit page's own scaffolding. Nothing here is part of the story: it is the
    shelf the components stand on. Kept separate from the theme so the theme is
    only ever what a story ships. */
@@ -9226,7 +9281,8 @@ Write `ui/src/stories/wicked-garden/demo/kit.css` for the clockwork-dark project
 <bos><|turn>user
 Write `harness_tests/g_probe_declared.py` for the Kairos project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
 #!/usr/bin/env python
 """G-PROBE-DECLARED — a turn a gate drove is not their conversation, and it must say so.
 
@@ -9382,7 +9438,8 @@ sys.exit(1 if FAIL else 0)
 <bos><|turn>user
 Write `harness_tests/g_silence_answer.py` for the Kairos project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
 #!/usr/bin/env python
 """G-SILENCE-ANSWER — a silence may inform a REPLY, and only when it has earned the right.
 
@@ -9619,7 +9676,8 @@ sys.exit(1 if FAIL else 0)
 <bos><|turn>user
 Write part 1 of 2 of `ui/src/room/speech.js` for the Kairos project.<turn|>
 <|turn>model
-```javascript
+<|channel>thought
+<channel|>```javascript
 /* speech.js — HER VOICE IN THE ROOM, the last mile (2026-08-21).
  *
  * The room never spoke her replies. The old console had a queue (console/speech.js);
@@ -9865,7 +9923,8 @@ export function hold(on) { held = !!on; emit() }
 <bos><|turn>user
 Write part 2 of 2 of `ui/src/room/speech.js` for the Kairos project.<turn|>
 <|turn>model
-```javascript
+<|channel>thought
+<channel|>```javascript
  * re-synthesised. `now` skips the voice.enabled check: he asked for this one by clicking. */
 export function playNow(url) {
   if (isProbe() || held || !url) return
@@ -9899,7 +9958,8 @@ export function flush(fullText, cursor) {
 <bos><|turn>user
 Write `src/backends/cuda/ptx_ntt.cuh` for the kairos-engine project.<turn|>
 <|turn>model
-```cuda
+<|channel>thought
+<channel|>```cuda
 /*
  * ptx_ntt.cuh — PTX GF(p) Barrett butterfly for Shannon-Prime NTT.
  *
@@ -10066,7 +10126,8 @@ void ptx_butterfly_q2(uint32_t *a, uint32_t *b, uint32_t w) {
 <bos><|turn>user
 Write `harness_tests/g_tuning.py` for the Kairos project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
 """G-TUNING — a knob that does not change behaviour is decoration.
 
 The whole recurring failure of this system is capability that EXISTS but is not
@@ -10278,7 +10339,8 @@ if __name__ == "__main__":
 <bos><|turn>user
 Write `tools/moe_cpu_bench/moe_exact_bench.cu` for the kairos-engine project.<turn|>
 <|turn>model
-```cuda
+<|channel>thought
+<channel|>```cuda
 /* moe_cpu_bench — step 2 of DESIGN-2026-09-28-hybrid-moe-decode (2026-09-28).
  *
  * One routed Gemma-4 expert, decode shape (n_tok = 1), computed two ways on the SAME OK_Q4B
@@ -10449,7 +10511,8 @@ int main(int argc, char **argv) {
 <bos><|turn>user
 Write part 1 of 2 of `harness/maintenance/ops.py` for the Kairos project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
 """OPERATOR MAINTENANCE — the buttons, and the real work behind them.
 
 The operator asked for: change moods and save; click to add/remove memory entries;
@@ -10725,7 +10788,8 @@ def _cleanup_locked(dry: bool = False) -> dict[str, Any]:
 <bos><|turn>user
 Write part 2 of 2 of `harness/maintenance/ops.py` for the Kairos project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
         # row is rebuilt as facts instead of being graded as prose.
         ok, why = lc.is_memorable(txt)
         if ok and len(lc.split_sentences(txt)) == 1:
@@ -10932,7 +10996,8 @@ def reflect() -> dict[str, Any]:
 <bos><|turn>user
 Write part 1 of 2 of `tests/test_images_api.py` for the illustrated-primer project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
 """HTTP routes for image jobs, image models, typed-request intent and media files (Task 9)."""
 import http.client
 import json
@@ -11178,7 +11243,8 @@ def test_image_models_crud_and_default(env, tmp_path):
 <bos><|turn>user
 Write part 2 of 2 of `tests/test_images_api.py` for the illustrated-primer project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
     for bad in [{"name": "", "family": "sdxl"}, {"name": "x", "family": "nope"},
                 {"name": "x", "family": "sdxl", "files": {"model": "relative.gguf"}},
                 {"name": "x", "family": "sdxl", "settings": {"steps": "many"}},
@@ -11425,7 +11491,8 @@ def test_model_name_capped_at_120(env):
 <bos><|turn>user
 Write `harness/telemetry/__init__.py` for the Kairos project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
 """telemetry — TWO TENANTS, and they are not the same subject. Read this before adding a third.
 
 This package predates the body work and I collided with it (2026-08-26). It held the
@@ -11483,7 +11550,8 @@ __all__ = ["TelemetrySink", "sink_record"]
 <bos><|turn>user
 Write `ui/src/fork/geometry.js` for the illustrated-primer project.<turn|>
 <|turn>model
-```javascript
+<|channel>thought
+<channel|>```javascript
 /* geometry — where the branch fork's cards and curves go. Pure: no DOM.
  * layoutFork(anchor, container, n, card) -> { cards: [{x, y}], paths: [d], actions: {x, y, w, flipped}, column }
  * The cards sit in a row below the anchor (the clicked word's box), or above it when
@@ -11557,7 +11625,8 @@ export function layoutFork(anchor, container, n, card = { w: 200, h: 64 }) {
 <bos><|turn>user
 Write `ui/src/apps/mapStyle.test.js` for the illustrated-primer project.<turn|>
 <|turn>model
-```javascript
+<|channel>thought
+<channel|>```javascript
 import { describe, expect, it } from 'vitest'
 import { ATTRIBUTION, buildStyle } from './mapStyle.js'
 
@@ -11611,7 +11680,8 @@ describe('buildStyle', () => {
 <bos><|turn>user
 Write `ui/src/apps/tale.test.js` for the illustrated-primer project.<turn|>
 <|turn>model
-```javascript
+<|channel>thought
+<channel|>```javascript
 import { describe, expect, it } from 'vitest'
 import {
   MAX_PAGES, SEED_MAX, bibleLock, bibleRows, heroName, storyChapter, canNext, chapterHeading, chapterLabel, defaultChosen, findChapter, previewLabel,
@@ -11834,7 +11904,8 @@ describe('pollMs and heroGender', () => {
 <bos><|turn>user
 Write `tools/sp_daemon/c_backend/sp_daemon_vulkan_glue.c` for the kairos-engine project.<turn|>
 <|turn>model
-```c
+<|channel>thought
+<channel|>```c
 /* sp_daemon_vulkan_glue.c -- C glue between sp_l1.h's sp_forward_dispatch_fn
  * ABI and the engine's Vulkan compute-backend whole-forward entry points
  * (vulkan_forward.cpp:658 gemma3_forward_vulkan; :933 qwen3_forward_vulkan).
@@ -11958,7 +12029,8 @@ void sp_daemon_vulkan_release(const void *qm_opaque) {
 <bos><|turn>user
 Write `ui/src/reader/highlight.test.js` for the illustrated-primer project.<turn|>
 <|turn>model
-```javascript
+<|channel>thought
+<channel|>```javascript
 import { expect, test } from 'vitest'
 import { splitByPhrases } from './highlight.js'
 
@@ -11988,7 +12060,8 @@ test('no phrases leaves the text whole', () => {
 <bos><|turn>user
 Write `ui/src/fork/fork.css` for the illustrated-primer project.<turn|>
 <|turn>model
-```css
+<|channel>thought
+<channel|>```css
 /* fork — the branching-lines overlay. Colours come from the kit's tokens only. */
 .fk { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 5; outline: none; pointer-events: none; }
 .fk > * { pointer-events: auto; }
@@ -12052,7 +12125,8 @@ Write `ui/src/fork/fork.css` for the illustrated-primer project.<turn|>
 <bos><|turn>user
 Write part 1 of 2 of `primer/diagrams/svg.py` for the illustrated-primer project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
 """The diagram's SVG is untrusted model output: parsed, then rebuilt as a new tree holding only
 allowlisted elements and attributes with checked values (design §3). Nothing from the model is
 copied through unparsed: every kept value is re-validated and re-written, the text content is
@@ -12346,7 +12420,8 @@ class _Builder:
 <bos><|turn>user
 Write part 2 of 2 of `primer/diagrams/svg.py` for the illustrated-primer project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
             if tail:
                 out.tail = tail
         if name == "marker" and out.get("id"):
@@ -12457,7 +12532,8 @@ def clean_svg(raw: str, prefix: str = ID_PREFIX) -> tuple[str, list[str]]:
 <bos><|turn>user
 Write part 1 of 2 of `tools/sp_daemon/src/bin/sp_ntt_5c_forward_smoke.rs` for the kairos-engine project.<turn|>
 <|turn>model
-```rust
+<|channel>thought
+<channel|>```rust
 //! §4-NTT Sprint NTT.5c — forward.c activation smoke harness.
 //!
 //! Two on-device gates:
@@ -12792,7 +12868,8 @@ fn main() {
 <bos><|turn>user
 Write part 2 of 2 of `tools/sp_daemon/src/bin/sp_ntt_5c_forward_smoke.rs` for the kairos-engine project.<turn|>
 <|turn>model
-```rust
+<|channel>thought
+<channel|>```rust
     // backend was registered. When ntt_attn_hex=0 OR backend register failed,
     // this gate is NOT evaluated (informational only).
     if ntt_attn_hex && backend.is_some() {
@@ -12835,7 +12912,8 @@ Write part 2 of 2 of `tools/sp_daemon/src/bin/sp_ntt_5c_forward_smoke.rs` for th
 <bos><|turn>user
 Write `src/backends/cuda/ptx_spinor.cuh` for the kairos-engine project.<turn|>
 <|turn>model
-```cuda
+<|channel>thought
+<channel|>```cuda
 /*
  * ptx_spinor.cuh — PTX ld.global.cg/cs u32 load primitives for Spinor warp-loads.
  *
@@ -12961,7 +13039,8 @@ void sp_spinor_warpload4(const uint32_t *base, uint32_t block_idx, int lane,
 <bos><|turn>user
 Write part 1 of 2 of `primer/maps/geocode.py` for the illustrated-primer project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
 """Locating a place name: cache, offline Wikipedia (kiwix), then Wikipedia's API. Never guesses."""
 from __future__ import annotations
 
@@ -13237,7 +13316,8 @@ class Geocoder:
 <bos><|turn>user
 Write part 2 of 2 of `primer/maps/geocode.py` for the illustrated-primer project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
         return None
 ```<turn|>
 
@@ -13245,7 +13325,8 @@ Write part 2 of 2 of `primer/maps/geocode.py` for the illustrated-primer project
 <bos><|turn>user
 Write part 1 of 2 of `primer/mcp_server.py` for the illustrated-primer project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
 """Primer as an MCP server: one stable tool, `primer(action, args)`, for Kairos (or any MCP client).
 
     python -m primer.mcp_server            # stdio; PRIMER_URL (default http://127.0.0.1:8810)
@@ -13513,7 +13594,8 @@ def handle(msg: dict) -> dict | None:
 <bos><|turn>user
 Write part 2 of 2 of `primer/mcp_server.py` for the illustrated-primer project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
             return {"jsonrpc": "2.0", "id": mid, "error": {"code": -32602, "message": "unknown tool"}}
         a = params.get("arguments") or {}
         try:
@@ -13556,7 +13638,8 @@ if __name__ == "__main__":
 <bos><|turn>user
 Write `ui/src/bound/sanitize.test.js` for the illustrated-primer project.<turn|>
 <|turn>model
-```javascript
+<|channel>thought
+<channel|>```javascript
 import { describe, expect, it } from 'vitest'
 import { cleanBlocks, decodeEntities, parseFragment, sanitize } from './sanitize.js'
 
@@ -13757,7 +13840,8 @@ describe('sanitize stays linear on hostile whitespace', () => {
 <bos><|turn>user
 Write `tests/test_setup_tierwriter.py` for the illustrated-primer project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
 """The tier writer: a small TOML writer, port choice, and tiers that load_tier accepts."""
 
 import socket
@@ -13979,7 +14063,8 @@ def test_cpu_servers_on_a_gpu_build_stay_off_the_gpu(tmp_path):
 <bos><|turn>user
 Write `tools/sp_daemon/src/ntt_hex_dispatch.rs` for the kairos-engine project.<turn|>
 <|turn>model
-```rust
+<|channel>thought
+<channel|>```rust
 //! §4-NTT Sprint NTT.5b — Hexagon backend dispatch trampolines.
 //!
 //! Bridges math-core's `sp_compute_ntt_dispatch_fn` C ABI to FastRPC method
@@ -14212,7 +14297,8 @@ pub unsafe extern "C" fn sp_compute_ntt_inverse_via_fastrpc(
 <bos><|turn>user
 Write part 1 of 2 of `tests/test_setup_api.py` for the illustrated-primer project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
 """The /v1/setup/* routes and /v1/status's setup summary, over fake catalogues and downloads."""
 
 import json
@@ -14465,7 +14551,8 @@ def test_setup_models_and_move(app_parts, client, tmp_path, monkeypatch):
 <bos><|turn>user
 Write part 2 of 2 of `tests/test_setup_api.py` for the illustrated-primer project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
     assert rows[str(model)]["reloads_tier"] is True and rows[str(pic)]["reloads_tier"] is False
     assert all(r["movable"] and not r["setup"] for r in rows.values())
     assert "not a configured" in client.post("/v1/setup/move", {"paths": [str(tmp_path / "x.gguf")],
@@ -14693,7 +14780,8 @@ def test_conflicts_are_typed():
 <bos><|turn>user
 Write `ui/src/apps/poller.test.js` for the illustrated-primer project.<turn|>
 <|turn>model
-```javascript
+<|channel>thought
+<channel|>```javascript
 import { expect, test } from 'vitest'
 import { createPoller } from './poller.js'
 
@@ -14749,7 +14837,8 @@ test('nothing is delivered after stop', async () => {
 <bos><|turn>user
 Write part 1 of 2 of `primer/reader/quiz.py` for the illustrated-primer project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
 """Test me and Review: three questions written from a page, free-text answers marked against
 the page, and spaced repetition over them.
 
@@ -15028,7 +15117,8 @@ class Quiz:
 <bos><|turn>user
 Write part 2 of 2 of `primer/reader/quiz.py` for the illustrated-primer project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
         items = self._latest_batch(node_id, version.n) if version is not None else []
         return [public(i) for i in (items or self.graph.quiz_items_for(node_id))]
 
@@ -15165,7 +15255,8 @@ Write part 2 of 2 of `primer/reader/quiz.py` for the illustrated-primer project.
 <bos><|turn>user
 Write `ui/src/reader/reader.css` for the illustrated-primer project.<turn|>
 <|turn>model
-```css
+<|channel>thought
+<channel|>```css
 /* reader — the Reader window. Colours come from the kit's tokens only. */
 .rd { display: flex; flex-direction: column; height: 100%; min-height: 0; background: var(--surface-1); }
 
@@ -15264,7 +15355,8 @@ Write `ui/src/reader/reader.css` for the illustrated-primer project.<turn|>
 <bos><|turn>user
 Write part 1 of 2 of `src/backends/cuda/ptx_bench.cu` for the kairos-engine project.<turn|>
 <|turn>model
-```cuda
+<|channel>thought
+<channel|>```cuda
 /*
  * ptx_bench.cu — M_PTX_2 throughput benchmark for Phase 2-CU.PTX sub-phases.
  * Usage: ./ptx_bench [ntt|hash|spinor|mma|all]
@@ -15603,7 +15695,8 @@ static void bench_mma(void) {
 <bos><|turn>user
 Write part 2 of 2 of `src/backends/cuda/ptx_bench.cu` for the kairos-engine project.<turn|>
 <|turn>model
-```cuda
+<|channel>thought
+<channel|>```cuda
     cudaMemset(d_A_i8, 0x01, (size_t)M * K);
     cudaMemset(d_B_i8, 0x01, (size_t)K * N);
     cudaMemset(d_A_i4, 0x11, (size_t)M * (K / 2));
@@ -15735,7 +15828,8 @@ int main(int argc, char **argv) {
 <bos><|turn>user
 Write `ui/src/apps/diagram.js` for the illustrated-primer project.<turn|>
 <|turn>model
-```javascript
+<|channel>thought
+<channel|>```javascript
 /* diagram — the Diagram window's safety and words. The server rebuilds every drawing from an
  * allowlist; this is defence in depth: the SVG string is parsed (DOMParser, image/svg+xml), never
  * inserted as markup, and walked here into fresh elements, keeping only the allowlisted SVG
@@ -15875,7 +15969,8 @@ export const pollDiagram = (id, onUpdate, opts = {}) => pollJob(id, onUpdate, { 
 <bos><|turn>user
 Write `primer/browse/prompts.py` for the illustrated-primer project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
 """Prompts for asking about a page and for the click-through agent. Page text is untrusted
 reference material, framed with the Phase 4 <source> element."""
 from __future__ import annotations
@@ -15963,7 +16058,8 @@ def parse_agent_reply(raw: str, n_links: int) -> dict | None:
 <bos><|turn>user
 Write part 1 of 2 of `primer/grounding/web.py` for the illustrated-primer project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
 """Web search and a guarded fetch (adapted from Kairos harness/skills/search.py).
 
 Unlike the local servers, these are outbound internet requests, so they may use the
@@ -16293,7 +16389,8 @@ def safe_fetch_bytes(url: str, *, max_bytes: int = IMAGE_MAX_BYTES, resolve=sock
 <bos><|turn>user
 Write part 2 of 2 of `primer/grounding/web.py` for the illustrated-primer project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
     """The same guarded fetch for a picture: returns (final_url, claimed content_type, bytes).
     Any image/* type is fetched; the caller sniffs the bytes, which decide. Raises WebError."""
     final, ctype, raw, _ = _guarded_fetch(
@@ -16366,7 +16463,8 @@ def _guarded_fetch(url: str, *, accept: str, allowed, max_bytes: int, what: str,
 <bos><|turn>user
 Write `tools/sp_swarm/tests/gossip.rs` for the kairos-engine project.<turn|>
 <|turn>model
-```rust
+<|channel>thought
+<channel|>```rust
 //! G-SWARM-GOSSIP-DISCOVERY (L4 network) — a query on Node A discovers, via C2 shortlist gossip
 //! over QUIC, an object held ONLY by Node B, exact-fetches + verifies it, and converges. Plus:
 //! decoys A already holds are NOT re-fetched, and an off-roster peer's discovery is rejected.
@@ -16453,7 +16551,8 @@ async fn gossip_discovery_gate() {
 <bos><|turn>user
 Write `src/backends/cuda/ptx_mma_tile_common.cuh` for the kairos-engine project.<turn|>
 <|turn>model
-```cuda
+<|channel>thought
+<channel|>```cuda
 /*
  * ptx_mma_tile_common.cuh — shared constants, smem layout, and load helpers
  * for the 64×64 tiled INT8/INT4 MMA kernels (§17.3.TILE).
@@ -16638,7 +16737,8 @@ void sp_tile_epilogue_mma(
 <bos><|turn>user
 Write part 1 of 2 of `tools/sp_daemon/src/dialogue.rs` for the kairos-engine project.<turn|>
 <|turn>model
-```rust
+<|channel>thought
+<channel|>```rust
 //! §4-MeMo Sprint M.2 — Zero-copy dialogue loop (Grounding → Entity ID →
 //! Synthesis) with per-turn Spinor receipt envelopes.
 //!
@@ -16941,7 +17041,8 @@ mod tests {
 <bos><|turn>user
 Write part 2 of 2 of `tools/sp_daemon/src/dialogue.rs` for the kairos-engine project.<turn|>
 <|turn>model
-```rust
+<|channel>thought
+<channel|>```rust
     fn spinor_receipt_is_64_bytes() {
         // Belt-and-suspenders next to the compile-time const-eval guard.
         assert_eq!(core::mem::size_of::<SpinorReceipt>(), 64);
@@ -17134,7 +17235,8 @@ Write part 2 of 2 of `tools/sp_daemon/src/dialogue.rs` for the kairos-engine pro
 <bos><|turn>user
 Write `tools/sp_daemon/src/batch_cont_prefill.rs` for the kairos-engine project.<turn|>
 <|turn>model
-```rust
+<|channel>thought
+<channel|>```rust
 //! Batched prefill for warm continuations (`SP_KV_PREFILL_BATCH_CONT`).
 //!
 //! Design choice: **full re-batch**, not offset batch. See the module docs on
@@ -17384,7 +17486,8 @@ mod tests {
 <bos><|turn>user
 Write `include/sp_engine/cpu_backend.h` for the kairos-engine project.<turn|>
 <|turn>model
-```c
+<|channel>thought
+<channel|>```c
 /* cpu_backend.h — C-ABI surface of the CPU AVX-512 backend (Phase 2-CPU.AVX,
  * daemon-link variant).
  *
@@ -17437,7 +17540,8 @@ int qwen3_forward_cpu(const qwen3_model *m, const int32_t *tokens, int n_tokens,
 <bos><|turn>user
 Write `tools/sp_swarm/tests/transport.rs` for the kairos-engine project.<turn|>
 <|turn>model
-```rust
+<|channel>thought
+<channel|>```rust
 //! G-SWARM-TRANSPORT-QUIC (L0) — 2-node localhost gate over the real QUIC+rustls channel.
 //! Proves the transport metrics the SWARM doc §8 requires (never the organism):
 //!   - roster auth + encrypted round-trip: a rostered peer connects (QUIC/TLS 1.3) and pulls;
@@ -17537,7 +17641,8 @@ async fn transport_gate() {
 <bos><|turn>user
 Write `tools/sp_daemon/tests/test_live_loop_closure.py` for the kairos-engine project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
 #!/usr/bin/env python3
 """
 test_live_loop_closure.py -- the conversational-memory LOOP-CLOSURE gate.
@@ -17680,7 +17785,8 @@ if __name__ == "__main__":
 <bos><|turn>user
 Write part 1 of 2 of `tools/sp_swarm/src/transport.rs` for the kairos-engine project.<turn|>
 <|turn>model
-```rust
+<|channel>thought
+<channel|>```rust
 //! SP-SWARM L0 — network transport (QUIC + Ed25519 invite-only roster).
 //!
 //! QUIC (quinn 0.11 + rustls 0.23/ring — the engine's proven, loopback-gated stack) provides
@@ -17916,7 +18022,8 @@ pub async fn discover_similar(
 <bos><|turn>user
 Write part 2 of 2 of `tools/sp_swarm/src/transport.rs` for the kairos-engine project.<turn|>
 <|turn>model
-```rust
+<|channel>thought
+<channel|>```rust
     let conn = ep.connect(server, "localhost")?.await?;
     let (mut s, mut r) = conn.open_bi().await?;
     client_auth(&mut s, &mut r, me, roster).await?;
@@ -18026,7 +18133,8 @@ pub const _KEEPALIVE: Duration = Duration::from_secs(30);
 <bos><|turn>user
 Write part 1 of 2 of `tools/sp_daemon/src/spine.rs` for the kairos-engine project.<turn|>
 <|turn>model
-```rust
+<|channel>thought
+<channel|>```rust
 //! # The Decide→Execute Spine
 //!
 //! This module is the literal, compiler-enforced realization of **ADR-002 — the
@@ -18268,7 +18376,8 @@ impl Decider for AttrGate {
 <bos><|turn>user
 Write part 2 of 2 of `tools/sp_daemon/src/spine.rs` for the kairos-engine project.<turn|>
 <|turn>model
-```rust
+<|channel>thought
+<channel|>```rust
         let force = absent >= view.attr_tau && recall::query_has_entity_token(view.raw_user);
         if force {
             tracing::info!("SPINE AttrGate: '{}' absent={:.2} -> DECLINE (zero-inference)", ep.name, absent);
@@ -18501,7 +18610,8 @@ pub unsafe fn execute(decision: LatentDecision, ctx: &ExecCtx) -> ExecOutcome {
 <bos><|turn>user
 Write `tools/sp_swarm/tests/parity.rs` for the kairos-engine project.<turn|>
 <|turn>model
-```rust
+<|channel>thought
+<channel|>```rust
 //! G-SWARM-RUST-PARITY — proves the Rust sp-swarm core is byte-for-byte interoperable with the
 //! proven Python prototype (a pynacl-signed fixture), plus the Rust-native provenance rejects.
 //!

@@ -1,0 +1,5 @@
+[primer] 1/4 gen:Ants:page: 584 tok, nll_model 1.8973039388656616, 17265 ms
+[primer] 2/4 gen:Ants:highlights: 493 tok, nll_model 0.4145924746990204, 12214 ms
+[primer] 3/4 gen:Ants:context0: 843 tok, nll_model 2.5973379611968994, 19693 ms
+[primer] 4/4 gen:Ants:context1: 842 tok, nll_model 1.3775795698165894, 19657 ms
+{"primer": {"docs": 4, "model_tokens": 1199, "nll_model": 1.8703592255077728, "ppl_model": 6.490627579539962, "truncated": 0, "secs": 69}}

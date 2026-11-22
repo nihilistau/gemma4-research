@@ -1,7 +1,8 @@
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-|born on||11 March 1611 at 12:00 (= 12:00 noon )|
+<|channel>thought
+<channel|>|born on||11 March 1611 at 12:00 (= 12:00 noon )|
 |Place||Southwick, England, 50n50, 0w13|
 |Timezone||LMT m0w13 (is local mean time)|
 |Astrology data||20°32' 15°14 Asc. 17°30'|
@@ -24,7 +25,8 @@ Martin Harvey in Nativitas I, "His youngest uncle guessed 'about noon.'"
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-Narrator: This is Science Today. A new air sampler, which can effectively trap and evaluate fine particle pollutants in both their solid and gas phases has been developed by scientist Lara Gundel of the Lawrence Berkeley National Laboratory. This sampler can greatly impact future EPA air quality standards and lead to a definitive understanding of how pollutants such as polycyclic aromatic hydrocarbons and pesticides, affect our health.
+<|channel>thought
+<channel|>Narrator: This is Science Today. A new air sampler, which can effectively trap and evaluate fine particle pollutants in both their solid and gas phases has been developed by scientist Lara Gundel of the Lawrence Berkeley National Laboratory. This sampler can greatly impact future EPA air quality standards and lead to a definitive understanding of how pollutants such as polycyclic aromatic hydrocarbons and pesticides, affect our health.
 Gundel: I guess the innovations we made were a way to separate the gases and particles accurately and then to be able to collective measure particles and the gases separately and accurately.
 Narrator: Gundel achieved this by coating an inner tube of roughened glass inside the filter with sticky resin beads, which were finely ground up until their pores were small enough to trap gas particles.
 Gundel: We quickly decided that this new technology that we had, these new kinds of sampler designs, could be used in outdoor air, in general atmospheric questions.
@@ -34,7 +36,8 @@ Narrator: Gundel is currently collaborating with other scientists and the EPA to
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-In ancient China one’s Zodiac sign was fixed by the position of the planet Jupiter during the year of one’s birth (it takes twelve years for Jupiter to orbit the sun). On this level, Ai Weiwei Circle of Animals/Zodiac Heads represents a system of measuring time and distinguishing characteristics of the human psyche linked to the heavens above.
+<|channel>thought
+<channel|>In ancient China one’s Zodiac sign was fixed by the position of the planet Jupiter during the year of one’s birth (it takes twelve years for Jupiter to orbit the sun). On this level, Ai Weiwei Circle of Animals/Zodiac Heads represents a system of measuring time and distinguishing characteristics of the human psyche linked to the heavens above.
 In the mid-eighteenth century the Qianlong Emperor, ruler of the Qing (Ch’ing) dynasty—a Manchu (not Chinese) by birth—was fascinated by European technology. On the condition that they not proselytize, he invited European Jesuit priests into the Forbidden City, where they worked as scientists, engineers, architects, and artists. These priests spoke, read, and wrote Chinese fluently; in this way they could easily communicate with the most eminent Chinese and Manchu scholar-officials in the Forbidden City. Sent to China by the Vatican with the mission of converting China to the Catholic Church (in which they largely failed), these priests nonetheless had an enormous influence on Chinese intellectual and artistic life.
 Among the projects commissioned by the Emperor from the Jesuits was a grand palace known as the Yuan Ming Yuan, or “Palace of Perfect Brightness.” It consisted of a mix of styles: sections built in traditional Chinese wooden architecture and others made of marble, imitating such European palaces as Versailles. In front of one building in the European manner was a large fountain, with twelve animal-headed waterspouts. These functioned as symbols of the Zodiac and of the hours of the day (the Chinese measured the day in units equivalent to two Western hours, which when multiplied by twelve makes up a twenty-four hour day).
 In an astonishing irony, in 1860 the entire Palace was destroyed and looted by British and French troops as part of military actions of the Second Opium War. Of the twelve original bronze heads, seven survive. In casting his new Zodiac Heads, Ai Weiwei carefully followed the style of the originals, but exercised considerable artistic license in designing the five heads whose models are missing (including the dragon).
@@ -45,7 +48,8 @@ Stephen Little, curator, Chinese and Korean Art<turn|>
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-Habitat Affects Escape Behavior of Birds
+<|channel>thought
+<channel|>Habitat Affects Escape Behavior of Birds
 It seems birds of the same species raised in diverse settings behave differently in the face of a threat. Birds raised in an urban environment react differently than country-bred birds when faced with a predator.
 A study undertaken by Diego Ibanez-Alamo, researcher at the University of Granada (UGR) and Anders Pape Moller from Paris-Sud University, highlights the fact that urbanization plays an influential role in a bird's survival strategies.
 They analyzed the escape techniques of 1,132 birds belonging to 15 species in different rural and urban areas.
@@ -62,7 +66,8 @@ These results appear in the journal, Animal Behavior.<turn|>
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-Party Affiliation: Republican
+<|channel>thought
+<channel|>Party Affiliation: Republican
 - He injured his knee trying to tackle eventual Olympic and NFL great Jim Thorpe during Army football's 27-6 loss to Carlisle in 1912. He never played again.
 - Dwight Eisenhower was the only president to serve in both world wars, and was promoted to five-star general in the midst of World War II.
 - Health was not Ike’s middle name (David was, though). He was a chainsmoker, had between two and seven heart attacks, was diagnosed with Crohn’s disease, and died of cardiac arrest in 1969 at the age of 79.
@@ -75,7 +80,8 @@ Click image to view the full poster
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-Margaret Woodrow Wilson, the daughter of President at the time Thomas Woodrow Wilson, singing the U.S. national anthem “Star Spangled Banner” in 1915. After her mother’s death in 1914 Margaret served as the First Lady of the United States until her father’s second marriage in 1915. She would go on to make several recordings around 1918. In 1938 she travelled to the ashram of Sri Aurobindo in Pondicherry, India where she chose to stay for the rest of her life. She was later known in the Sri Aurobindo Ashram as ‘Nistha’ (Sanskrit for “sincerity”). In 1942, she and the scholar Joseph Campbell edited the English translation of the classical work on the Hindu mystic, Sri Ramakrishna, The Gospel of Sri Ramakrishna by Swami Nikhilananda, which was published in 1942. She was to die two years later, 6 years after entering the ashram, of a kidney infection aged 57. (Wikipedia)
+<|channel>thought
+<channel|>Margaret Woodrow Wilson, the daughter of President at the time Thomas Woodrow Wilson, singing the U.S. national anthem “Star Spangled Banner” in 1915. After her mother’s death in 1914 Margaret served as the First Lady of the United States until her father’s second marriage in 1915. She would go on to make several recordings around 1918. In 1938 she travelled to the ashram of Sri Aurobindo in Pondicherry, India where she chose to stay for the rest of her life. She was later known in the Sri Aurobindo Ashram as ‘Nistha’ (Sanskrit for “sincerity”). In 1942, she and the scholar Joseph Campbell edited the English translation of the classical work on the Hindu mystic, Sri Ramakrishna, The Gospel of Sri Ramakrishna by Swami Nikhilananda, which was published in 1942. She was to die two years later, 6 years after entering the ashram, of a kidney infection aged 57. (Wikipedia)
 The lyrics of the “The Star-Spangled Banner” come from “Defence of Fort McHenry”, a poem written in 1814 by the 35-year-old lawyer and amateur poet, Francis Scott Key, after he witnessed the bombardment of Fort McHenry by the British Royal Navy ships in Chesapeake Bay 200 years ago this year in the War of 1812. The image above shows the U.S. flag flying above Fort McHenry in 1914. (Wikipedia)
 Internet Archive Link
 Please note while this recording is in the public domain in the Eurozone, it may not be in other jurisdictions (e.g. the US). Please check its status in your jurisdiction before re-using.
@@ -90,7 +96,8 @@ Sign up to get our free fortnightly newsletter which shall deliver direct to you
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-Doctors, medical organizations and the government can claim that healthy population medical screenings for various cancers are of value even if the screening test turns out negative. Of course, the value also depends on how many true positive cases of cancer are turned up and whether early detection plays any role in the overall cure of the cancer. What these medical groups don’t tell the public, because often those advising don’t really know, is what is the frequency of false positive results (detecting a “cancer” when there really is none present)and the harm produced as part of further testing or removal of what was thought to be a cancer but was not.
+<|channel>thought
+<channel|>Doctors, medical organizations and the government can claim that healthy population medical screenings for various cancers are of value even if the screening test turns out negative. Of course, the value also depends on how many true positive cases of cancer are turned up and whether early detection plays any role in the overall cure of the cancer. What these medical groups don’t tell the public, because often those advising don’t really know, is what is the frequency of false positive results (detecting a “cancer” when there really is none present)and the harm produced as part of further testing or removal of what was thought to be a cancer but was not.
 An advance in the knowledge regarding the frequency of false positives picked up in population screening tests and the subsequent harm is now available as an article “Cumulative Incidence of False-Positive Results in Repeated, Multimodal Cancer Screening” by Jennifer Miller Croswell, M.D. and a host of others published in the Annals of Family Medicine
 You must read the entire article to fully understand how the data was obtained and its significance, but to get started, here is the Abstract of the article.
 PURPOSE Multiple cancer screening tests have been advocated for the general population; however, clinicians and patients are not always well-informed of screening burdens. We sought to determine the cumulative risk of a false-positive screening result and the resulting risk of a diagnostic procedure for an individual participating in a multimodal cancer screening program.
@@ -104,7 +111,8 @@ Graphic: "False Results" created by me using ArtRage and Picasa 3.<turn|>
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-If genealogy books were rated by the pound, the book I examined this week would be number one. I don't recall ever picking up a single genealogy book as thick and heavy as this one. Of course, genealogy books are not graded by heft. Nonetheless, this particular book is the definitive guide to descents from the Magna Carta Barons of 1215 A.D. for over 200 individuals who emigrated from the British Isles to the North American colonies in the 17th century.
+<|channel>thought
+<channel|>If genealogy books were rated by the pound, the book I examined this week would be number one. I don't recall ever picking up a single genealogy book as thick and heavy as this one. Of course, genealogy books are not graded by heft. Nonetheless, this particular book is the definitive guide to descents from the Magna Carta Barons of 1215 A.D. for over 200 individuals who emigrated from the British Isles to the North American colonies in the 17th century.
 Magna Carta Ancestry: A Study in Colonial and Medieval Families, by Douglas Richardson is a 1,099-page reference to those descents, combining both research in original records with the use of published literature to provide well-documented ancestral lines for American colonists with Magna Carta ancestry. Yes, that is one thousand ninety-nine pages. Best of all, nearly every page is full of high-quality, well-researched genealogy information.
 Magna Carta (Latin for "Great Charter") is a document written in 1215 A.D. that serves as the charter of England which limited the power of English monarchs. King John was the ruler at the time, and he ruled with an iron fist, much to the chagrin of his noblemen. The barons of England organized numerous uprisings. In the face of such strong and well-organized opposition, King John was forced to renounce certain rights and to grant a charter of liberties. This document stated that the King would respect certain legal procedures and accept the premise that the will of the king could be bound by law. Magna Carta is widely considered to be the first step in a long historical process leading to the rule of constitutional law.
 Magna Carta was signed in the meadow at Runnymede on June 15, 1215. Numerous disagreements arose immediately, and King John soon refuted it. A civil war then erupted. In the midst of this war, King John died of dysentery on October 18, 1216. His death quickly changed the nature of the war. His nine-year-old son, King Henry III, was soon crowned King of England. The civil war stopped, and a somewhat modified Magna Carta was issued. When he turned eighteen in 1225, Henry III himself reissued Magna Carta a third time, this time in a shorter version with only 37 articles.
@@ -121,7 +129,8 @@ Magna Carta Ancestry sells for $100 and is available directly from Genealogical 
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-Erythritol is a sweetener made from sugar alcohols, manufactured to provide a low-calorie substitute for sugar trade, so it is a good alternative when used to sweeten foods without consuming many calories.
+<|channel>thought
+<channel|>Erythritol is a sweetener made from sugar alcohols, manufactured to provide a low-calorie substitute for sugar trade, so it is a good alternative when used to sweeten foods without consuming many calories.
 However, erythritol may also have certain health problems it is better to know before deciding on a sweetener which on the market.
 What is erythritol?
 Erythritol is obtained from the fermentation of the natural enzymes contained in the corn and wheat. Because it is a sweetener that the body becomes very slowly glucose, intake not entail risks of alterations in blood sugar, which in turn makes it an artificial sweeteners preferred by diabetics and can not eat sugar.
@@ -140,7 +149,8 @@ You might also like<turn|>
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-What is a Mediator?:
+<|channel>thought
+<channel|>What is a Mediator?:
 Heavy court caseloads and rising legal costs have prompted many people to settle their legal disputes outside the courtroom through a process known as alternative dispute resolution (ADR). Mediators, also known as arbitrators and conciliators, guide the ADR process and help resolve conflicts between disputing parties.
 Job Duties of Mediators:
 Mediators facilitate negotiation and settlement between disputing parties by providing direction and encouragement, working collaboratively with the parties and finding creative ways to reach a mutual solution. Specific duties vary widely depending upon practice setting but may include facilitating discussion and controlling the direction of negotiations; preparing court reports, social case histories, correspondence and other documents; implementing legislative enactments and court rules relating to a case; and keeping abreast of current trends, rules and legislation.
@@ -154,7 +164,8 @@ The American Arbitration Association and the American Bar Association Section fo
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-Archive for the ‘transcendental geometry’ tag
+<|channel>thought
+<channel|>Archive for the ‘transcendental geometry’ tag
 The modern mathematician finds the space of three dimensions, in which our visible universe is containled, entirely too contracted for his conceptions, and is obliged to imagine a space of “n” dimensions in order that his fancy may find room to disport itself. But it is a new idea, on the part of the novelist, to make the conceptions of transcendental geometry the basis for an amusing story.
 The very short article goes on to compare “Flatland” with “Through the Looking Glass” and their use of geometry as speculative and imaginative.
 In trying to find more about this term, it appears that sadly the intelligent design crowd has laid claim to it. The most I could find (in an admittedly short search) was this related Wikipedia article on “Complex Geometry“:
@@ -164,7 +175,8 @@ In mathematics, complex geometry is the study of complex manifolds and functions
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-RWJF Priority: Use pricing strategies—both incentives and disincentives—to promote the purchase of healthier foods
+<|channel>thought
+<channel|>RWJF Priority: Use pricing strategies—both incentives and disincentives—to promote the purchase of healthier foods
 Prices can significantly affect family food choices and are emerging as an important strategy in the movement to reverse the childhood obesity epidemic. For example, when healthy foods like fruits and vegetables are more affordable, children are less likely to gain excess weight. And leading health authorities, including the Institute of Medicine, recommend new policies to reduce overconsumption of sugar-sweetened beverages, which are one of the top sources of calories in the American diet.
 The resources below, from RWJF grantees and partners, explore the possible health and economic impacts of using pricing strategies to promote consumption of healthy foods and beverages and discourage consumption of unhealthy products.<turn|>
 
@@ -172,7 +184,8 @@ The resources below, from RWJF grantees and partners, explore the possible healt
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-According to Wikipedia, the definition of Earth Day is “a day early each year on which events are held worldwide to increase awareness and appreciation of the Earth’s natural environment.” Earth Day, started in 1970, and is celebrated nationally and in over 175 countries world wide. Do you celebrate Earth Day in your home?
+<|channel>thought
+<channel|>According to Wikipedia, the definition of Earth Day is “a day early each year on which events are held worldwide to increase awareness and appreciation of the Earth’s natural environment.” Earth Day, started in 1970, and is celebrated nationally and in over 175 countries world wide. Do you celebrate Earth Day in your home?
 My family and I love to celebrate our mother earth not only on Earth Day, but everyday. Each step we make in our home to become a greener family means we are doing that much more to reduce our carbon footprint. Cox Communications, my local cable company, wanted a way to reduce their carbon footprint as well so they started Cox Conserves in 2007.
 Launched in 2007, Cox Conserves is the company’s national sustainability program that is designed to reduce Cox Enterprises’ carbon footprint by 20 percent. Cox Conserves seeks to reduce Cox Enterprises’ energy consumption by embracing alternative energy, conserving natural resources and inspiring eco-friendly behavior. The program engages each of the company’s major subsidiaries (Cox Communications, Manheim, Cox Media Group and AutoTrader.com) and encourages Cox Enterprises’ more than 50,000 employees and their families to engage in eco-friendly practices. For more information, visit: http://www.coxconserves.com/
 How does Cox Conserves make a difference right here in Las Vegas?
@@ -199,7 +212,8 @@ Latest posts by Lolo (Posts)
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-I’m struggling a bit to teach my children to pack for themselves. I want them to learn how to be self-reliant, but I also want to make sure they have everything they need for the day. If I don’t triple check every detail, they’re likely to be fully prepared for snack time but missing important papers or sports equipment. What’s the right thing to do?
+<|channel>thought
+<channel|>I’m struggling a bit to teach my children to pack for themselves. I want them to learn how to be self-reliant, but I also want to make sure they have everything they need for the day. If I don’t triple check every detail, they’re likely to be fully prepared for snack time but missing important papers or sports equipment. What’s the right thing to do?
 Your desire to raise self-reliant children is fantastic. But there’s no doubt that passing the baton can be tough. The first question has to be: how old are your children? A good general rule of thumb is, if they’re old enough to read, they’re old enough to pack their own bags. Assuming your little ones are old enough, the most effective thing to do is give them some time frame to take complete responsibility for getting themselves ready, ask questions to help prompt them if you think they aren’t paying attention to something crucial, and most importantly, when things aren’t crucial (e.g. do they have the right uniform packed), letting them fail. Nothing teaches quite like experience. As you let go of the reigns a bit, here are some more ideas to guide you.
 • Planning Starts the Night Before. Mornings are not the right time to teach your children how to pack themselves. You’re rushed, and they’re often bleary-eyed and grumpy. The ideal time to sit down with them, explain what you are trying to accomplish, and get them to start preparing for the next day is after homework but before TV time. That way you have time to ask them questions and offer un-stressed help in the initial stages. This is a process that will take time and spending time in the evenings helping them learn how to become responsible for themselves is time well spent.
 • Explain as You Go. You need to develop a checklist with them and then go through the items. Don’t criticize or watch over the task being done. Accept that the task will not be done exactly the way you would do it but recognize that as long as it is accomplished and done on time, that it is okay. In the beginning, be prepared to patiently ask and answer a lot of questions! Why do emergency numbers need to be in the backpacks? Because you might need to call someone. Why does lunch have to be prepared? So that mom knows they are eating healthy and, besides, too much sugar will make them feel bad, Why do you keep asking about permission slips or projects that need to go with them? Because it’s important they do not miss out on something the rest of the class is doing. This is just a primer but you get the idea.
@@ -209,7 +223,8 @@ Your desire to raise self-reliant children is fantastic. But there’s no doubt 
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-Constitution of Oregon: 2011 Version
+<|channel>thought
+<channel|>Constitution of Oregon: 2011 Version
 Sec. 1. Election to accept or reject Constitution
 2. Questions submitted to voters
 3. Majority of votes required to accept or reject Constitution
@@ -260,7 +275,8 @@ Section 11. Judicial districts. Until otherwise provided by law, the judicial di
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-Undated (WXOW) - In 2009, the US Preventative Task force recommended against breast cancer screening for women aged 40 to 49.
+<|channel>thought
+<channel|>Undated (WXOW) - In 2009, the US Preventative Task force recommended against breast cancer screening for women aged 40 to 49.
 It said the risks outweigh the small potential benefit in younger women, but a new study in the "Annals of Internal Medicine" says these women would benefit from screening the latest turn in the see-saw debate over detecting breast cancer.
 The study says screening is helpful for women with a two-fold increase in such risk factors as: having dense breasts, a family history of breast cancer and having had hormone replacement therapy.
 The authors acknowledge that false positives can cause needless procedures and increased anxiety, but they say false positives can be reduced by focusing on high-risk patients and using regular instead of digital mammogram's.
@@ -271,7 +287,8 @@ Persons with disabilities who need assistance with issues relating to the conten
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-Robert Bridges, ed. (18441930). The Spirit of Man: An Anthology. 1916.
+<|channel>thought
+<channel|>Robert Bridges, ed. (18441930). The Spirit of Man: An Anthology. 1916.
 From Pulvis et umbra
 Robert Louis Stevenson (18501894)
 POOR1 soul, here for so little, cast among so many hardships, filled with desires so incommensurate and so inconsistent, savagely surrounded, savagely descended, irremediably condemned to prey upon his fellow lives: who shd have blamed him had he been of a piece with his destiny and a being merely barbarous? And we look and behold him instead filled with imperfect virtues: sitting down, amidst his momentary life, to debate of Right and Wrong and the attributes of the Deity .. To touch the heart of his mystery, we find in him the thought of Duty; the thought of something owing to himself, to his neighbour, to his God: an ideal of decency, to which he would rise if it were possible; a limit of shame, below which, if it be possible, he will not stoop .. It matters not where we look, under what climate we observe him, in what stage of society, in what depth of ignorance, burthened with what erroneous morality; by camp-fires in Assiniboia, the snow powdering his shoulders, the wind plucking his blanket, as he sits, passing the ceremonial calumet and uttering his grave opinions like a Roman senator; in ships at sea, a man inured to hardships and vile pleasures; in the slums of cities, moving among indifferent millions to mechanical employments,.. a fool, a thief, the comrade of thieves, even here keeping the point of honour and the touch of pity, often repaying the worlds scorn with service, often standing firm upon a scruple, and at a certain cost rejecting riches:everywhere some virtue cherished or affected, everywhere some decency of thought and carriage, everywhere the ensign of mans ineffectual goodness:ah! if I could show you this! if I could show you these men and women, all the world over, in every stage of history, under every abuse of error, under every circumstance of failure, without hope, without help, without thanks, still obscurely fighting the lost fight of virtue, still clinging, in the brothel or on the scaffold, to some rag of honour, the poor jewel of their souls! They may seek to escape, and yet they cannot; it is not alone their privilege and glory, but their doom; they are condemned to some nobility; all their lives long, the desire of good is at their heels, the implacable hunter ..<turn|>
@@ -280,14 +297,16 @@ POOR1 soul, here for so little, cast among so many hardships, filled with desire
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-Pricing in the sky
+<|channel>thought
+<channel|>Pricing in the sky
 Many policy problems (from road congestion to water and electricity shortages) can be greatly improved through the proper application of a simple concept–pricing. In this USA Today article, Reason's Bob Poole explains how to apply pricing to air traffic control: By charging planes to use the most congested airports and airways, the system would give its customers economic incentives to reschedule flight times or choose less-congested airports without such charges. That easing of demand would provide breathing room to address the looming shortfalls in air-traffic-control capacity. All sorts of new technology can increase this capacity, both cross-country and on the approaches to airport runways. "Synthetic vision" systems can permit pilots to land at socked-in airports at nearly the same rate as in clear weather. So the air-traffic system need not break down just because Chicago has a bad-weather day. Other advanced technologies can reduce the size of the protective bubble needed around planes en route to keep them safely separated.<turn|>
 
 
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-XML and Java Servlets
+<|channel>thought
+<channel|>XML and Java Servlets
 With recent introduction of new APIs and tools for the Java Server Pages (JSP) environment, marrying XML data to Java-based services and applications is easier than ever before. The September 17 release of the JavaServer Pages 1.2 specification (
 - The new specification includes better mechanisms for accessing and describing XML data than earlier versions.
 - Standard JSP tag libraries support XML based data more efficiently and effectively.
@@ -309,7 +328,8 @@ This was first published in December 2001<turn|>
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-Early Detection is Key in the Fight Against Ovarian Cancer
+<|channel>thought
+<channel|>Early Detection is Key in the Fight Against Ovarian Cancer
 Northwestern Memorial experts urge women to recognize warning signs; receive appropriate screenings
 Ovarian cancer is a rare but often deadly disease that can strike at any time in a woman’s life. It affects one in 70 women and in the past was referred to as a silent killer, but researchers have found that there are symptoms associated with ovarian cancer that can assist in early detection. Experts at Northwestern Memorial say the best defense is to make use of preventive methods, understand the risks and recognize potential warning signs of ovarian cancer.
 “Currently, there is no reliable screening test to identify early ovarian cancer. Women need to focus on good health habits, listen to their bodies and tell their doctor if a change occurs,” said Diljeet Singh, MD, gynecological oncologist and co-director of the Ovarian Cancer Early Detection and Prevention Program at Northwestern Memorial Hospital.
@@ -332,7 +352,8 @@ Jennifer Monasteri, Manager<turn|>
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-Nordic Cool 2013: Literature Panel: The Secret Behind the Northern Lights
+<|channel>thought
+<channel|>Nordic Cool 2013: Literature Panel: The Secret Behind the Northern Lights
 In this interactive session, Norwegian solar physicist Pål Brekke utilizes photos and video footage from NASA satellites to discuss the visual phenomenon known as the Northern Lights.
 - Sat., Mar. 2, 2013, 10:30 AM
 - Terrace Gallery
@@ -359,7 +380,8 @@ Kennedy Center International Committee on the Arts.<turn|>
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-Docs On Call: Blogs
+<|channel>thought
+<channel|>Docs On Call: Blogs
 Multiple Sclerosis in Children
 Story Updated: Feb 1, 2013
 A new study suggests obese girls may be at increased risk for multiple sclerosis.
@@ -377,7 +399,8 @@ I'm Dr. Cindy Haines of HealthDay TV with the news doctors are reading health ne
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-The riveting story of the two crusading lawyers who led the legal battle to end segregation, one case and one courtroom at a time.
+<|channel>thought
+<channel|>The riveting story of the two crusading lawyers who led the legal battle to end segregation, one case and one courtroom at a time.
 The Supreme Court’s decision inBrown v. Board of Educationis widely considered a seminal point in the battle to end segregation, but it was in fact the culmination of a decades-long legal campaign.Root and Branchis the epic story of the two fiercely dedicated lawyers who led the fight from county courthouses to the marble halls of the Supreme Court, and, in the process, laid the legal foundations of the civil rights movement.
 Charles Hamilton Houston was the pioneer: After becoming the first African-American on theHarvard Law Review, he transformed the law school at all-black Howard University into a West Point for civil rights advocacy.
 One of Houston’s students at Howard was a brash young man named Thurgood Marshall. Soon after Marshall’s graduation, Houston and Marshall opened the NAACP’s legal office. The abstemious, proper Houston and the folksy, easygoing Marshall made an unlikely duo, but together they faced down angry Southern mobs, negotiated with presidents and senators, and convinced even racist judges and juries that the Constitution demanded equal justice under law for all American citizens.
@@ -387,7 +410,8 @@ Houston, tragically, would die before his strategy came to fruition in the Brown
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-Wondering what to do with that dead cow in your backyard or those dead batteries in your flashlight?
+<|channel>thought
+<channel|>Wondering what to do with that dead cow in your backyard or those dead batteries in your flashlight?
 The Center for the Development of Recycling—a partnership between San Jose State University’s Environmental Studies Department and Santa Clara County—has an online tool to guide you on how and where to recycle anything from the dead cow and batteries to painted or stained wood waste and everything in between.
 Nov. 15 is America Recycles Day so take part in it and use the tool if you find one of the few materials the City of Milpitas does not accept. The tool is easy to use: Scroll the list of materials to find the one you wish to recycle, click on it and it will move to a box on the right. When you have your list complete fill in your ZIP code and click on the “find results” button.
 It will return a list of companies that accept the specific material, the company's location and/or phone number, website links, whether the material can be picked up or dropped off, and other useful information.
@@ -400,7 +424,8 @@ America Recycle Day includes events such as the one at GreenMouse Recycling in S
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-Smartphones have been around for at least several years now, but they still have certain limitations. Despite having a plethora of wireless technologies built-in--Wi-Fi, Bluetooth, 3G, etc.--there's no simple way to transfer "clippings" of data from one device to another. But a new research project at MIT called Sparsh is aiming to fix that oversight.
+<|channel>thought
+<channel|>Smartphones have been around for at least several years now, but they still have certain limitations. Despite having a plethora of wireless technologies built-in--Wi-Fi, Bluetooth, 3G, etc.--there's no simple way to transfer "clippings" of data from one device to another. But a new research project at MIT called Sparsh is aiming to fix that oversight.
 Sparsh (the Hindi word for "touch") isn't an app, at least not in the way we generally use the word. It's a tool that's supposed to be part of a mobile operating system, like "undo" or "select all," running within apps at all times. It creates a virtual cloud-based clipboard where any data, like a phone number or photograph, can temporarily live until it's "pasted" to another device.
 For it to work, at least two devices need to be Sparsh-enabled. A user wanting to share data becomes, in concept, an avatar for a copy-and-paste-like function. The person touches data on a device, such as a photo or text, and Sparsh sends it to the cloud. The same person then touches another device, and presto! The relevant information is pasted in as if it had been copied from the same machine.
 Sparsh isn't the only tool for transferring small amounts of device-to-device data on the scene. Indeed, a popular iPhone app called Bump allows people to trade photos, apps, contact info, and even music from one phone to another simply by bumping the devices together.
@@ -410,7 +435,8 @@ Bump is very cool, but it requires both the sender and recipient to be running t
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-On September 19, the Cary Institute hosted a one-day conference on the impacts of tropical storms Irene and Lee on the Hudson River. Organized by the Hudson River Environmental Society, with leadership from Cary's Stuart Findlay, the forum examined how the river and estuary responded to the storms, which dropped an estimated 12-18 inches of rainfall throughout the Hudson Valley and Catskill regions. Topics included dredging, sediment transport, water quality, impacts to fish, and future management practices.
+<|channel>thought
+<channel|>On September 19, the Cary Institute hosted a one-day conference on the impacts of tropical storms Irene and Lee on the Hudson River. Organized by the Hudson River Environmental Society, with leadership from Cary's Stuart Findlay, the forum examined how the river and estuary responded to the storms, which dropped an estimated 12-18 inches of rainfall throughout the Hudson Valley and Catskill regions. Topics included dredging, sediment transport, water quality, impacts to fish, and future management practices.
 In late October, Gary Lovett will present his assessment of the health of the Catskill Forest at the second Catskill Environmental Research & Monitoring Conference (CERM). The forum brings together research on the region, to better understand the effects of extreme weather, air pollution, invasive species, biodiversity loss, and habitat fragmentation. The Catskills provide the majority of New York City's drinking water supply; CERM forums help coordinate research and identify research agendas to protect these resources.
 In November, Cary Institute will hold a two-day conference examining the effects of climate change on plant, animal, and microbial species. The invitation-only event is being organized by Richard Ostfeld, Shannon LaDeau, and Amy Angert (University of British Columbia). With more than 50 invited experts, the conference's goal is to identify tools that will help lessen the negative effects of climate change on biodiversity, disease risk, extinction, and ecosystem function.<turn|>
 
@@ -418,14 +444,16 @@ In November, Cary Institute will hold a two-day conference examining the effects
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-This coin represent King Eukratides I of Bactria, a land in central Asia (Afghanistan) that was conquered by Alexander. The adoption of the title 'Great King', implying imperial rather than merely royal status, followed some years after Eukratides' consolidation of control over Bactria. He established himself as king of "the thousand cities of Bactria" and set out to enlarge his kingdom in all directions. While returning from one of his campaigns, he was killed by one of his sons, who seized the throne. Bactrian coins were made to the Greek Standard, and this is one of the most beautiful coins of the late Hellenistic period. Known for their strongly realistic portraits, this tetradrachm of Eukratides is no exception. He is depicted as a formidable warrior, wearing a cuirass and a bronze helmet over his diadem. His features are individualized, his expression stern. On the reverse, his parents, Heliocles and Laodice, have been memorialized.
+<|channel>thought
+<channel|>This coin represent King Eukratides I of Bactria, a land in central Asia (Afghanistan) that was conquered by Alexander. The adoption of the title 'Great King', implying imperial rather than merely royal status, followed some years after Eukratides' consolidation of control over Bactria. He established himself as king of "the thousand cities of Bactria" and set out to enlarge his kingdom in all directions. While returning from one of his campaigns, he was killed by one of his sons, who seized the throne. Bactrian coins were made to the Greek Standard, and this is one of the most beautiful coins of the late Hellenistic period. Known for their strongly realistic portraits, this tetradrachm of Eukratides is no exception. He is depicted as a formidable warrior, wearing a cuirass and a bronze helmet over his diadem. His features are individualized, his expression stern. On the reverse, his parents, Heliocles and Laodice, have been memorialized.
 How many hands have touched a coin in your pocket or your purse? What eras and lands have the coin traversed on its journey into our possession? As we reach into our pockets to pull out some change, we rarely hesitate to think of who touched the coin before us, or where the coin will venture to after us. More than money, coins are a symbol of the state that struck them, of a specific time and place, whether contemporary currencies or artifacts of long forgotten empires. This stunning hand-struck coin reveals an expertise of craftsmanship and intricate sculptural detail that is often lacking in contemporary machine-made currencies. This coin is a memorial an ancient king and his kingdom passed from the hands of civilization to civilization, from generation to generation that still appears as vibrant today as the day it was struck. - (LC.025)<turn|>
 
 
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-The European Union runs into roadblocks in its plans for Kosovo
+<|channel>thought
+<channel|>The European Union runs into roadblocks in its plans for Kosovo
 WHEN the Austro-Hungarian empire declared war on Serbia in July 1914, few could have imagined that the result would be the demise not only of the Habsburg empire, but also of the Russian and Ottoman ones. Nobody believes that Serbia's challenge to the European Union over Kosovo will be anything like as dramatic; most Serbs want to join the EU, not destroy it. Yet 100 days after Kosovo declared independence, Serbia has done a lot better than anybody expected in thwarting the EU's plans for it.
 Serbia still regards Kosovo as a province, but the ethnic Albanians, who constitute over 90% of its 2m people, declared its independence in February. So far 41 countries have recognised Kosovo, including America and 20 of the EU's 27 members. But five of these are microstates like Nauru and the Marshall Islands. And such big hitters as Brazil, China, India and Russia have not recognised the new country. Nor have Spain, Egypt or even most Muslim countries.
 Since the end of the war in 1999, Kosovo has come under the jurisdiction of the United Nations. Legally the last word in its government accordingly lies with the head of the UN mission in Pristina. When Kosovo declared its independence, the EU authorised the establishment of a big new police and justice mission named EULEX. With the Americans and others, it also set up the office of the international civilian representative (ICR), investing him with sweeping powers.
@@ -438,7 +466,8 @@ Attempts are now being made to square the circle by seeing if EULEX could someho
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-by George Heymann | @techeadlines
+<|channel>thought
+<channel|>by George Heymann | @techeadlines
 Google has started a new page on Google Plus to share their vision of what its augmented reality glasses could be. They are soliciting suggestions from users on what they would like to see from Project Glass.
 “We think technology should work for you—to be there when you need it and get out of your way when you don’t.
 A group of us from Google[x] started Project Glass to build this kind of technology, one that helps you explore and share your world, putting you back in the moment. We’re sharing this information now because we want to start a conversation and learn from your valuable input. So we took a few design photos to show what this technology could look like and created a video to demonstrate what it might enable you to do.”
@@ -463,7 +492,8 @@ Filed under: Blackberry, Hardware, 4G, Augmented reality, BlackBerry, Blackberry
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-Chatrooms, social networking sites “behind generation that can’t spell”November 23rd, 2010 - 6:33 pm ICT by ANI
+<|channel>thought
+<channel|>Chatrooms, social networking sites “behind generation that can’t spell”November 23rd, 2010 - 6:33 pm ICT by ANI
 London, Nov 23 (ANI): A study has suggested that Internet chatrooms and social networking sites are to be blamed for children spelling words incorrectly.
 The study says as people type at speed online, there is now a “general attitude” that there is no need to correct mistakes or conform to regular spelling rules.
 And this means that children who have been brought up with the Internet do not question wrongly spelt words.
@@ -496,7 +526,8 @@ Tags: bovill, computer age, dictionaries, dictionary, e mail, english spelling, 
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-The common name for sedums is Stonecrop. There is a Stonecrop Nursery in eastern New York which was the first garden created by Frank Cabot. Frank created the Garden Conservancy, an organization which strives to preserve some of our exceptional gardens for posterity. Each year it also runs its Open Days Program which opens gardens to the public throughout the country. Frank Cabot went on to create Les Quatre Vents, an outstanding garden at his family home in Quebec.
+<|channel>thought
+<channel|>The common name for sedums is Stonecrop. There is a Stonecrop Nursery in eastern New York which was the first garden created by Frank Cabot. Frank created the Garden Conservancy, an organization which strives to preserve some of our exceptional gardens for posterity. Each year it also runs its Open Days Program which opens gardens to the public throughout the country. Frank Cabot went on to create Les Quatre Vents, an outstanding garden at his family home in Quebec.
 There are two sedums which most gardeners grow; Sedum acre, a tiny low-growing
 groundcover plant with bright yellow flowers. This is being used effectively in the Peace Garden in the plaza between the library and city hall.
 The other is Autumn Joy which is in bloom now and will continue to provide color for
@@ -507,7 +538,8 @@ There are two native sedums: Roseroot, Sedum rosa and Wild Stonecrop, Sedum tern
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-In 1929, the wild financial speculation of the Roaring Twenties came to a sudden halt in October when the stock market began to slide.
+<|channel>thought
+<channel|>In 1929, the wild financial speculation of the Roaring Twenties came to a sudden halt in October when the stock market began to slide.
 Banker's Committee Stops Panic of '29 Worries spread through the economic community about the passing of the Smoot-Hawley Tariff Act. Tariffs had always been a point of contention among Americans, even spurring South Carolina to threaten secession over the Tariff Act of 1828. Producers such as farmers and manufacturers called for protective tariffs while merchants and consumers demanded low prices. The American economy soared while post-war Europe rebuilt in the '20s, and the Tariff Act of 1922 skimmed valuable revenue from the nation's income that would otherwise have been needed as taxes. The country barely noticed, and the economy surged forward as new technological luxuries became available as well as new disposable income.
 Meanwhile, however, the nation faced an increasingly difficult drought while food prices continued to drop during Europe's recovery. Farmers were stretched thinner and thinner, prompting calls for protective agricultural tariffs and cheaper manufactured goods. In his 1928 presidential campaign, Herbert Hoover promised just that, and as the legislature met in 1929, talks on a new tariff began. Led by Senator Reed Smoot (R-Utah) and Representative Willis C. Hawley (R-Oregon), the bill quickly became more than Hoover and the farmers had bargained for as rates would increase to a level exceeding 1828 for industrial products as well as agricultural. A new story by Jeff ProvineThe revenue would be a great boon, but it unnerved economists, who wondered if it could kill the economic growth already slowing by a dipping real estate market.
 The weakened nerves shifted from economists to investors, who took the heated debate in the Senate as a clue that times may become rough and decided to get out of the stock market while they could. Prices had skyrocketed over the course of the '20s as the middle class blossomed and minor investors came into being. Another hallmark of the '20s, credit, enabled people to buy stock on margin, borrowing money they could invest at what they hoped would be a higher percentage. The idea of a "money-making machine" spread, and August of 1929 showed more than $8.5 billion in loans, more than all of the money in circulation in the United States. The market peaked on September 3 at 381.17 and then began a downward correction. At the rebound in late October, panicked selling began. On October 24, what became known as "Black Thursday", the market fell more than ten percent. On Friday, it did the same, and the initial outlook for the next week was dire.
@@ -522,7 +554,8 @@ Chairman Whitney would "rule" the United States, wielding public relations power
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-Simple technique appears to be safe and effective, review suggests
+<|channel>thought
+<channel|>Simple technique appears to be safe and effective, review suggests
 By Robert Preidt
 MONDAY, Oct. 15 (HealthDay News) -- A technique called the "mother's kiss" is a safe and effective way to remove foreign objects from the nostrils of young children, according to British researchers.
 In the mother's kiss, a child's mother or other trusted adult covers the child's mouth with their mouth to form a seal, blocks the clear nostril with their finger, and then blows into the child's mouth. The pressure from the breath may expel the object in the blocked nostril.
@@ -538,7 +571,8 @@ Copyright © 2012 HealthDay. All rights reserved. URL:http://www.healthscout.com
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-Fragmented across Central Asia, China, and Tibet, snow leopards (Uncia uncia) roam through mountain corridors and montane habitats. Today, scientists think there are between 4,000 and 7,500 snow leopards exist in the wild with most of them living within China. But accurate estimates are difficult to make when dealing with this elusive master of camouflage in its unwelcoming home.
+<|channel>thought
+<channel|>Fragmented across Central Asia, China, and Tibet, snow leopards (Uncia uncia) roam through mountain corridors and montane habitats. Today, scientists think there are between 4,000 and 7,500 snow leopards exist in the wild with most of them living within China. But accurate estimates are difficult to make when dealing with this elusive master of camouflage in its unwelcoming home.
 Snow leopards have developed many interesting characteristics that help it survive in the cold, mountainous terrain they call home. Their long tails help them balance on steep, rocky terrain, and their large paws and furry feet act as snow shoes in deep mountain snows. Living at heights of 2,000 to 6,000 kilometers, they also have special nasal cavities that help them breath low-oxygen mountain air.
 Did you know? Snow leopards can leap vertically 6-10 meters (20-30 feet). This helps them hunt prey on steep, rocky mountainsides.
 Because food is scarce at such high altitudes, snow leopards are solitary animals, hunting and eating whatever meat they are able to find – including deer, marmots, boars and farm livestock. This also means, however, that they are not as possessive of their home ranges. In areas where food is more plentiful, a snow leopard might have a small range of 12-15 km2, whereas if food is not available, a snow leopard may roam up to 40 km2 to find sufficient food.
@@ -551,7 +585,8 @@ Although some conservation projects have been put in place to conserve the habit
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-It is fair to say that the struggle for power in the USSR between 1924 and 1929 was partially to do with the economic policy because the way in which different members of the Communist Party treated the economic policy depended how much support they got from fellow members of the Communist party. However, there were other factors involved such as a lack of democratic elections, the nature of leadership and fear of a divided party.
+<|channel>thought
+<channel|>It is fair to say that the struggle for power in the USSR between 1924 and 1929 was partially to do with the economic policy because the way in which different members of the Communist Party treated the economic policy depended how much support they got from fellow members of the Communist party. However, there were other factors involved such as a lack of democratic elections, the nature of leadership and fear of a divided party.
 You could argue that the struggle for power was due to the differing economic policies, this is because different key players in the power struggle wanted different things. For example, the Bukharinite model wanted gradualism – to allow market forces to drive the economy forward and so letting the peasants gain wealth individually. He believed this would lead to a prosperous consumer market and heavy industry that is centrally controlled, planned economy run by a proletariat dictatorship. This would please the peasantry and results in political and economic growth as well as increased trade. Trotsky and his leftist model agreed that the party must recognise the role of the market forces during the gradual change to socialism. However, in 1926 he became increasingly critical of the gradualist approach and didn’t approve of peasants who had no obligation to sell if the market wasn’t right and therefore wanted a slightly more capitalist approach to the economic policy so that the government had greater control over produce. This created a power struggle because different people wanted different things and approached economic policy in certain ways and whilst Bukharin was trying to ensure the happiness of the public, Trotsky was trying to ensure the wealth and growth of the USSR as a trade nation. Although these two models were important in why there was a power struggle in those years it is not the most important reason.
 Secondly, you could say it... [continues]
 Cite This Essay
@@ -563,7 +598,8 @@ Cite This Essay
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-Sign up for our newsletter
+<|channel>thought
+<channel|>Sign up for our newsletter
 Gardening in the Rainy Zone.
 Pronounced: AL-lee-um ka-ra-tah-vee-EN-see
 Sunset zones 1-24.
@@ -586,7 +622,8 @@ Photographed in author's garden.<turn|>
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-The CEI is currently involved in many international space missions and projects.
+<|channel>thought
+<channel|>The CEI is currently involved in many international space missions and projects.
 Gaia: Gaia was adopted within the scientific programme of the European Space Agency (ESA) in October 2000. The mission aims to: measure the positions of ~1 billion stars both in our Galaxy and other members of the Local Group, with an accuracy down to 20 µas, perform spectral and photometric measurements of all objects, derive space velocities of the Galaxy's constituent stars using the stellar distances and motions, and create a three-dimensional structural map of the Galaxy. The gathered large datasets will provide astronomers with a wealth of information covering a wide range of research fields: from solar system studies, galactic astronomy, cosmology to general relativity. The CEI is involved in a number of different projects including modelling the CCDs designed for the Gaia mission to simulate the charge trapping effect of radiation damage, analysis of the BP/RP and RVS radiation campaign datasets and the development of the data processing pipeline.
 IXO: The International X-ray Observatory (IXO) is a new X-ray telescope with joint participation from NASA, the European Space Agency (ESA), and Japan's Aerospace Exploration Agency (JAXA). This project supersedes both NASA's Constellation-X and ESA's XEUS mission concepts. IXO is a next-generation facility designed to examine three main areas: black holes and matter under extreme conditions, formation and evolution of galaxies, clusters and large scale structure, and the life cycles of matter and energy. The IXO optics will have 20 times more collecting area at 1 keV than any previous X-ray telescope. The focal plane instruments will deliver up to 100-fold increase in effective area for high resolution spectroscopy from 0.3-10 keV, deep spectral imaging from 0.2-40 keV over a wide field of view, unprecedented polarimetric sensitivity, and microsecond spectroscopic timing with high count rate capability. The CEI is currently developing instrumentation for the X-ray Grating Spectrometer (XGS) readout.
 Euclid: Euclid is a medium class mission candidate for launch in 2017 as part of the Cosmic Vision 2015-2025 programme and will spend five years in orbit at L2. The mission is a combination of two missions: the Dark UNiverse Explorer (DUNE) and the SPectroscopic All Sky Cosmic Explorer (SPACE). The primary goal is to study the dark universe by means of two main cosmological probes: the Weak Lensing (WL) technique which maps the distribution of dark matter and measures the properties of dark energy in the universe and the Baryonic Acoustic Oscillations (BAO) technique which uses the scales in the spatial and angular power spectra as "standard rulers" to measure the equation of state and rate of change of dark energy.
@@ -602,7 +639,8 @@ The CEI has successfully bid for design and production of a single payload, work
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-Saint ZachariasArticle Free Pass
+<|channel>thought
+<channel|>Saint ZachariasArticle Free Pass
 Saint Zacharias, English Zachary (born , San Severino, duchy of Benevento [Italy]—died March 14/22, 752, Rome; feast day March 15), pope from 741 to 752.
 The last of the Greek popes, Zacharias was supposedly a Roman deacon when he succeeded Pope St. Gregory III in November/December 741. His pontificate was devoted to diplomatic relations with the Lombard and Frankish kingdoms and with the Byzantine Empire. He initiated a policy of conciliation with the Lombards while endeavouring to dissuade their rulers, Liutprand and Rachis, from conquering the Byzantine exarchate of Ravenna. Successful, he thus made peace with the Lombards. He maintained amiable relations with the Byzantine emperor Constantine V Copronymus, whom he advised to restore the veneration of icons.
 Zacharias’s relations with the Franks were similarly cordial, and his correspondence with St. Boniface, the apostle of Germany, shows how great his influence was on contemporary events in the Frankish kingdom. In 741 he made Boniface legate and charged him with the reformation of the whole Frankish church. He supported the deposition (751–752) of Childeric III, the last Merovingian king, and authorized the Frankish church to anoint Pippin III the Short as king of the Franks. Zacharias’s action in the transference of the royal crown from the Merovingians to the house of Pippin (Carolingians) began a new era for church and state by establishing the Carolingian-papal alliance, which was to be of the greatest significance in future relations between pope and emperor and was of extreme importance to the theorists and controversialists of the Investiture Controversy (11th and 12th centuries). The latter dispute concerned secular rulers’ right to invest bishops and abbots, which right became one of the paramount aspects in the struggle for power between the papacy and the Holy Roman Empire.
@@ -613,7 +651,8 @@ What made you want to look up "Saint Zacharias"? Please share what surprised you
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-Basics: What is the GRE®?
+<|channel>thought
+<channel|>Basics: What is the GRE®?
 The Graduate Record Examination (GRE®) is a standardized test used by graduate programs to help determine who gets in and who receives grants and fellowships. The exam comes in two types: the general exam, which covers a range of non-specific skills developed over a long period of time and years of schooling, and the subject tests, which test depth of knowledge in eight different fields. Worldwide, about half a million people take the general test each year, while a much smaller number takes the subject exams.
 The general test is computer-based and consists of three sections, verbal, quantitative, and analytical writing. Verbal and quant are each scored on a scale of 130-170, in 1-point increments, plus a percentile rank. The writing section is scored on a scale of 0-6, in half-point increments. The test does not cover specifics in any field of study, but rather a set of skills thought to be important for prospective grad students.
 The subject tests, on the other hand, are paper-based and administered 3 times a year. Unlike the general test, the subject test assumes extensive knowledge. Tests cover the following areas: Biochemistry, Cell and Molecular Biology; Biology; Chemistry; Computer Science; Literature in English; Mathematics; Physics; and Psychology. To determine whether you should take the general test or one of these subject-specific exams, you’ll need to check with the programs where you’re applying. For any field without a subject test, you’ll take the general exam.
@@ -623,7 +662,8 @@ Next Basics article: GRE® Test Format<turn|>
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-Eric Weisz, better known to the world as Harry Houdini, was born on this date in 1874. Famous for his feats as an escape artist and magician, Houdini also became one of the most crusading anti-spiritualists of the 1920s. Because of his familiarity with the illusions of stage magic and sleight of hand, Houdini was particularly adept at spotting the trickery that the so-called psychics and spirit mediums then hawking their services as conduits to the afterlife to the credulous grieving public commonly used. (Can you imagine anyone being foolish enough to fall for such predatory charlatanry today?)
+<|channel>thought
+<channel|>Eric Weisz, better known to the world as Harry Houdini, was born on this date in 1874. Famous for his feats as an escape artist and magician, Houdini also became one of the most crusading anti-spiritualists of the 1920s. Because of his familiarity with the illusions of stage magic and sleight of hand, Houdini was particularly adept at spotting the trickery that the so-called psychics and spirit mediums then hawking their services as conduits to the afterlife to the credulous grieving public commonly used. (Can you imagine anyone being foolish enough to fall for such predatory charlatanry today?)
 That turn in Houdini’s career led him to collaborate with Scientific American on a lengthy exposé of spiritualism. Scientific American had offered a $5,000 reward to any medium who could satisfy its panel of investigators, which included Houdini, two of the magazine’s editors (J. Malcolm Bird and Austin C. Lescaboura) and others, that his or her paranormal gifts were genuine.
 Unfortunately, although the magazine’s panel did reveal many frauds during the few years of its tenure, the whole episode ended very badly. The problem—which in retrospect is quite evident to anyone who has read through the Scientific American archives of that time, as I did—was that at least one of the editors, Malcolm Bird, was not so secretly a believer in the afterlife and very much wanted a psychic to succeed.
 Matters came to a head in 1924 when the team was evaluating a psychic whom it called “Margery” in print, though we now know her to be Mina Crandon, the comely young wife of a Boston socialite and surgeon. You can read Houdini’s own account of the messy business that resulted, but in short: Mina Crandon’s seance tricks, perhaps aided by her personal charm, bamboozled Bird and the rest Scientific American group with the exception of Houdini, who was not initially at their meetings. They were prepared to award her the prize but Houdini protested that he needed to see for himself. At the seance, Houdini saw through the deception and called “Margery” on it, much to the annoyance of Bird, who angrily resisted exposing her con game. The arguments that followed led to the dissolution of the ghostbusting squad, and the $5,000 was never awarded.
@@ -648,7 +688,8 @@ The How Did Houdini Trick Conan Doyle? by Retort, unless otherwise expressly sta
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-Humans are strange, thrill-seeking creatures. We crave not just a thrill, but something so terrifying that we think, if only for a moment, that we might not actually survive. For those of us not ready for base jumping in wing suits, roller coasters can fulfill that excitement lust. And the amusement park fixtures may never have existed if not for something decidedly unthrilling (though important!): coal mining.
+<|channel>thought
+<channel|>Humans are strange, thrill-seeking creatures. We crave not just a thrill, but something so terrifying that we think, if only for a moment, that we might not actually survive. For those of us not ready for base jumping in wing suits, roller coasters can fulfill that excitement lust. And the amusement park fixtures may never have existed if not for something decidedly unthrilling (though important!): coal mining.
 In the early 19th century, a coal company operator in Pennsylvania named Josiah White decided to allow the locals a ride on the mine's trains after hours. The trip was an intense 9-mile dive down a mountain, and people loved it. Mules carried the cars back up once they reached the bottom.
 Several years later, White invented roller coaster's first big innovation: the thing that makes that distinctive click while they climb. To help meet increasing coal demand, White expanded his operation by building a 664-foot vertical track climbing up a nearby mountain. The steep slope meant an increased risk that cars could lose their grip and slide backwards. So White added a third rail in the middle along with cars equipped with ratchets that engaged with the middle track to prevent backsliding.
 Trolley companies jumped into the amusement game at the close of the 19th century, adding small parks at the end of their lines. One notable trolley terminal at Coney Island brought roller coaster culture into the mainstream with rapid-fire coaster innovation. A 600-foot, gravity-powered, switchback railway going an astonishing six (!!!) mph, was such a success that its inventor, La Marcus Thompson, recouped the $1,600 bucks he spent on building the ride in just six weeks. Another inventor turned the typically linear tracks into a loop. Yet another in 1885 kicked his ride off with a powered hoist that yanked cars up to the top of a hill before letting them go.
@@ -665,7 +706,8 @@ Who knows, maybe humans would have invented roller coasters even without coal mi
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-After failing to win reelection to the Congress Morris moved to Philadelphia and resumed his law practice. A series of newspaper articles on finance secured him the post of assistant to Robert Morris (no relative) in handling the finances of the new government (1781-85). In this position he planned the U.S. decimal coinage system. As a member of the U.S. Constitutional Convention of 1787 Morris played an active role, defending a strong centralized government and a powerful executive, opposing concessions on slavery, and putting the Constitution into its final literary form. He remained, however, a champion of aristocracy who distrusted democratic rule.
+<|channel>thought
+<channel|>After failing to win reelection to the Congress Morris moved to Philadelphia and resumed his law practice. A series of newspaper articles on finance secured him the post of assistant to Robert Morris (no relative) in handling the finances of the new government (1781-85). In this position he planned the U.S. decimal coinage system. As a member of the U.S. Constitutional Convention of 1787 Morris played an active role, defending a strong centralized government and a powerful executive, opposing concessions on slavery, and putting the Constitution into its final literary form. He remained, however, a champion of aristocracy who distrusted democratic rule.
 In 1789 Moris went to France as a private business agent, remained in Europe, and was appointed (1792) U.S. minister to France. During the French Revolution his sympathies lay with the royalists; he even helped plan a scheme to rescue Louis XVI. His recall was requested in 1794, but he traveled for several years before returning to America in 1798. From 1800 to 1803, Morris, a Federalist, was a U.S. senator from New York. He then retired to his estate. He condemned the War of 1812, going so far as to recommend the severance of the federal union. Morris was a strong advocate of the Erie Canal and served as chairman (1810-13) of the canal commission.
 See his Diary of the French Revolution (1939), edited by his great-granddaughter, Beatrix Cary Davenport; biographies by T. Roosevelt (1888, repr. 1972), D. Walther (tr. 1934), and R. Brookhiser (2003); M. M. Mintz, Gouverneur Morris and the American Revolution (1970).
 (born , Jan. 31, 1752, Morrisania house, Manhattan—died Nov. 6, 1816, Morrisania house) American statesman and financial expert. He was admitted to the bar (1771) and served in the New York Provincial Congress (1775–77) and the Continental Congress (1778–79). He distrusted the democratic tendencies of colonists who wanted to break with England, but his belief in independence led him to join their ranks. As assistant superintendent of finance (1781–85), he proposed the decimal coinage system that became the basis for U.S. currency. A delegate to the Constitutional Convention, he helped write the final draft of the Constitution of the United States. He served as minister to France (1792–94) and as a U.S. Senator (1800–03), and he was the first chairman of the Erie Canal commission (1810–16).
@@ -690,7 +732,8 @@ Jun 22, 2007; Envoy to the Terror: Gouverneur Morris and the French Revolution. 
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-"Have you ever passed a nail salon gasping from the chemicals seeping through the open door, while a dozen women patrons and their handlers are breathing in those same chemicals without a trace of discomfort?"
+<|channel>thought
+<channel|>"Have you ever passed a nail salon gasping from the chemicals seeping through the open door, while a dozen women patrons and their handlers are breathing in those same chemicals without a trace of discomfort?"
 There was a time shortly before the human genome was sequenced that many believed genetic science was on the cusp of a medical revolution. Our sequenced DNA was thought to hold the key to understanding the onset of disease. Why are some children afflicted with autism? Why do some adults stop producing enough insulin? Why do some otherwise healthy individuals who reach their senior years lose mental functions and memory? Ten years after the human genome was sequenced, biomedical scientists have become more cautious in their optimism about how DNA sequencing will change medicine by revealing the existence of a disease years before its onset or by introducing new therapies with the tools of molecular medicine and stem cells.
 The terms "gene-environment interaction" and "epigenetics" are now recognized as the clue to many disease conditions. The switches that turn genes on and off may be more important in understanding clinical pathology than mutations in coding sequences of DNA. These switches, which may stop or modify gene expression, are in the form of protein complexes that overlay the DNA code, such as histones or methyl groups, or the RNA interference molecules that reside in the genome.
 On the website of the National Institute of General Medical Sciences we find the following statement: "A good part of who we are is 'written in our genes,' inherited from Mom and Dad. Many traits, like red or brown hair, body shape and even some personality quirks, are passed on from parent to offspring. But genes are not the whole story. Where we live, how much we exercise, what we eat: These and many other environmental factors can all affect how our genes get expressed."
@@ -709,7 +752,8 @@ Sheldon Krimsky, PhD, is Chair of the Board of Directors and a founder of the Co
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-People vary in their reactions to mosquito bites. Most people develop itchy, raised bumps on the skin that last several days. No treatment is necessary, but calamine lotion or over-the-counter hydrocortisone cream can reduce itching.
+<|channel>thought
+<channel|>People vary in their reactions to mosquito bites. Most people develop itchy, raised bumps on the skin that last several days. No treatment is necessary, but calamine lotion or over-the-counter hydrocortisone cream can reduce itching.
 A few people have a significant allergy to mosquito bites. The bites can result in what’s called a large local reaction: swelling, blistering, itching, and pain affecting a wide area of the body (such as an entire arm or leg). Oral antihistamines like cetirizine (Zyrtec), diphenhydramine (Benadryl), or hydroxyzine (Atarax, Vistaril) can help ease itching. Topical hydrocortisone may also help.
 Rarely, people with a severe allergy to mosquito bites develop anaphylaxis, a whole-body life-threatening allergic reaction. Symptoms of anaphylaxis include:
 • Itching or rash, especially hives, in areas of skin away from the bite.
@@ -723,7 +767,8 @@ Thanks for your feedback.
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-Constantinople AgreementArticle Free Pass
+<|channel>thought
+<channel|>Constantinople AgreementArticle Free Pass
 Constantinople Agreement, (March 18, 1915), secret World War I agreement between Russia, Britain, and France for the postwar partition of the Ottoman Empire. It promised to satisfy Russia’s long-standing designs on the Turkish Straits by giving Russia Constantinople (Istanbul), together with a portion of the hinterland on either coast in Thrace and Asia Minor. Constantinople, however, was to be a free port. In return, Russia consented to British and French plans for territories or for spheres of influence in new Muslim states in the Middle Eastern parts of the Ottoman Empire. This first of a series of secret treaties on the “Turkish question” was never carried out because the Dardanelles campaign failed and because, when the British navy finally did reach Istanbul in 1918, Russia had made a separate peace with Germany and declared itself the enemy of all bourgeois states, France and Britain prominent among them.
 What made you want to look up "Constantinople Agreement"? Please share what surprised you most...<turn|>
 
@@ -731,7 +776,8 @@ What made you want to look up "Constantinople Agreement"? Please share what surp
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-Christine Duncan, MD
+<|channel>thought
+<channel|>Christine Duncan, MD
 Sickle cell disease (SCD) affects as many as 100,000 Americans, and a comprehensive understanding of SCD is essential for pediatric and adult hematologists. This common disease will be explored in depth in an Education Program Session today at 7:30 a.m. and again at 2:00 p.m. in rooms 393-396 of the Ernest N. Morial Convention Center. The session is designed for all hematologists who treat patients with sickle cell syndromes, including general adult and pediatric hematologists and those who practice in tertiary care centers.
 Gene therapy offers promise as a curative therapy for SCD but is not yet a reality. Stem cell transplantation has successfully cured many severely affected patients, but it is limited by the availability of donors and by transplant-related toxicity. As a result, we are still searching for effective and tolerable alternative therapies for this common disease.
 In today’s session, Drs. Kenneth Ataga of the University of North Carolina and Russell Ware of St. Jude Children’s Research Hospital will review existing and innovative therapies for SCD.
@@ -745,7 +791,8 @@ back to top<turn|>
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-With Abby off at school, it is a chance to work on learning more with Kenzie. She knows all her letters, and we have been working on mastering her sounds. We’ll be doing the activity I’m showing you today with every letter of the alphabet. You may have seen my tutorial on sewing a reversible bag. Today I decided to put the bag to use. I had some punch out letters and attached them to the bag with tape so it would just be a temporary addition.
+<|channel>thought
+<channel|>With Abby off at school, it is a chance to work on learning more with Kenzie. She knows all her letters, and we have been working on mastering her sounds. We’ll be doing the activity I’m showing you today with every letter of the alphabet. You may have seen my tutorial on sewing a reversible bag. Today I decided to put the bag to use. I had some punch out letters and attached them to the bag with tape so it would just be a temporary addition.
 Next, we wandered around the house looking for A words to put in our bag. We found an apple, alligator, ambulance, airplane, apron. As we walked around, we kept on making the two A sounds.
 We took our bag to the chalkboard, emptied it out and wrote down all of our words. Then, I had Kenzie locate and trace the A’s in the words. Finally, she was able to write the letter A on her own. In case you are wondering, she is 3 1/2. It is a great preschool or kindergarten activity.<turn|>
 
@@ -753,7 +800,8 @@ We took our bag to the chalkboard, emptied it out and wrote down all of our word
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-Understanding SQL's underlying theory is the best way to guarantee that your SQL code is correct and your database schema is robust and maintainable. On the other hand, if you're not well versed in the theory, you can fall into several traps. In SQL and Relational Theory, author C.J. Date demonstrates how you can apply relational theory directly to your use of SQL. With numerous examples and clear explanations of the reasoning behind them, you'll learn how to deal with common SQL dilemmas, such as:
+<|channel>thought
+<channel|>Understanding SQL's underlying theory is the best way to guarantee that your SQL code is correct and your database schema is robust and maintainable. On the other hand, if you're not well versed in the theory, you can fall into several traps. In SQL and Relational Theory, author C.J. Date demonstrates how you can apply relational theory directly to your use of SQL. With numerous examples and clear explanations of the reasoning behind them, you'll learn how to deal with common SQL dilemmas, such as:
 - Should database access granted be through views instead of base tables?
 - Nulls in your database are causing you to get wrong answers. Why? What can you do about it?
 - Could you write an SQL query to find employees who have never been in the same department for more than six months at a time?
@@ -765,7 +813,8 @@ Database theory and practice have evolved since Edgar Codd originally defined th
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-Technology in the Classroom
+<|channel>thought
+<channel|>Technology in the Classroom
 Assistive Word Processing
 Assistive technology to support writing includes special software as well as inexpensive word processors.
 Using a Pen Scanner
@@ -793,7 +842,8 @@ IEPgoals.net, a new website, provides goal writing guidance, especially useful f
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-A new carbon cycle model developed by researchers in Europe indicates that global carbon emissions must start dropping by no later than 2015 to prevent the planet from tipping into dangerous climate instability.
+<|channel>thought
+<channel|>A new carbon cycle model developed by researchers in Europe indicates that global carbon emissions must start dropping by no later than 2015 to prevent the planet from tipping into dangerous climate instability.
 The finding is likely to put new pressure on the world’s top two carbon emitters — China and the US — both of which were widely blamed for failure to reach a binding global accord on carbon reductions in Copenhagen last December. Furthermore, the non-binding outcome of Copenhagen has global carbon emissions peaking in 2020 — five years too late, according to the latest model.
 The model, developed by researchers at Germany’s Max Planck Institute for Meteorology, suggests the world’s annual carbon emissions can reach no more than 10 billion tonnes in five years’ time before they must be put on a steady downward path. After that, the researchers say, emissions must drop by 56 per cent by mid-century and need to approach zero by 2100.
 Those targets are necessary to prevent average global temperatures from rising by more than 2 degrees C by 2100. Under that scenario, though, further warming can still be expected for years to come afterward.
@@ -805,7 +855,8 @@ The new model is the first to pinpoint the extent to which global carbon emissio
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-I am trying to understand what is the difference between TCP Half Open Connection and TCP Half closed connection can any one tell what exactly are they?
+<|channel>thought
+<channel|>I am trying to understand what is the difference between TCP Half Open Connection and TCP Half closed connection can any one tell what exactly are they?
 When TCP establishes a connection, it is considered guaranteed since there is a handshake that takes place:
 At that point the connection is established, and data begins to flow. In contrast, a UDP packet is not guaranteed, and is just sent in the hopes it gets there.
 Officially, according to the RFC's, a half-open TCP connection is when one side of the established connection has crashed, and did not send notification that the connection was ending. This is not the common usage today.
@@ -816,7 +867,8 @@ Half-closed is the opposite of that unofficial definition. It is a state somewhe
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-Machu Picchu, Peru
+<|channel>thought
+<channel|>Machu Picchu, Peru
 Everything about Machu Picchu makes you marvel that it ever came to exist. The lost city of the Incas is built on a saddle-shaped ridge slung between two giant peaks. Near-vertical slopes drop away on either side, down to a massive bend in the Urubamba River. What could have motivated the Incas to undertake such a construction at this remote location in the Andean cordillera? Machu Picchu, built over 700 years ago and hidden by jungle since the 16th century, was rediscovered in 1911. It consists of about 200 buildings, which include dwellings and temples, a central plaza and a royal palace, all flanked by terraces for farming.
 The stone for the buildings was mined from a quarry and shaped using bronze tools, then smoothed with sand in order to fit tightly together. No mortar was used in the construction. Even after many centuries of wear and tear, the precision is amazing; It would be impossible to slide a piece of paper between many of the blocks. Machu Picchu is notable for the way that existing rock features were incorporated into the design. Inevitably the craftsmanship on sacred buildings is the finest. For spectacular views, make the steep climb up to Wayna Picchu, the mountain behind Machu Picchu. Alternatively, climb to the top of the less crowded Machu Picchu peak, which catches the first rays of the rising sun. Both mountains overlook the entire site, down to the river below, which puts the Incas· great achievement of construction into perspective.
 The Incas worshipped the sun god Inti, so the summer solstice was the most important day in their calendar, and the Temple of the Sun their most important building. In fact, all their temples and sacred sites were designed to mark solar and astrological events. A stone, Intihuatana ('Hitching Post of the Sun'), is the focus of a major religious site where a ritual was performed, in the shortening days before the winter solstice, to prevent the sun disappearing. Similar stones were at other Inca sites, but were damaged or destroyed by Spanish conquistadores. The one at Machu Picchu survived because the site was never discovered. The population of Machu Picchu is believed to have numbered over a thousand, and the people were so distant from other settlements that they would have produced much of their own food. This accounts for the intricately terraced fields, which have survived remarkably intact thanks to the care and skill that went into their construction. Maize and potatoes were grown, and advanced irrigation techniques were used to ensure that rainwater didn't just run off down the hill to the Urubamba River far below.
@@ -827,7 +879,8 @@ All trips to Machu Picchu begin and end in Cuzco. The train journey from Cuzco t
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-Vanity Top Finishes
+<|channel>thought
+<channel|>Vanity Top Finishes
 Vanity Top Composition
 Geologically speaking, rocks are classified into 3 main categories: igneous, sedimentary, and metamorphic. Our sinks are made of all natural stones including granite, travertine, and cream marfil. Granite is a type of igneous rock, travertine is sedimentary while cream marfil is metamorphic.
 Cream Marfil is a type of marble, which is a metamorphic rock resulting from the metamorphism of limestone. Limestone is a sedimentary rock, formed mainly from the accumulation of organic remains (bones and shells of marine microorganisms and coral) from millions of years ago. The calcium in the marine remains combined with carbon dioxide in the water in turn forms calcium carbonate, which is the basic mineral structure of all limestone. When subjected to heat and pressure, the original limestone experiences a process of complete recrystallization (metamorphism), forming what we know as marble. The characteristic swirls and veins of many colored marble varieties, for example, cream marfil, are usually due to various mineral impurities. Cream marfil is formed with a medium density with pores.
@@ -839,7 +892,8 @@ Granite is a very common type of intrusive igneous rock, mainly composed of thre
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-Miriam has four children, although she has given birth six times. Two infants unfortunately died within days of birth. However, her most recent birth was different in that Miriam and her female relatives had learned from the local female community health worker (CHW) about the importance of keeping the baby warm.
+<|channel>thought
+<channel|>Miriam has four children, although she has given birth six times. Two infants unfortunately died within days of birth. However, her most recent birth was different in that Miriam and her female relatives had learned from the local female community health worker (CHW) about the importance of keeping the baby warm.
 An old custom of washing a newborn soon after birth is being discounted with the knowledge that infants were becoming sick. Instead, a baby should be gently dried with a towel and placed next to the mother's skin. Washing should wait until later.
 "Until I received training about the care of newborn babies, I followed our old customs. I did not realize how important it is to keep the baby warm after birth," said a CHW. "Embracing a newborn against the mother's warm skin is so simple, and the mothers like it, too."
 With nearly nine out of 10 births in Afghanistan still occurring in the home, USAID is training local health workers in essential maternal and newborn care. They then teach pregnant mothers and their families the simple but important actions they can take to preserve the lives of newborns.
@@ -851,7 +905,8 @@ Last updated: June 05, 2012<turn|>
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-RIVERSIDE, Calif. – Biologists at the University of California, Riverside have found that voluntary activity, such as daily exercise, is a highly heritable trait that can be passed down genetically to successive generations.
+<|channel>thought
+<channel|>RIVERSIDE, Calif. – Biologists at the University of California, Riverside have found that voluntary activity, such as daily exercise, is a highly heritable trait that can be passed down genetically to successive generations.
 Working on mice in the lab, they found that activity level can be enhanced with "selective breeding" – the process of breeding plants and animals for particular genetic traits. Their experiments showed that mice that were bred to be high runners produced high-running offspring, indicating that the offspring had inherited the trait for activity.
 "Our findings have implications for human health," said Theodore Garland Jr., a professor of biology, whose laboratory conducted the multi-year research. "Down the road people could be treated pharmacologically for low activity levels through drugs that targeted specific genes that promote activity. Pharmacological interventions in the future could make it more pleasurable for people to engage in voluntary exercise. Such interventions could also make it less comfortable for people to sit still for long periods of time."
 In humans, activity levels vary widely from couch-potato-style inactivity to highly active athletic endeavors.
@@ -876,7 +931,8 @@ AAAS and EurekAlert! are not responsible for the accuracy of news releases poste
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-- Yes, this is a good time to plant native grass seed in the ground. You may have to supplement with irrigation if the rains stop before the seeds have germinated and made good root growth.
+<|channel>thought
+<channel|>- Yes, this is a good time to plant native grass seed in the ground. You may have to supplement with irrigation if the rains stop before the seeds have germinated and made good root growth.
 - Which grasses should I plant? The wonderful thing about California is that we have so many different ecosystems; the challenging thing about California is that we have so many different ecosystems. It’s impossible for us to know definitively which particular bunchgrasses used to grow or may still grow at your particular site, but to make the best guesses possible, we recommend the following:
 - Bestcase scenario is to have bunchgrasses already on the site that you can augment through proper mowing or grazing techniques.
 - Next best is to have a nearby site with native bunchgrasses and similar elevation, aspect, and soils, that you can use as a model.
@@ -890,7 +946,8 @@ In future newsletters, we will be reporting on the experiences and opinions of M
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-Learning how to read coherently and write effectively teaches you to think critically, increases your vocabulary, and improves your language and research skills. No matter what field you enter, communication and writing skills are important and highly sought after by employers. Maranatha’s English major will expose you to enduring literary works and teach you to write more effectively, whether you write sermons, correspondence, books, magazine articles, or other forms of communication. Because of its emphasis on critical thinking and writing, English is also one of the best ways to prepare for graduate school.
+<|channel>thought
+<channel|>Learning how to read coherently and write effectively teaches you to think critically, increases your vocabulary, and improves your language and research skills. No matter what field you enter, communication and writing skills are important and highly sought after by employers. Maranatha’s English major will expose you to enduring literary works and teach you to write more effectively, whether you write sermons, correspondence, books, magazine articles, or other forms of communication. Because of its emphasis on critical thinking and writing, English is also one of the best ways to prepare for graduate school.
 Unlike secular English programs that promote relativistic theory about language, Maranatha’s English major teaches students to “approve things that are excellent” (Phil. 1:10) and to evaluate literature from a moral and biblical perspective. The English major will not only immerse you in the wide world of literature and awaken your cultural awareness but also equip you to discern objective truth and beauty according to God’s standard.
 An English minor is also available for those majoring in another field who want to improve their ability to think, read, and write effectively through an acquaintance with excellent literary works.
 This is the suggested class list for the English major. You may also look over the details for our English Education major.
@@ -928,7 +985,8 @@ Chelsie (Czichray) Messenger (’08) is enrolled in the Professional Communicati
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-Individual differences |
+<|channel>thought
+<channel|>Individual differences |
 Methods | Statistics | Clinical | Educational | Industrial | Professional items | World psychology |
 Developmental Psychology: Cognitive development · Development of the self · Emotional development · Language development · Moral development · Perceptual development · Personality development · Psychosocial development · Social development · Developmental measures
 BSID-III is the current version and is a standard series of measurements used primarily to assess the motor (fine and gross), language (receptive and expressive), and cognitive development of infants and toddlers, ages 0-3. This measure consists of a series of developmental play tasks and takes between 45 - 60 minutes to administer. Raw scores of successfully completed items are converted to scale scores and to composite scores. These scores are used to determine the child's performance compared with norms taken from typically developing children of their age (in months). The assessment is often used in conjunction with the Social-Emotional Adaptive Behavior Questionnaire. Completed by the parent or caregiver, this questionniare establishes the range of adaptive behaviors that the child can currently achieve and enables comparison with age norms.
@@ -940,7 +998,8 @@ BSID-III is the current version and is a standard series of measurements used pr
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-Emacs Lisp uses two kinds of storage for user-created Lisp objects: normal storage and pure storage. Normal storage is where all the new data created during an Emacs session are kept (see Garbage Collection). Pure storage is used for certain data in the preloaded standard Lisp files—data that should never change during actual use of Emacs.
+<|channel>thought
+<channel|>Emacs Lisp uses two kinds of storage for user-created Lisp objects: normal storage and pure storage. Normal storage is where all the new data created during an Emacs session are kept (see Garbage Collection). Pure storage is used for certain data in the preloaded standard Lisp files—data that should never change during actual use of Emacs.
 Pure storage is allocated only while temacs is loading the
 standard preloaded Lisp libraries. In the file emacs, it is
 marked as read-only (on operating systems that permit this), so that
@@ -971,7 +1030,8 @@ You should not change this flag in a running Emacs.<turn|>
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-"Chatter": Language and History in Kierkegaard
+<|channel>thought
+<channel|>"Chatter": Language and History in Kierkegaard
 Stanford University Press (1993)
 |Abstract||'Chatter' cannot always be taken lightly, for its insignificance and insubstantiality challenge the very notions of substance and significance through which rational discourses seek justification. This book shows that in 'chatter' Kierkegaard uncovered a specifically linguistic mode of negativity. The author examines in detail those writings of Kierkegaard in which he undertook complex negotiations with the threat - and also the promise - of 'chatter', which cuts across the distinctions in which the relation of language to reality - and above all, the reality of 'existence' - is stabilized, and it therefore releases historical understanding from its established conventions. Chatter situates as well as takes the measure of the seminal importance of Kierkegaard for many of today's unresolved debates about the relation of language and philosophy to history.|
 |Keywords||Language and languages Philosophy History Philosophy|
@@ -997,7 +1057,8 @@ How can I increase my downloads?<turn|>
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-The Ancient Forests of North America are extremely diverse. They include the boreal forest belt stretching between Newfoundland and Alaska, the coastal temperate rainforest of Alaska and Western Canada, and the myriad of residual pockets of temperate forest surviving in more remote regions.
+<|channel>thought
+<channel|>The Ancient Forests of North America are extremely diverse. They include the boreal forest belt stretching between Newfoundland and Alaska, the coastal temperate rainforest of Alaska and Western Canada, and the myriad of residual pockets of temperate forest surviving in more remote regions.
 Together, these forests store huge amounts of carbon, helping tostabilise climate change. They also provide a refuge for large mammalssuch as the grizzly bear, puma and grey wolf, which once ranged widelyacross the continent.
 In Canada it is estimated that ancient forest provides habitat forabout two-thirds of the country's 140,000 species of plants, animalsand microorganisms. Many of these species are yet to be studied byscience.
 The Ancient Forests of North America also provide livelihoods forthousands of indigenous people, such as the Eyak and Chugach people ofSouthcentral Alaska, and the Hupa and Yurok of Northern California.
@@ -1012,7 +1073,8 @@ Defending America's Ancient Forests<turn|>
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-Editor’s Note: Ronald E. Hall, Ph.D. is a professor at Michigan State University and the author of "The Melanin Millennium." He has lectured on skin color both domestically and internationally, and testified as an expert witness in skin color discrimination cases. His forthcoming book is a revised edition of "The Color Complex."
+<|channel>thought
+<channel|>Editor’s Note: Ronald E. Hall, Ph.D. is a professor at Michigan State University and the author of "The Melanin Millennium." He has lectured on skin color both domestically and internationally, and testified as an expert witness in skin color discrimination cases. His forthcoming book is a revised edition of "The Color Complex."
 By Ronald E. Hall, Special to CNN
 (CNN) - In the early part of this century, there were separate facilities for blacks and whites, the Ku Klux Klan was a popular white supremacist organization and racism was easy to see.
 In 1964, civil rights legislation outlawed racial discrimination, and there has been an advance of racial equality, including the election, and re-election of the first black president.
@@ -1032,7 +1094,8 @@ The opinions expressed in this commentary are solely those of Ronald E. Hall.<tu
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-Cori spezzati (kor' ee spetz ah' tee), Italian for "separated choirs," is the term used to describe a musical composition that uses spatial effects to emphasize the interplay between its various voices. Typically, this means placing two or more choirs or groups of instruments in various places around a performance space. Music that is intended to be performed cori spezatti is by nature antiphonal; in fact, some consider these two terms to be synonymous, at least when they refer to instrumental music.
+<|channel>thought
+<channel|>Cori spezzati (kor' ee spetz ah' tee), Italian for "separated choirs," is the term used to describe a musical composition that uses spatial effects to emphasize the interplay between its various voices. Typically, this means placing two or more choirs or groups of instruments in various places around a performance space. Music that is intended to be performed cori spezatti is by nature antiphonal; in fact, some consider these two terms to be synonymous, at least when they refer to instrumental music.
 Cori spezzati isn't a particularly common form of music, and for obvious reasons. In order for it to work out right, it must be performed in a specific type of space; namely, one which is both big enough to accomodate the separation of the instrumental/vocal groups and acoustically suited to the kind of call and answer phrasing that characterizes antiphonal music. (If the space is too echoey, the interplay among the groups just becomes muddled. If it's just moderately echoey, though, it sounds great.) And even in concert halls which meet these specifications, there's a certain awkwardness to the idea of putting half the ensemble onstage and sending the rest up to the balcony or (as I have seen done) forsaking the stage altogether and having half the group stand in the left-hand balcony and the other half in the right-hand one.
 The type of performance space which is most obviously suited to cori spezzati is the cathedral; in churches, the problem of the stage is eliminated, and there are generally balconies and nooks and crannies galore in Renaissance-style basilicas. Unsurprisingly, a Renaissance basilica was the formal birthplace of cori spezzati: in the late 1500's, Giovanni Gabrieli, the music director, organist, and composer-in-residence at St. Mark's Basilica in Venice, began experimenting with the idea of separating his choirs and putting them in different places around the church. Gabrieli is considered to be the father of cori spezzati, and probably the only composer to write a serious volume of work in this style. He wrote both choral and instrumental pieces (mostly sacred, because of the nature of his job), some of which are still performed today and shouldn't be too hard to find recordings of. (I, unfortunately, do not own recordings of any of Gabrieli's music, although I heard his Sonata Octavi Toni for two brass choirs performed live, and it was gorgeous. I recommend it highly if you happen to like Renaissance/Baroque music.)
 This writeup was made possible by a little bit of help from www.naxos.com/composer/gabrieli.htm, and Virginia Tech's Online Music Dictionary, found at www.music.vt.edu/musicdictionary<turn|>
@@ -1041,7 +1104,8 @@ This writeup was made possible by a little bit of help from www.naxos.com/compos
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-Managing the Generations
+<|channel>thought
+<channel|>Managing the Generations
 By Kerry L. Roberts and Pauline M. Sampson
 Generational differences are common in schools; after all, for the most part students and their teachers have always come from different generations. We’d like to call attention to another kind of generational difference in districts: those among school board members, administrators, and teachers.
 For many reasons, including economics and changing demographics, many districts have three or even four generations working for it. We note this because people born in different generations see and perceive situations, values, and work differently, and they communicate differently. This is a broad generalization, of course, but the era in which you grow up does influence your outlook, philosophy, and work habits.
@@ -1052,7 +1116,8 @@ Subscribers please click here to continue reading. If you are not a subscriber, 
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-(Water on the Brain)
+<|channel>thought
+<channel|>(Water on the Brain)
 |Copyright © Nucleus Medical Media, Inc.|
 - An excess of CSF is produced (rare)
 - A blockage that doesn't allow CSF to drain properly (more commonly)
@@ -1115,7 +1180,8 @@ All rights reserved.<turn|>
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-When the National Wild Turkey Federation (NWTF) was first founded in 1973 there were only 1.5 million wild turkeys across the U.S., Canada and Mexico. Today, it is estimated there are more than 5.6 million wild turkeys.
+<|channel>thought
+<channel|>When the National Wild Turkey Federation (NWTF) was first founded in 1973 there were only 1.5 million wild turkeys across the U.S., Canada and Mexico. Today, it is estimated there are more than 5.6 million wild turkeys.
 In Utah, wild turkey restoration efforts continue to be the most aggressive in the nation. Over 2,800 wild turkeys have been relocated to suitable habitat areas in Utah since the winter of 1999. As a result, wild turkey permits have increased 20 percent for the spring 2002 season.
 However, this program will not be complete until over 200,000 wild turkeys roam the cottonwood river bottoms, pinyon/juniper, and ponderosa pine forests of the state. Whether you pursue wild turkeys as a hunter, or simply enjoy watching these magnificent birds in their natural surroundings, the time to view wild turkeys in Utah has never been better.
 At the forefront of this dramatic return in Utah, has been the Federation's volunteers, working side-by-side with the Utah Division of Wildlife Resources.
@@ -1127,7 +1193,8 @@ This month the Price River chapter of the NWTF will be hosting it's annual Wild 
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-NetWellness is a global, community service providing quality, unbiased health information from our partner university faculty. NetWellness is commercial-free and does not accept advertising.
+<|channel>thought
+<channel|>NetWellness is a global, community service providing quality, unbiased health information from our partner university faculty. NetWellness is commercial-free and does not accept advertising.
 Saturday, May 18, 2013
 Cold and Flu
 Catching Colds and Flu
@@ -1142,7 +1209,8 @@ University of Cincinnati<turn|>
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-What orbits the Earth at 17,500 miles per hour, is 360 feet wide, 260 feet long and has a crew of 3? It is the International Space Station, also known as the I.S.S. It is going to be finished in the year 2006. The countries that are putting it together are the United States, Russia, Japan, Canada, Brazil, Austria, Belgium, Denmark, Finland, France, Germany, Great Britain, Ireland, Italy, the Netherlands, Norway, Spain, Sweden and Switzerland. There will be 100 different pieces sent up to space to create the I.S.S.
+<|channel>thought
+<channel|>What orbits the Earth at 17,500 miles per hour, is 360 feet wide, 260 feet long and has a crew of 3? It is the International Space Station, also known as the I.S.S. It is going to be finished in the year 2006. The countries that are putting it together are the United States, Russia, Japan, Canada, Brazil, Austria, Belgium, Denmark, Finland, France, Germany, Great Britain, Ireland, Italy, the Netherlands, Norway, Spain, Sweden and Switzerland. There will be 100 different pieces sent up to space to create the I.S.S.
 What You Want to Know About The I.S.S.
 When it is completed, the I.S.S. will be the size of two football fields. You will be able to see it from Earth without a telescope. The I.S.S. will be much bigger than previous space stations. Other space stations, like Mir, were cramped. You also had to eat dehydrated food (food without water). The I.S.S. will have a refrigerator with fresh foods.
 The I.S.S. is like living on earth except one thing-you are weightless! When you are sleeping, you have to be strapped to the wall or else you will float out of your bed.
@@ -1166,7 +1234,8 @@ All pictures courtesy of NASA unless otherwise noted<turn|>
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-Malheur Cave, 13 miles east of Princeton, is 3,000 feet long, and the height varies from 8 feet near the entrance to a maximum of 20 feet far back in the cave. An underground lake fills the lower end of the cave, and fluctuation can cause the water to raise within 1,000 feet of the entrance.
+<|channel>thought
+<channel|>Malheur Cave, 13 miles east of Princeton, is 3,000 feet long, and the height varies from 8 feet near the entrance to a maximum of 20 feet far back in the cave. An underground lake fills the lower end of the cave, and fluctuation can cause the water to raise within 1,000 feet of the entrance.
 The Masons, Robert Burns Masonic Lodge No. 97, used this cave extensively for ceremonies and other functions. The curious come on a year-round basic, the kids for fun, the scientists for answers to long-time questions, and the cavers, just to meet or visit an old friend. The Masons own the cave, but have left it open to whoever wishes to cool off on a hot summer day, explore its many wonders and paddle its waters, just as it was done decades ago
 After passing under the low, arching entrance, the passage opens to a wide expanse of level dirt floor. The walking passage eventually reaches two rows of wooden beachers used by the Masons. After passing the cement platform, the passage begins to get more muddy and filled with boulders of breakdown from the ceiling. The point where the passage turns to water depends on the time of year and the level of the adjacent reservoir. Beneath the waters is a submerged boat and soon the waters reach to the ceiling of the passage. Divers have plumbed to the end of the cave.<turn|>
 
@@ -1174,7 +1243,8 @@ After passing under the low, arching entrance, the passage opens to a wide expan
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-A transportation study by engineering researchers reveals that different speed limits for cars and large trucks on rural, interstate highways can compromise safety.
+<|channel>thought
+<channel|>A transportation study by engineering researchers reveals that different speed limits for cars and large trucks on rural, interstate highways can compromise safety.
 “We found that speed variation and vehicle interactions have a direct impact on highway safety,” said Steven Johnson, professor of industrial engineering with the Mack Blackwell Transportation Center. “Data from previous studies and simple logic say that a higher number of interactions among vehicles increases the chances that accidents will occur.”
 Johnson reported this finding in Cost-Benefit Evaluation of Heavy Truck-Automobile Speed Differentials on Rural Interstate Highways, a study of speed limits and car-versus-large-truck speed differentials on rural, interstate highways. Sponsored by the U.S. Department of Transportation, commercial trucking companies and private fleets, the study will help regulatory agencies and trucking-company decision-makers establish policies regarding speed limits and differentials for both heavy trucks and automobiles.
 After examining existing literature on speed limits, Johnson and graduate student Naveen Pawar measured the speeds of heavy trucks and automobiles in five states. Speed-limit configurations ranged from a uniform 75 mph for cars and heavy trucks to 65 mph for automobiles and 55 mph for trucks. The researchers also analyzed speed, accident and maintenance data and interviewed truck drivers, safety and maintenance managers of commercial trucking companies and original equipment manufacturers of trucks, tires and engines.
@@ -1186,7 +1256,8 @@ See Johnson’s report at www.mackblackwell.org/web/research/final-reports.htm.<
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-By Allison Lichter
+<|channel>thought
+<channel|>By Allison Lichter
 Young children who can sit still and focus are more likely to graduate from college than children who are easily distracted, according to a new study from Oregon State University.
 Researchers made use of data that spanned 25 years, tracking a group of 430 preschool-age children through age 21. Parents were asked to rate their children on such behaviors as “playing with a single toy for long periods of time,” or “gives up easily” when a task or games gets hard.
 “We were interested in identifying early predictors of later success,” said Megan McClelland, early childhood research core director at OSU’s Hallie E. Ford Center for Healthy Children and Families, and a lead author on the study.
@@ -1206,7 +1277,8 @@ But she says, “I’m also helping him focus and persist.”<turn|>
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-General Chemistry/Periodicity and Electron Configurations
+<|channel>thought
+<channel|>General Chemistry/Periodicity and Electron Configurations
 Blocks of the Periodic Table 
 The Periodic Table does more than just list the elements. The word periodic means that in each row, or period, there is a pattern of characteristics in the elements. This is because the elements are listed in part by their electron configuration. The Alkali metals and Alkaline earth metals have one and two valence electrons (electrons in the outer shell) respectively. These elements lose electrons to form bonds easily, and are thus very reactive. These elements are the s-block of the periodic table. The p-block, on the right, contains common non-metals such as chlorine and helium. The noble gases, in the column on the right, almost never react, since they have eight valence electrons, which makes it very stable. The halogens, directly to the left of the noble gases, readily gain electrons and react with metals. The s and p blocks make up the main-group elements, also known as representative elements. The d-block, which is the largest, consists of transition metals such as copper, iron, and gold. The f-block, on the bottom, contains rarer metals including uranium. Elements in the same Group or Family have the same configuration of valence electrons, making them behave in chemically similar ways.
 Causes for Trends 
@@ -1247,7 +1319,8 @@ Metallic character increases from right to left and top to bottom. Non-metallic 
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-Tata teams up with Aussies for India’s first floating solar plant
+<|channel>thought
+<channel|>Tata teams up with Aussies for India’s first floating solar plant
 The pilot project, which is due to start operations by the end of the year, is based on a Sunengy patented Liquid Solar Array (LSA) technology which uses traditional concentrated photovoltaic technology - a lens and a small area of solar cells that tracks the sun throughout the day, like a sunflower
 LSA inventor and Sunengy executive director and chief technology officer, Phil Connor, said that when located on and combined with hydroelectric dams, LSA provides the breakthroughs of reduced cost and "on demand" 24/7 availability that are necessary for solar power to become widely used.
 Floating the LSA on water reduces the need for expensive supporting structures to protect it from high winds. The lenses submerge in bad weather and the water also cools the cells which increases their efficiency and life-span.
@@ -1259,7 +1332,8 @@ Construction of the pilot plant in India will commence in August 2011. Sunengy a
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-January 11, 2012
+<|channel>thought
+<channel|>January 11, 2012
 Imagine this scenario. You have a great career and you are a star employee. You are talented, a problem solver and go out of your way to help co-workers. You do your job and make it all look easy. Despite your dedication, one day a new person is hired. They have the same education, experience, and skills that you have. There is only one difference: he gets paid more. In spite of all the progress our nation has made in civil rights over the past fifty years, men still get paid more than women for no other reason than gender. Now is the time to change that.
 The Paycheck Fairness Act, a long overdue amendment to the Equal Pay Act of 1963, (S. 182) was introduced by Congress in 2011 with the support of President Obama, who in a statement called the legislation “ a common-sense bill that will help ensure that men and women who do equal work receive the equal pay that they and their families deserve.” Nearly fifty years ago, the Equal Pay Act of 1963 passed, promising that men and women would receive equal pay for equal work. However, the wage gap continues despite women’s increased education, greater level of experience, and less time spent raising children. When President John F. Kennedy signed the Equal Pay Act into law, women earned, on average, 60 cents for every dollar earned by men. In the forty-eight years that have passed, the pay gap has closed by less than 20 cents. In 2010, women earned 77 cents on every dollar earned by men. Women of color fared even worse--African American women earned only 67 cents, and Latinas just 58. Seventy-seven cents on the dollar is not fair. Now is the time to take action to close the pay gap.
 The Paycheck Fairness Act would close loopholes, strengthen business incentives to end pay discrimination, prohibit retaliation against workers who share wage information, and bring the Equal Pay Act in line with other civil rights laws. Passing this act does not just affect women, it affects everyone. More families are depending on women as breadwinners. The share of couples that both work rose to 66 percent in 2010, according to U.S. Census Bureau data. The number of women who were the only working spouse also rose, with an estimated 4 million families depending on mom to bring home the bacon. The number of dads who were the only working spouse dropped, and the number of stay-at-home dads rose higher.
@@ -1270,7 +1344,8 @@ The current economic crisis is heavily affecting families, and the latest data s
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-CentOS uses both font systems and they use different folders: http://www.centos.org/docs/5/html/Deployment_Guide-en-US/s1-x-fonts.html
+<|channel>thought
+<channel|>CentOS uses both font systems and they use different folders: http://www.centos.org/docs/5/html/Deployment_Guide-en-US/s1-x-fonts.html
 Red Hat Enterprise Linux uses two subsystems to manage and display fonts under X: Fontconfig and xfs.
 The newer Fontconfig font subsystem simplifies font management and provides advanced display features, such as anti-aliasing. This system is used automatically for applications programmed using the Qt 3 or GTK+ 2 graphical toolkit.
 For compatibility, Red Hat Enterprise Linux includes the original font subsystem, called the core X font subsystem. This system, which is over 15 years old, is based around the X Font Server (xfs).
@@ -1281,7 +1356,8 @@ Seems that RH wants to move to fontconfig but still has some things that use XFS
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-2012-2013 Service Learning Courses
+<|channel>thought
+<channel|>2012-2013 Service Learning Courses
 Hispanic Literature in Translation—"Defiant Acts: Spanish and Latin American Theatre"
 Isabel de Sena
 This course will explore the full spectrum of theatre from the early modern period in Spain and colonial Spanish America to contemporary theatre on both sides of the Atlantic, including U.S. Latino playwrights. We will read across periods to identify preoccupations and generic characteristics as theatre evolves and moves between the street and the salon, the college yard and the court, enclosed theatres and theatre for the enclosed. In the process we will address a wide swath of ideas, on gender, class, freedom and totalitarianism, the boundaries of identity. Students will be introduced to some basic concepts and figures ranging from Lope de Vega’s brilliant articulation of “comedia” to Augusto Boal’s concept of an engaged theatre, and investigate the work of FOMMA (Fortaleza de la Mujer Maya) and similar contemporary collectives. And we will read plays as plays, as literature and as texts intended for performance on a stage. At the same time students will have the opportunity to explore creative practices, through engagement with different community organizations: schools, retirement homes, local theatre organizations, etc. Students are encouraged to apply concepts learned in class to their internships, and to bring their ideas and reflections on their weekly practices for discussion in class. Each other week one hour will be devoted to discussing their work in the community. NO Spanish required, but students who are sufficiently fluent in the language may opt to work in a community where Spanish is the primary language of communication. NO expertise in theatre required though theatre students are very welcome. Open to any interested student.
@@ -1301,7 +1377,8 @@ This course offers, within a cultural context, an overview of theoretical and re
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-In a study led by UCSF team an existence of relationship between asthma and composition of bacterial species, which are present in bronchial airways was revealed.
+<|channel>thought
+<channel|>In a study led by UCSF team an existence of relationship between asthma and composition of bacterial species, which are present in bronchial airways was revealed.
 This finding could suggest new treatment or even potential cures for the common inflammatory disease.
 Using new detection methods, researchers learned that the diversity of microbes inside the respiratory tract is far vaster than previously suspected - creating a complex and inter-connected microbial neighborhood that appears to be associated with asthma, and akin to what has also been found in inflammatory bowel disease, vaginitis, periodontitis, and possibly even obesity.
 "People thought that asthma was caused by inhalation of allergens but this study shows that it may be more complicated than that - asthma may involve colonization of the airways by multiple bacteria," said study co-author Homer Boushey, MD, a UCSF professor of medicine in the division of Pulmonary and Critical Care Medicine.
@@ -1312,7 +1389,8 @@ The study has been published online in the Journal of Allergy and Clinical Immun
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-Information for Students
+<|channel>thought
+<channel|>Information for Students
 Welcome to the Flint Regional Science Fair! We look forward to seeing you at the Fair in March.
 Taking part in a science fair is fun, educational, and rewarding. This part of our web site provides information and links that can help you get started, conduct your research and enter the Flint Regional Science Fair.
 The FASF is held every Spring. This means you should begin planning in the Fall and Winter prior to the Fair to ensure you pick a good research topic, and have plenty of time to do a good job and present a quality project.
@@ -1325,7 +1403,8 @@ Questions? Email firstname.lastname@example.org.<turn|>
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-In De vita et moribus Iulii Agricolae, Tacitus describes and praises the life of his father-in-law Gnaeus Julius Agricola, an eminent Roman general. It covers briefly the people and geography of Britain, where Agricola was stationed.
+<|channel>thought
+<channel|>In De vita et moribus Iulii Agricolae, Tacitus describes and praises the life of his father-in-law Gnaeus Julius Agricola, an eminent Roman general. It covers briefly the people and geography of Britain, where Agricola was stationed.
 - Idque apud imperitos humanitas vocabatur, cum pars servitutis esset.
 - Translation: Because they didn't know better, they called it 'civilization,' when it was part of their slavery.
 - Book 1, paragraph 21.
@@ -1416,7 +1495,8 @@ Quotes about Tacitus
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-by Nate Jones, Vertebrate Ecology Lab
+<|channel>thought
+<channel|>by Nate Jones, Vertebrate Ecology Lab
 (still in the Bering Sea) … Of course the bad weather I’ve been writing about was nothing compared to what happens on the Bering during the months of February or March, and the Gold Rush fishes regularly during that time of year, so I had complete faith in the seaworthiness of the ship and the judgment and skill of the crew. I took comfort in that thought, and stumbled down to my bunk for what became a grueling 72 hours of bumps, rolls, and queasy stomachs. During this stormy time the crew exchanged watches at the helm, keeping the ship pointed into the fury.
 We all hoped for the best, but by the time the seas had calmed to (a more manageable?) 8-10’, the hungry ocean had damaged and ripped off much of our scientific equipment, snapping several ¼” steel bolts and ripping welds clean apart!
 The Gold Rush itself weathered this storm in fine shape (wish we could say the same of our scientific equipment!), and there were no major injuries to anyone on board. It really was quite a minor event in the context of the Bering Sea; just another blowy, bumpy day or two out on the water.
@@ -1427,7 +1507,8 @@ In my next post I’ll put up some images from training exercises that are routi
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-As an extended service of _____________________________________________, you will receive fact sheets to help you learn how to investigate, select and use waste minimization opportunities for your industry. Reducing or eliminating hazardous substances is an important business decision. When you use hazardous chemicals in your processes, you are not just making a one-time purchase of the material, you are also paying for:
+<|channel>thought
+<channel|>As an extended service of _____________________________________________, you will receive fact sheets to help you learn how to investigate, select and use waste minimization opportunities for your industry. Reducing or eliminating hazardous substances is an important business decision. When you use hazardous chemicals in your processes, you are not just making a one-time purchase of the material, you are also paying for:
 These costs add up, and finding alternatives to these substances should be a priority. Alternatives are available and often out-perform old process equipment and chemicals.
 Proper storage and disposal Permits Protecting worker health submitting required reports training employees
 How can auto body repair shops' pollution prevention efforts help industrial laundries?
@@ -1476,7 +1557,8 @@ phone: 206-352-2050, fax: 206-352-2049, e-mail: firstname.lastname@example.org, 
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-OFF THE CHARTS
+<|channel>thought
+<channel|>OFF THE CHARTS
 Oil supply rising, but demand may more than keep pace
 Published: Saturday, November 24, 2012 at 4:36 p.m.
 Last Modified: Saturday, November 24, 2012 at 4:36 p.m.
@@ -1494,7 +1576,8 @@ Reader comments posted to this article may be published in our print edition. Al
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-Feral cats occur right across the continent in every habitat type including deserts, forests and grasslands. Total population estimates vary from 5 million to 18 million feral cats. Each feral cat kills between 5-30 animals per day. Taking the lower figure in that range (five) – and multiplying it by a conservative population estimate of 15 million cats – gives a minimum estimate of 75 million native animals killed daily by feral cats.
+<|channel>thought
+<channel|>Feral cats occur right across the continent in every habitat type including deserts, forests and grasslands. Total population estimates vary from 5 million to 18 million feral cats. Each feral cat kills between 5-30 animals per day. Taking the lower figure in that range (five) – and multiplying it by a conservative population estimate of 15 million cats – gives a minimum estimate of 75 million native animals killed daily by feral cats.
 It is clear that cats are playing a critical role in the decline of our native fauna. They are recognised as a primary cause of several early mammal extinctions and are identified as a factor in the current declines of at least 80 threatened species.
 AWC has developed a practical strategy designed to minimise their impacts and facilitate the development of a long-term solution. This includes:
 - GROUND COVER: impairing the hunting efficiency of cats in grasslands and woodlands by manipulating ground cover through:
@@ -1512,7 +1595,8 @@ Find out more at Australian Wildlife Conservancy<turn|>
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-What fun it is to build a snowman each year! This Shared Reading book is similar to the familar "Buckle My Shoe" but with original text. It shows each step necessary to make a snowman. It is a perfect way to develop the concept of sequencing with your students. ?This full colored printable comes with matching pictures and word cards for your Pocket Chart & a student extension worksheet to use in a poetry journal or as a Take-Home page.?Enjoy our poem! Jackie and Kylene
+<|channel>thought
+<channel|>What fun it is to build a snowman each year! This Shared Reading book is similar to the familar "Buckle My Shoe" but with original text. It shows each step necessary to make a snowman. It is a perfect way to develop the concept of sequencing with your students. ?This full colored printable comes with matching pictures and word cards for your Pocket Chart & a student extension worksheet to use in a poetry journal or as a Take-Home page.?Enjoy our poem! Jackie and Kylene
 Jackie and Kylene primary grade teachers who specialize in Singable Text for grades Kindergarten & 1st. Our songs, poems, and songs are always set to familiar tunes and great for developing literacy skills in both English only and English Language Learners. We LOVE creating both our singables and other resources that support teachers like skill-based games, writing extensions, emergent readers.
 Visit our website at www.jkcurriculumconnection.com for additional FREE downloads and teaching tips and resources.<turn|>
 
@@ -1520,7 +1604,8 @@ Visit our website at www.jkcurriculumconnection.com for additional FREE download
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-Engineer your first step to a four-year degree at Edmonds Community College
+<|channel>thought
+<channel|>Engineer your first step to a four-year degree at Edmonds Community College
 Engineers Make a Difference
 Engineering is the art of applying scientific and mathematical principles, experience, judgment, and common sense to make things that benefit people. Engineers solve problems. They improve and develop products to meet consumer and societal needs. They find ways for existing products to work better, last longer, operate more safely and cost less.
 They also look for innovative solutions to global problems. Engineers design bridges and important medical equipment as well as processes for cleaning up toxic spills and systems for mass transit.
@@ -1531,7 +1616,8 @@ Engineering professions requiring a four-year degree are among the highest payin
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-by Gerry Everding
+<|channel>thought
+<channel|>by Gerry Everding
 St. Louis MO (SPX) Feb 12, 2013
 Nominated early this year for recognition on the UNESCO World Heritage List, which includes such famous cultural sites as the Taj Mahal, Machu Picchu and Stonehenge, the earthen works at Poverty Point, La., have been described as one of the world's greatest feats of construction by an archaic civilization of hunters and gatherers.
 Now, new research in the current issue of the journal Geoarchaeology, offers compelling evidence that one of the massive earthen mounds at Poverty Point was constructed in less than 90 days, and perhaps as quickly as 30 days - an incredible accomplishment for what was thought to be a loosely organized society consisting of small, widely scattered bands of foragers.
@@ -1558,7 +1644,8 @@ All About Human Beings and How We Got To Be Here
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-Since 2002, when HAVA was enacted, computer scientists have released over three dozen studies of the software-based voting systems rushed in by HAVA. Every one of these studies has concluded that software-based optical scanners and DREs (direct record electronic systems, often known as “touch screens”) are vulnerable to undetectable manipulation and error. While any machine, including a lever voting machine, can be hacked, software enables a single individual to change thousands of votes in a few minutes without leaving a trace.
+<|channel>thought
+<channel|>Since 2002, when HAVA was enacted, computer scientists have released over three dozen studies of the software-based voting systems rushed in by HAVA. Every one of these studies has concluded that software-based optical scanners and DREs (direct record electronic systems, often known as “touch screens”) are vulnerable to undetectable manipulation and error. While any machine, including a lever voting machine, can be hacked, software enables a single individual to change thousands of votes in a few minutes without leaving a trace.
 The inner workings of the software-based machine are invisible. Systematic exploits enable massive vote switching in minutes. In contrast, to affect the outcome of an election conducted with lever machines is labor-intensive since each machine must be individually rigged, increasing the likelihood that the crime would be caught; levers are not capable of systematic exploits. Vote flipping, common on electronic machines, is also not possible on a lever machine. Tampering to a lever machine can be detected because the working parts of the lever machine are visible, as contrasted with software, which is invisible to all but the programmers. Regardless of how the software has been programmed, self-erasing malware can be introduced into an electronic system but not into a lever system. Certification of computerized systems is a ruse because no amount of certification testing will make voting computers secure.
 - The National Institute of Standards and Technology, the Federal government’s own technical advisers, found that certification testing cannot provide security or reliability:
 [E]xperience in testing software and systems has shown that testing to high degrees of security and reliability is from a practical perspective not possible.” (Emphasis added.)
@@ -1583,7 +1670,8 @@ Flaws in the Optical Scan software enable an unofficial memory card to be insert
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-Communities in Kenya have adopted one another’s food preferences and recipes. With the exception of the Coast and Indian communities for whom food preparation is an elaborate process, nearly all other communities garnish their food by frying it. They also boil, bake in hot ashes and roast. Common foods include:
+<|channel>thought
+<channel|>Communities in Kenya have adopted one another’s food preferences and recipes. With the exception of the Coast and Indian communities for whom food preparation is an elaborate process, nearly all other communities garnish their food by frying it. They also boil, bake in hot ashes and roast. Common foods include:
 It is a sticky mixture of flour and water and is accompanied by vegetables, meat, milk or milk mixed with blood especially for pastoralist communities. Traditionally, it is made from millet or cassava. But maize flour has increasingly taken pride of place.
 lt is used to prepare sauces and stews. Communities have different ways of preparing meat, but roast meat is widely eaten as a delicacy especially in urban areas. Animals slaughtered for meat depend on the location, with beef and mutton the most common. Camel and game are the preserve of communities with access to the animals.
 In the last quarter ofthe 20th century, maize replaced sorghum as the most important cereal in Kenya. lt is roasted and eaten as a snack and sold on the streets and in markets.
@@ -1599,7 +1687,8 @@ Kale (sukuma wiki) is now the most common vegetable in Kenya.<turn|>
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-January 10th, 2004 01:15 AM
+<|channel>thought
+<channel|>January 10th, 2004 01:15 AM
 Yeah, arbitrary precision is very confusing. I've tried to make my own like that with huge string allocations (acturally char arrays) and compare numbers one by one. I don't know what happened to it, but I probably never completed it anyways.
 And that recursive function looks really....recursive. I don't see any code to exit out of the loop, IE it will continue to call it self over and over until the program finally kills the heap/stack or something. I don't quite know what it is...
 Also, even if it wasn't a static, it would still always be zero (if you managed to get an answer out of it since it loops forever). Why? Since there is no checking to see if X is less than or equal to 1. Without that it would multiply it by 0 when x = 0, and thus the answers would be cleared.
@@ -1666,7 +1755,8 @@ Anyhow. I'm just annoyed that I couldn't think up a solution myself<turn|>
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-BP still has to pay the government for that little slip-up that happened last year. The Clean Water Act imposes punitive damages for any act of pollution carried out in US waters, with fines proportional to the magnitude of the environmental impact. For oil spills, damages are calculated according to the amount of hydrocarbons leaked into the water column. The Macondo well hemorrhaged oil for 89 days. That’s a whole lotta fine dollaz. Damages look set to total between $5.4 and $21 billion dollars, depending government’s final estimate of oil spilled.
+<|channel>thought
+<channel|>BP still has to pay the government for that little slip-up that happened last year. The Clean Water Act imposes punitive damages for any act of pollution carried out in US waters, with fines proportional to the magnitude of the environmental impact. For oil spills, damages are calculated according to the amount of hydrocarbons leaked into the water column. The Macondo well hemorrhaged oil for 89 days. That’s a whole lotta fine dollaz. Damages look set to total between $5.4 and $21 billion dollars, depending government’s final estimate of oil spilled.
 But Congress has to decide how that money gets spent – and thankfully, the House and Senate are trying to move quickly to pass the bill. The fine money is tentatively set to be divided amongst five areas:
 - 35 percent would be divided equally among the five Gulf states for economic and ecological recovery activities along the coast.
 - 30 percent would be dedicated to the development and implementation of a comprehensive restoration plan. A new Gulf Coast Restoration Council — made up of representatives from all five states — would dictate the scope of that plan.
@@ -1680,7 +1770,8 @@ The need for better science gets plenty of ink—including calls for more compre
 <bos><|turn>user
 Write an informative web article.<turn|>
 <|turn>model
-Hanukkah begins this year on December 1st, at sundown. Be honest. When I say “Hanukkah,” the first thing you think of is the Adam Sandler song, talking about “eight crazy nights.” If you are a little more connected to Jewish culture, you may also think about a dreidel or potato latkes (pancakes). While it’s commonly called the “Festival of Lights,” a better translation is “Dedication.” Being Jewish (circumcised at 8 days, Bar Mitzvah at age 13) and a Christ-follower (for over 15 years), I’d like to give a brief explanation of this holiday, and why it’s a meaningful opportunity to help me worship the Lord.
+<|channel>thought
+<channel|>Hanukkah begins this year on December 1st, at sundown. Be honest. When I say “Hanukkah,” the first thing you think of is the Adam Sandler song, talking about “eight crazy nights.” If you are a little more connected to Jewish culture, you may also think about a dreidel or potato latkes (pancakes). While it’s commonly called the “Festival of Lights,” a better translation is “Dedication.” Being Jewish (circumcised at 8 days, Bar Mitzvah at age 13) and a Christ-follower (for over 15 years), I’d like to give a brief explanation of this holiday, and why it’s a meaningful opportunity to help me worship the Lord.
 Here’s the story of Hanukkah: In the 2nd century BC, Antiochus Epiphanes gained control over parts of the Middle East, including Judea (Israel). He erected an altar to Zeus in the Temple in Jerusalem, and sacrificed pigs there, which are unclean to Jews. The Maccabee family led a revolt, finally liberating Jerusalem and the Temple in 165 BC. Before God could be properly worshiped in the Temple, it had to be cleaned and dedicated. The menorah (lamp) had to burn continuously for 8 days for the purification process. Despite there only being enough olive oil for one day, the oil miraculously lasted for 8 days and nights. That is why Hanukkah is celebrated for 8 nights.
 Most people consider this miracle to be the end in itself, and I think the bigger meaning is missed. The point isn’t just that God did a miracle, but that the miracle was the means to allow Him to be properly worshiped. The Temple needed to be purified in order for Yahweh to be worshiped, but it couldn’t be purified unless He worked a miracle. God worked a miracle so that His people could be near Him in worship.
 Let us not miss that meaning, as we celebrate the Advent of Jesus Christ, the Light of the world (John 8:12). I don’t think we need merely to reflect on the birth of Jesus, but we need to consider why the Father sent His Son. God performed a miracle (the Incarnation) not as an end to itself, but as a means to allow us to be near Him in worship (through Christ’s redemptive sacrifice for our sins). Jesus did not come only to be marveled at as a baby, but to pour out His life and blood, to open the way for a new covenant with Him.<turn|>

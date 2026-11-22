@@ -27,7 +27,10 @@ Read this first. It is the handoff file for whoever (human or agent) picks the p
 - E01 and X01-local first pass committed (`a41359c`). See `results/E01/NOTES.md`, `results/X01-local/NOTES.md`.
 - **E02 built** (`results/E02/NOTES.md`, `data/calib/manifest.json`): companion 358k/74k, code 265k/59k, generic 242k/59k calib/eval tokens, Gemma-4-template rendered, 80/20 by group. Companion data is gitignored and stays on beast.
 - Primer set is still growing: `local/e02_gen_primer.py` generates pages through Primer's prompts on a low-VRAM llama-server (port 8099, experts on CPU), and `local/e02_finish.ps1` rebuilds the set, stops that server and pushes when it's done (log: `results/E02/finish.log`).
-- Next: rerun E01 quality on `data/eval/*` (mind the special-token caveat in E02 NOTES) and X01 on `data/calib/*`.
+- Primer set final (242k/55k). **Sets rebuilt 22:50** with the closed thought channel on every model turn; without it, self-generated text scored 1.9-2.6 nats/token instead of ~0.5 (see E02 NOTES, Template fix).
+- **Engine scoring:** sp-daemon `/v1/score` (shannon-prime-kairos `e296d87`) + `local/score_engine.py`: model-turn-only log-probs through her actual forward, ~42 tok/s, deterministic, agrees with llama.cpp.
+- **E01b running** (`local/e01b_chain.ps1`, log `results/E01b/chain.log`): patched llama-perplexity (parse_special) builds on C:, then top-k KL on all eval sets x both models; pushes `results/E01b/summary.md` when done.
+- Next: engine baseline pass (`score_engine.py --tag stock-k8` over all eval sets) as the reference for prune/routing edits; X01 on `data/calib/*`.
 ## Assumptions to verify (E00)
 
 - ~5–6M params per routed expert (25.2B / 3,840)

@@ -1,0 +1,8 @@
+[primer] 1/3 db:2407eb19c5d3a3fd:v1: 528 tok, nll_model 3.7758913040161133, 21482 ms
+[primer] 2/3 db:ac568c6d0999334d:draft:normal: 629 tok, nll_model 4.138911247253418, 14990 ms
+[primer] 3/3 db:2407eb19c5d3a3fd:hl1: 379 tok, nll_model 1.1516958475112915, 9611 ms
+{"primer": {"docs": 3, "model_tokens": 564, "nll_model": 3.5993733767499316, "ppl_model": 36.57530832283448, "truncated": 0, "secs": 46}}
+[companion] 1/3 shannon:2026-08-03:0#0: 6136 tok, nll_model 2.777895450592041, 145791 ms
+[companion] 2/3 shannon:2026-08-03:0#1: 6136 tok, nll_model 2.014214515686035, 146553 ms
+[companion] 3/3 shannon:2026-08-08:0: 55 tok, nll_model 5.923192977905273, 1421 ms
+{"companion": {"docs": 3, "model_tokens": 10290, "nll_model": 2.423713491632593, "ppl_model": 11.287698355732946, "truncated": 2, "secs": 295}}

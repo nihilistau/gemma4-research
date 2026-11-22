@@ -1,0 +1,4 @@
+{"id": "gen:Ants:page", "tokens": 588, "truncated": false, "model_tokens": 371, "nll_all": 3.6473805904388428, "nll_model": 0.5444677472114563, "top1_model": 0.7978436657681941, "ms": 21429}
+{"id": "gen:Ants:highlights", "tokens": 497, "truncated": false, "model_tokens": 68, "nll_all": 6.927700042724609, "nll_model": 0.021744921803474426, "top1_model": 1.0, "ms": 11915}
+{"id": "gen:Ants:context0", "tokens": 847, "truncated": false, "model_tokens": 380, "nll_all": 4.548488616943359, "nll_model": 0.5368919372558594, "top1_model": 0.8131578947368421, "ms": 18824}
+{"id": "gen:Ants:context1", "tokens": 846, "truncated": false, "model_tokens": 380, "nll_all": 4.590970516204834, "nll_model": 0.5702237486839294, "top1_model": 0.8342105263157895, "ms": 19609}

@@ -1,0 +1,3 @@
+[companion] 1/2 shannon:2026-08-03:0#0: 6136 tok, nll_model 2.4044880867004395, 152090 ms
+[companion] 2/2 shannon:2026-08-03:0#1: 6136 tok, nll_model 1.7519296407699585, 148884 ms
+{"companion": {"docs": 2, "model_tokens": 10091, "nll_model": 2.0925326865251703, "ppl_model": 8.1054176722522, "truncated": 2, "secs": 302}}

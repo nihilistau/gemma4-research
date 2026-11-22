@@ -1,0 +1,14 @@
+{
+ "tag": "smoke-comp-fixed",
+ "env": [],
+ "sets": {
+  "companion": {
+   "docs": 2,
+   "model_tokens": 10091,
+   "nll_model": 2.0925326865251703,
+   "ppl_model": 8.1054176722522,
+   "truncated": 2,
+   "secs": 302
+  }
+ }
+}

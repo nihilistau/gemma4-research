@@ -31,8 +31,9 @@ def http(url, body=None, timeout=1800):
         return json.loads(r.read() or b"{}")
 
 
-def model_mask(ids, nl_id, model_ids):
-    """True for every token inside a model turn (content + its closing <turn|>)."""
+def model_mask(ids, nl_id, model_ids, ch_open=None, ch_close=None):
+    """True for every token inside a model turn (content + its closing <turn|>); the closed
+    thought-channel prefix (<|channel>thought\n<channel|>) is context, not scored."""
     m = np.zeros(len(ids), bool)
     i = 0
     while i < len(ids):
@@ -45,11 +46,31 @@ def model_mask(ids, nl_id, model_ids):
             while k < len(ids) and ids[k] != TURN_END:
                 k += 1
             if is_model:
-                m[j + 1:min(k + 1, len(ids))] = True
+                c = j + 1
+                if ch_open is not None and c < len(ids) and ids[c] == ch_open:
+                    while c < len(ids) and ids[c] != ch_close:
+                        c += 1
+                    c += 1
+                m[c:min(k + 1, len(ids))] = True
             i = k + 1
         else:
             i += 1
     return m
+
+
+PIDFILE = pathlib.Path(os.environ.get("TEMP", ".")) / "sp-daemon.pid"
+
+
+def stop_daemon(proc):
+    """Stop the daemonized sp-daemon this script started (pid file), then the launcher."""
+    try:
+        pid = int(PIDFILE.read_text().strip())
+        subprocess.run(["taskkill", "/PID", str(pid), "/F"], capture_output=True)
+        PIDFILE.unlink(missing_ok=True)
+    except Exception:
+        pass
+    if proc.poll() is None:
+        proc.kill()
 
 
 def boot(a, out):
@@ -70,7 +91,7 @@ def boot(a, out):
                              "--port", str(a.port)], env=env, stdout=log, stderr=subprocess.STDOUT)
     base = f"http://127.0.0.1:{a.port}"
     for _ in range(300):
-        if proc.poll() is not None:
+        if proc.poll() not in (None, 0):   # `start` daemonizes: the launcher exits 0, the daemon lives on
             raise RuntimeError(f"daemon exited ({proc.returncode}); see {out / 'boot.log'}")
         try:
             http(base + "/v1/metrics", timeout=3); return proc, base, log
@@ -85,6 +106,7 @@ def main():
     ap.add_argument("--split", default="eval")
     ap.add_argument("--tag", required=True)
     ap.add_argument("--max-docs", type=int, default=0)
+    ap.add_argument("--match", default="", help="only rows whose id contains this")
     ap.add_argument("--top-k", type=int, default=32)
     ap.add_argument("--port", type=int, default=3092)
     ap.add_argument("--pmax", type=int, default=6144)
@@ -95,11 +117,14 @@ def main():
     fmt = Fmt(); tok = fmt.tok
     nl_id = tok.convert_tokens_to_ids("\n") if tok.convert_tokens_to_ids("\n") is not None else tok("\n", add_special_tokens=False)["input_ids"][0]
     model_ids = tok("model", add_special_tokens=False)["input_ids"]
+    ch_open, ch_close = tok.convert_tokens_to_ids("<|channel>"), tok.convert_tokens_to_ids("<channel|>")
     proc, base, log = boot(a, out)
     summary = {}
     try:
         for name in a.set:
             rows = [json.loads(l) for l in open(ROOT / f"data/{a.split}/{name}/{a.split}.jsonl", encoding="utf-8")]
+            if a.match:
+                rows = [r for r in rows if a.match in r["id"]]
             if a.max_docs:
                 rows = rows[:a.max_docs]
             per, arrays, t0 = [], {}, time.time()
@@ -107,7 +132,7 @@ def main():
                 ids = tok(fmt.render(r), add_special_tokens=False)["input_ids"]
                 cut = len(ids) > a.pmax - 8
                 ids = ids[:a.pmax - 8]
-                mask = np.ones(len(ids), bool) if "text" in r else model_mask(ids, nl_id, model_ids)
+                mask = np.ones(len(ids), bool) if "text" in r else model_mask(ids, nl_id, model_ids, ch_open, ch_close)
                 res = http(base + "/v1/score", {"tokens": ids, "score_from": 1, "top_k": a.top_k, "deadline_s": 1800})
                 lp = np.array(res["logprob"], np.float32)          # predicts ids[1:]
                 m = mask[1:]
@@ -132,11 +157,7 @@ def main():
                              "truncated": sum(d["truncated"] for d in per), "secs": round(time.time() - t0)}
             print(json.dumps({name: summary[name]}), flush=True)
     finally:
-        proc.terminate()
-        try:
-            proc.wait(20)
-        except Exception:
-            proc.kill()
+        stop_daemon(proc)
         log.close()
         (out / "summary.json").write_text(json.dumps({"tag": a.tag, "env": a.env, "sets": summary}, indent=1), encoding="utf-8")
 

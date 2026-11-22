@@ -1,0 +1,2 @@
+{"id": "shannon:2026-08-03:0#0", "tokens": 6136, "truncated": true, "model_tokens": 5267, "nll_all": 2.7096221446990967, "nll_model": 2.4044880867004395, "top1_model": 0.5431934687677995, "ms": 152090}
+{"id": "shannon:2026-08-03:0#1", "tokens": 6136, "truncated": true, "model_tokens": 4824, "nll_all": 2.3539955615997314, "nll_model": 1.7519296407699585, "top1_model": 0.6001243781094527, "ms": 148884}

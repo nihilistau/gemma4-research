@@ -1,0 +1,22 @@
+{
+ "tag": "smoke",
+ "env": [],
+ "sets": {
+  "primer": {
+   "docs": 3,
+   "model_tokens": 564,
+   "nll_model": 3.5993733767499316,
+   "ppl_model": 36.57530832283448,
+   "truncated": 0,
+   "secs": 46
+  },
+  "companion": {
+   "docs": 3,
+   "model_tokens": 10290,
+   "nll_model": 2.423713491632593,
+   "ppl_model": 11.287698355732946,
+   "truncated": 2,
+   "secs": 295
+  }
+ }
+}

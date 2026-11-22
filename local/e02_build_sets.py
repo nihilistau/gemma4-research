@@ -51,7 +51,13 @@ class Fmt:
     def render(self, row):
         if "text" in row:
             return "<bos>" + row["text"]
-        return self.tok.apply_chat_template(row["messages"], tokenize=False)
+        # Model turns carry the closed thought channel (<|channel>thought\n<channel|>) exactly as
+        # llama-server and the engine (ADR-013) prompt them. Without it every model turn reads as an
+        # unexpected thought state: NLL spikes of 15-20 nats on text the model itself sampled (2026-11-22).
+        s = self.tok.apply_chat_template(row["messages"], tokenize=False, enable_thinking=False)
+        # The template only closes the channel in the GENERATION prompt; history turns never get it.
+        # Every model turn here was generated after that closed prompt, so render it that way.
+        return s.replace("<|turn>model\n", "<|turn>model\n<|channel>thought\n<channel|>")
 
     def ntok(self, s):
         return len(self.tok(s, add_special_tokens=False)["input_ids"])

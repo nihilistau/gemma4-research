@@ -1,7 +1,8 @@
 <bos><|turn>user
 Write part 1 of 2 of `harness_tests/_gate.py` for the Kairos project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
 """_gate.py — the shared verdict for gates written from 2026-08-21 on.
 
 THE EXIT CONVENTION (gates/GATE-INDEX.md): the verdict must reach the exit code.
@@ -255,7 +256,8 @@ _STORE_ENV = (
 <bos><|turn>user
 Write part 2 of 2 of `harness_tests/_gate.py` for the Kairos project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
 # by the time `harness.` is importable the variable is already the temp dir, and
 # recomposing the path in the gate is the duplicated arithmetic livestore.py warns about.
 _REPLACED: dict = {}
@@ -456,7 +458,8 @@ def fixture(subdir: str, *names: str) -> str:
 <bos><|turn>user
 Write `engine/hosting/admin/stories.py` for the clockwork-dark project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
 """
 The Admin Panel: Stories
 ========================
@@ -683,7 +686,8 @@ __all__ = ["ACTIONS", "OP_REFUSALS", "register", "stories_data", "stories_page"]
 <bos><|turn>user
 Write `engine/game/reputation.py` for the clockwork-dark project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
 """
 Faction Reputation
 ==================
@@ -994,7 +998,8 @@ def snapshot(state: GameState) -> dict[str, dict[str, Any]]:
 <bos><|turn>user
 Write `ui/src/stories/the-long-con/theme/long-con.css` for the clockwork-dark project.<turn|>
 <|turn>model
-```css
+<|channel>thought
+<channel|>```css
 /* ============================================================
    THE LONG CON — the skin.
 
@@ -1159,7 +1164,8 @@ body[data-story-skin="longcon"] .clues__item {
 <bos><|turn>user
 Write part 1 of 2 of `tests/test_tales_service.py` for the illustrated-primer project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
 import json
 import threading
 
@@ -1461,7 +1467,8 @@ def test_update_failure_keeps_chapter(g, world):
 <bos><|turn>user
 Write part 2 of 2 of `tests/test_tales_service.py` for the illustrated-primer project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
     assert cur["chapters"][0]["summary"] == cur["bible"]["chapters"][0]["text"]
     with pytest.raises(TaleConflict):
         tales.retry_update(tale["id"], 1)  # nothing to retry
@@ -1727,7 +1734,8 @@ def test_old_tale_chapters_table_gets_the_update_column(tmp_path):
 <bos><|turn>user
 Write `tests/test_slug_allowlist.py` for the clockwork-dark project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
 """
 A story slug is a name, checked at one choke point (v0.20.0 T2 fix round 1;
 review findings 2 and 4).
@@ -1826,7 +1834,8 @@ def test_the_studio_refuses_a_drive_as_a_slug() -> None:
 <bos><|turn>user
 Write part 1 of 2 of `harness/inference/stream_processor.py` for the Kairos project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
 """
 Stream Processor
 ================
@@ -2039,7 +2048,8 @@ def repair_byte_escapes(text: str) -> str:
 <bos><|turn>user
 Write part 2 of 2 of `harness/inference/stream_processor.py` for the Kairos project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
 # persona.md and rendered as badges. These are the MODEL'S OWN template markers —
 # ``, `" into her
 # permanent journal.
@@ -2180,7 +2190,8 @@ _SPEECH_OPEN = re.compile(r"^[ \t]*(?:\*\*\*>|>>>|\|>)[ \t]*", re.M)
 <bos><|turn>user
 Write part 1 of 2 of `harness/skills/memory/admission.py` for the Kairos project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
 """admission.py — what may enter the store, in what form, and filed as what.
 
 `remember()` is the authoritative writer and this is the chain of refusals in front of it.
@@ -2382,7 +2393,8 @@ def _self_names() -> set:
 <bos><|turn>user
 Write part 2 of 2 of `harness/skills/memory/admission.py` for the Kairos project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
                 vals.add(v.strip().lower())
         g = (state or {}).get("gender")
         if isinstance(g, str) and g.strip():
@@ -2396,7 +2408,8 @@ Write part 2 of 2 of `harness/skills/memory/admission.py` for the Kairos project
 <bos><|turn>user
 Write `Design_files/guidelines/spacing-scale.card.html` for the clockwork-dark project.<turn|>
 <|turn>model
-```html
+<|channel>thought
+<channel|>```html
 <!-- @dsCard group="Spacing" viewport="700x160" name="Spacing scale" subtitle="0.25rem base — calm, rectangular rhythm" -->
 <!DOCTYPE html>
 <html lang="en">
@@ -2452,7 +2465,8 @@ Write `Design_files/guidelines/spacing-scale.card.html` for the clockwork-dark p
 <bos><|turn>user
 Write `harness/games/render.py` for the Kairos project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
 """THE BOARD AS A PICTURE — so she can LOOK at it.
 
 This is the most direct use of the vision tower yet, and it is the reason chess is the
@@ -2596,7 +2610,8 @@ def board_png(fen: str, path: str, last: Optional[str] = None) -> Optional[str]:
 <bos><|turn>user
 Write `harness/inference/server_controller.py` for the Kairos project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
 """
 Server Controller
 =================
@@ -2718,7 +2733,8 @@ class ServerController:
 <bos><|turn>user
 Write `harness_tests/g_toolcore_names.py` for the Kairos project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
 """G-TOOLCORE-NAMES — the compatibility shim re-exports and NEVER re-defines. OFFLINE.
 
 THE COLLISION THIS ENDED. Three directories named some variant of "mcp":
@@ -2846,7 +2862,8 @@ sys.exit(1 if _F else 0)
 <bos><|turn>user
 Write part 1 of 2 of `harness_tests/g_recall_evidence.py` for the Kairos project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
 #!/usr/bin/env python
 """G-RECALL-EVIDENCE — a shared common word is not a topic, and a person asked is not silence.
 
@@ -3059,7 +3076,8 @@ check("...and his lane is now the newest, so route two must CHOOSE the lane",
 <bos><|turn>user
 Write part 2 of 2 of `harness_tests/g_recall_evidence.py` for the Kairos project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
 print("\n2. A COMMON WORD IN COMMON IS NOT ADMISSION — through the real ranked path")
 hits = M.search_memories_ranked_rows("the lights are on", k=3)
 check("one shared common word returns NOTHING", hits == [], texts(hits))
@@ -3283,7 +3301,8 @@ check("...and it is live-scope, so it takes effect without a bounce",
 <bos><|turn>user
 Write `ui/src/kit/fonts.js` for the illustrated-primer project.<turn|>
 <|turn>model
-```javascript
+<|channel>thought
+<channel|>```javascript
 // adapted from shannon-prime-kairos/ui/src/kit/fonts.js
 /* fonts — self-hosted, so the UI reads the same on every machine and works offline.
  * Inter for the UI, JetBrains Mono for code, Source Serif 4 for page text.
@@ -3296,7 +3315,8 @@ import './fonts.css'
 <bos><|turn>user
 Write part 1 of 2 of `tools/sp_daemon/src/tokenizer.rs` for the kairos-engine project.<turn|>
 <|turn>model
-```rust
+<|channel>thought
+<channel|>```rust
 //! SPTB tokenizer adapter — parses the .sp-tokenizer blob and wraps it in the
 //! `tokenizers` crate for prompt encoding / token decoding.
 
@@ -3611,7 +3631,8 @@ fn find_eos_ids(arch_id: u32, vocab: &[String]) -> Vec<i32> {
 <bos><|turn>user
 Write part 2 of 2 of `tools/sp_daemon/src/tokenizer.rs` for the kairos-engine project.<turn|>
 <|turn>model
-```rust
+<|channel>thought
+<channel|>```rust
         _ => &[],
     };
     vocab.iter().enumerate()
@@ -3873,7 +3894,8 @@ impl SptbTokenizer {
 <bos><|turn>user
 Write `ui/src/openImage.test.js` for the illustrated-primer project.<turn|>
 <|turn>model
-```javascript
+<|channel>thought
+<channel|>```javascript
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { _reset, getWindows } from './windowManager.js'
 import { MEDIA_EVENT, OPEN_PLACE_EVENT, openImageWindow, openMapWindow, openPlace, openVideoWindow } from './openImage.js'
@@ -3924,7 +3946,8 @@ test('a place with no reader to take it opens a new reader', () => {
 <bos><|turn>user
 Write `tests/test_voice_client.py` for the illustrated-primer project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
 import pytest
 
 from primer.config import VoiceConfig
@@ -4017,7 +4040,8 @@ def test_speak_uses_the_configured_timeout(tts, monkeypatch):
 <bos><|turn>user
 Write `tests/test_maps_intent.py` for the illustrated-primer project.<turn|>
 <|turn>model
-```python
+<|channel>thought
+<channel|>```python
 import pytest
 
 from primer.maps.intent import match_map_request
@@ -4062,7 +4086,8 @@ def test_match_map_request_cases():
 <bos><|turn>user
 Write `include/sp_engine/ring2_arm.h` for the kairos-engine project.<turn|>
 <|turn>model
-```c
+<|channel>thought
+<channel|>```c
 /* ring2_arm.h — Stage C: the engine's Optane NO_BUFFERING+IOCP Ring-2 store
  * wrapped as the math-core ARM backend (sp/arm.h sp_arm_ring2_backend) and
  * registered through the L1 hook, so the CANONICAL math-core decode
@@ -4122,7 +4147,8 @@ void sp_ring2_optane_unregister(void);
 <bos><|turn>user
 Write `tools/sp_daemon/src/session.rs` for the kairos-engine project.<turn|>
 <|turn>model
-```rust
+<|channel>thought
+<channel|>```rust
 //! Safe Rust wrappers around the L1 opaque handles (sp_model, sp_session).
 //!
 //! Ownership rules from the L1 ABI contract (sp_l1.h):

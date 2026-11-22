@@ -1,0 +1,14 @@
+{
+ "tag": "smoke-gen-b",
+ "env": [],
+ "sets": {
+  "primer": {
+   "docs": 4,
+   "model_tokens": 1199,
+   "nll_model": 1.8703592255077728,
+   "ppl_model": 6.490627579539962,
+   "truncated": 0,
+   "secs": 69
+  }
+ }
+}

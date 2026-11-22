@@ -10,8 +10,8 @@
   "calib": {
    "groups": 48,
    "docs": 97,
-   "tokens": 357741,
-   "max_doc_tokens": 5967,
+   "tokens": 363157,
+   "max_doc_tokens": 6048,
    "docs_over_8k": 0,
    "by_source": {
     "kairos-s13": 5,
@@ -21,8 +21,8 @@
   "eval": {
    "groups": 12,
    "docs": 16,
-   "tokens": 74368,
-   "max_doc_tokens": 15885,
+   "tokens": 75424,
+   "max_doc_tokens": 16121,
    "docs_over_8k": 3,
    "by_source": {
     "kairos-shannon": 16
@@ -30,8 +30,8 @@
    "dup_with_calib": 0,
    "group_overlap": 0
   },
-  "built": "2026-11-22T21:29:58",
-  "secs": 5
+  "built": "2026-11-22T22:41:01",
+  "secs": 3
  },
  "_format": {
   "template": "data/gemma4_chat_template.jinja (from the stock QAT GGUF)",
@@ -53,8 +53,8 @@
   "calib": {
    "groups": 84,
    "docs": 110,
-   "tokens": 264616,
-   "max_doc_tokens": 5007,
+   "tokens": 265056,
+   "max_doc_tokens": 5011,
    "docs_over_8k": 0,
    "by_source": {
     "code-clockwork-dark-typescript": 2,
@@ -77,8 +77,8 @@
   "eval": {
    "groups": 20,
    "docs": 26,
-   "tokens": 58725,
-   "max_doc_tokens": 4123,
+   "tokens": 58829,
+   "max_doc_tokens": 4127,
    "docs_over_8k": 0,
    "by_source": {
     "code-Kairos-python": 11,
@@ -93,8 +93,8 @@
    "dup_with_calib": 0,
    "group_overlap": 0
   },
-  "built": "2026-11-22T21:31:08",
-  "secs": 3
+  "built": "2026-11-22T22:41:05",
+  "secs": 2
  },
  "generic": {
   "set": "generic",
@@ -123,8 +123,8 @@
    "dup_with_calib": 0,
    "group_overlap": 0
   },
-  "built": "2026-11-22T21:36:36",
-  "secs": 40
+  "built": "2026-11-22T22:41:41",
+  "secs": 36
  },
  "primer": {
   "set": "primer",
@@ -143,8 +143,8 @@
   "calib": {
    "groups": 78,
    "docs": 341,
-   "tokens": 240628,
-   "max_doc_tokens": 1597,
+   "tokens": 241992,
+   "max_doc_tokens": 1601,
    "docs_over_8k": 0,
    "by_source": {
     "primer-db-page-storyteller": 13,
@@ -162,8 +162,8 @@
   "eval": {
    "groups": 19,
    "docs": 83,
-   "tokens": 54988,
-   "max_doc_tokens": 1498,
+   "tokens": 55320,
+   "max_doc_tokens": 1502,
    "docs_over_8k": 0,
    "by_source": {
     "primer-db-page-reference": 7,
@@ -179,7 +179,7 @@
    "dup_with_calib": 0,
    "group_overlap": 0
   },
-  "built": "2026-11-22T22:25:20",
+  "built": "2026-11-22T22:41:03",
   "secs": 1
  }
 }

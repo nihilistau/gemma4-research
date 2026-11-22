@@ -107,6 +107,8 @@ def main():
     ap.add_argument("--tag", required=True)
     ap.add_argument("--max-docs", type=int, default=0)
     ap.add_argument("--match", default="", help="only rows whose id contains this")
+    ap.add_argument("--chat-wrap", action="store_true",
+                    help="score raw-text rows as a model turn (same wrap as data/eval/generic/eval.chat.txt)")
     ap.add_argument("--top-k", type=int, default=32)
     ap.add_argument("--port", type=int, default=3092)
     ap.add_argument("--pmax", type=int, default=6144)
@@ -127,6 +129,10 @@ def main():
                 rows = [r for r in rows if a.match in r["id"]]
             if a.max_docs:
                 rows = rows[:a.max_docs]
+            if a.chat_wrap:
+                rows = [dict({k: v for k, v in r.items() if k != "text"},
+                             messages=[{"role": "user", "content": "Write an informative web article."},
+                                       {"role": "assistant", "content": r["text"]}]) if "text" in r else r for r in rows]
             per, arrays, t0 = [], {}, time.time()
             for n, r in enumerate(rows):
                 ids = tok(fmt.render(r), add_special_tokens=False)["input_ids"]

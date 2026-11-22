@@ -1,0 +1,14 @@
+{
+ "tag": "stock-k8-genchat",
+ "env": [],
+ "sets": {
+  "generic": {
+   "docs": 91,
+   "model_tokens": 59400,
+   "nll_model": 2.9356445015199255,
+   "ppl_model": 18.833637532461264,
+   "truncated": 0,
+   "secs": 1510
+  }
+ }
+}

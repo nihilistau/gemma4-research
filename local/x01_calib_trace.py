@@ -30,6 +30,7 @@ def main():
     ap.add_argument("--port", type=int, default=3093)
     ap.add_argument("--pmax", type=int, default=6144)
     ap.add_argument("--cache-gb", type=float, default=5.5)
+    ap.add_argument("--env", action="append", default=[], help="extra engine env KEY=VAL (e.g. SP_G4_EXPERT_MASK=...)")
     a = ap.parse_args()
     sets = a.set or ["companion", "primer", "code", "generic"]
     out = ROOT / a.out; out.mkdir(parents=True, exist_ok=True)
@@ -42,7 +43,7 @@ def main():
         trace = pathlib.Path(os.environ.get("TEMP", ".")) / f"x01_{name}.trace"
         trace.unlink(missing_ok=True)
         bo = argparse.Namespace(cache_gb=a.cache_gb, pmax=a.pmax, port=a.port,
-                                env=["SP_MOE_TRACE=1", "SP_MOE_TRACE_FILE=" + str(trace).replace("\\", "/")])
+                                env=a.env + ["SP_MOE_TRACE=1", "SP_MOE_TRACE_FILE=" + str(trace).replace("\\", "/")])
         sub = out / name; sub.mkdir(exist_ok=True)
         proc, base, log = boot(bo, sub)
         sent, skipped, t0 = 0, 0, time.time()

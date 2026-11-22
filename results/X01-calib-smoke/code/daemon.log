@@ -1,0 +1,53 @@
+[2m2026-11-22T11:59:33.099485Z[0m [32m INFO[0m [2msp_daemon::daemon[0m[2m:[0m sp-daemon inner starting (model=D:/F/shannon-prime-repos/models/gemma4-26b-a4b.sp-model)
+[2m2026-11-22T11:59:33.187046Z[0m [32m INFO[0m [2msp_daemon::daemon[0m[2m:[0m arch: vocab=262144 n_layers=30 hidden=2816
+[2m2026-11-22T11:59:33.187161Z[0m [32m INFO[0m [2msp_daemon::daemon[0m[2m:[0m C2 recall geometry: 5 global layers x g_kvd 1024 (g_nkv 2 x g_hd 512) x 16 q-heads, L5 layer 3 (tag g5x512h16L3)
+[2m2026-11-22T11:59:33.187204Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m PERSIST-KV: caches tagged for model gemma4-26b-a4b.sp-model|a11|L30|h2816|g5x512h16L3
+[2m2026-11-22T11:59:33.299999Z[0m [32m INFO[0m [2msp_daemon::daemon[0m[2m:[0m L1 FFI OK — session_position=0
+[2m2026-11-22T11:59:33.876612Z[0m [32m INFO[0m [2msp_daemon::daemon[0m[2m:[0m tokenizer built: arch_id=11 eos_ids=[1, 106]
+[2m2026-11-22T11:59:33.876722Z[0m [32m INFO[0m [2msp_daemon::daemon[0m[2m:[0m no draft model — single-model mode
+[2m2026-11-22T11:59:33.876732Z[0m [32m INFO[0m [2msp_daemon::daemon[0m[2m:[0m no memo model — /v1/dialogue endpoint will return HTTP 501
+[2m2026-11-22T11:59:33.876743Z[0m [32m INFO[0m [2msp_daemon::daemon[0m[2m:[0m ledger-autowire: PoUW ledger autowire disabled (--pouw-ledger-path empty)
+[2m2026-11-22T11:59:33.877307Z[0m [32m INFO[0m [2msp_daemon::daemon[0m[2m:[0m node pubkey: 1e67093843e2181fc794e01a0716417e5b04f8b65ef04728fe60b0eef10bb135
+[2m2026-11-22T11:59:33.877366Z[0m [32m INFO[0m [2msp_daemon::daemon[0m[2m:[0m WIRE-CUDA: sp_session_register_forward_backend OK on TARGET session — prefill routes to gemma3_forward_cuda / qwen3_forward_cuda (CUDA PTX)
+[2m2026-11-22T11:59:33.877594Z[0m [32m INFO[0m [2msp_daemon::daemon[0m[2m:[0m WIRE-CUDA-DECODE B2: SWA-ring mode armed at open (SP_G4_KV_RING_W=2048, CRT-bridged)
+    [g4-moe] EXPERT STREAMING armed: 128 experts x 30 layers stay HOST-side (~10.63 GB not uploaded); per-expert slot = 2.84 MB (gate_up 1.89 + down 0.95), 8 used/token/layer
+    [g4-hf] P1 ARMED: slot table mapped (3840 entries), device top-8 speculation + parity against moe_topk_host
+    [g4-moe] EXPERT CACHE: 1765/3840 slots resident (5.50 GB, 46.0% of all experts), eviction decayed-frequency (SP_MOE_EVICT_HL)
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.77 GB
+    [g4-kv] RING mode: Wring=2048 Jmax=64 (SWA owners ring+journal; globals full-cache)
+[2m2026-11-22T11:59:35.190052Z[0m [32m INFO[0m [2msp_daemon::daemon[0m[2m:[0m WIRE-CUDA-DECODE: sp_session_register_kvdecode_backend OK on TARGET session (Pmax=20000) — sp_decode_step routes to gemma4_kv_decode_logits (persistent-KV dense model decode)
+[2m2026-11-22T11:59:35.190621Z[0m [33m WARN[0m [2msp_daemon::daemon[0m[2m:[0m B3 AUTONOMOUS RECALL: failed to read registry D:\Files\Projects\Gemma4-Research\results\X01-calib-smoke\code\probe-var\memory\registry.jsonl: The system cannot find the path specified. (os error 3) — auto_recall disabled
+[2m2026-11-22T11:59:35.190738Z[0m [32m INFO[0m [2msp_daemon::daemon[0m[2m:[0m STORE-MERGE: 0 memory-okf concept(s) merged into the recall set from 0
+[2m2026-11-22T11:59:35.190753Z[0m [32m INFO[0m [2msp_daemon::daemon[0m[2m:[0m PoUW: mining off (SP_POUW_MINING unset) — no sieve, no receipts
+[2m2026-11-22T11:59:35.190763Z[0m [32m INFO[0m [2msp_daemon::daemon[0m[2m:[0m QUIC mesh disabled (quic_port=0); pass --quic-port <N> or SP_QUIC_PORT=<N> to enable
+[2m2026-11-22T11:59:35.193017Z[0m [32m INFO[0m [2msp_daemon::daemon[0m[2m:[0m listening on 127.0.0.1:3093
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.04 GB
+    [g4-kv] VRAM budget at batched prefill (first): budget 10934 MiB, usage 8606 MiB, headroom 2328 MiB, batched scratch 25 MiB; commit headroom 41650 MiB of a 84279 MiB limit
+    [g4-gemm] weight GEMM: FP16 tensor-core (cublasGemmEx, fp32 accumulate)
+    [g4-gemm] Q4 -> fp16 dequant: 8 weights per thread
+    [g4-kv] prefill attention: V2 (coalesced QK)
+    [g4-kv] prefill attention: GEMM (tensor-core S = QK^T, softmax, O = PV) serves
+    [g4-moe] arena pin: 60 ok / 0 refused, 12.85 GB in 0.01s -> DIRECT H2D from the arena (block scales pinned: 60 ok / 0 refused)
+    [g4-moe] MoE branch LIVE, expert-major (L=0 n_tok=162 NE=128 NU=8)
+    [g4-moe] prefill lane: batched-prefill misses evict only from the top 256 of 1765 slots (SP_G4_MOE_PF_LANE)
+    [g4-moe] overlap: PREFILL too (SP_G4_MOE_OVERLAP_PREFILL=1; needs SP_G4_MOE_OVERLAP=1)
+    [g4-moe] EXPERT STAGING OVERLAP ON (SP_G4_MOE_OVERLAP=1): misses copy on a second stream and the compute waits per expert
+    [g4-moe] GROUPED expert launch ON (SP_G4_MOE_GROUPED=1)
+    [g4-ck] phase reached: prefill_batched:end
+    [g4-ck] phase reached: prefill_batched:after_free
+    [g4-ck] phase reached: decode_logits:entry
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] decode attention: SPLIT-K (flash-decoding) serves
+    [g4-kv] TILED decode attention armed: tile=1024 (shared = tile+HD floats, not Pmax)
+    [g4-moe] CPU-miss path ON (SP_G4_MOE_CPU=1, threads 4, admit in-flight cap 16, GELU on the CPU, bit-exact via this card's MUFU tables)
+[2m2026-11-22T11:59:44.891986Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 164 tok, 1 scored from 163, prefix BATCHED, nll 5.9382, 8882 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.75 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T11:59:50.550560Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 3555 tok, 1 scored from 3554, prefix BATCHED, nll 5.1938, 5643 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.11 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+[2m2026-11-22T11:59:52.142793Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 498 tok, 1 scored from 497, prefix BATCHED, nll 6.0011, 1588 ms — the resident cache was not touched

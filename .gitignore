@@ -20,3 +20,5 @@ data/tokenizer/
 results/E02/server.*.log
 results/E02/server.pid
 results/E02/gpu.lock
+# per-token engine score arrays for full runs stay on beast (KL reference)
+results/SCORE/stock-*/*.npz

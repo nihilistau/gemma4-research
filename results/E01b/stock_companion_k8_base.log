@@ -1,0 +1,17 @@
+0.01.126.906 W load: override 'tokenizer.ggml.add_bos_token' to 'true' for Gemma4
+0.01.235.750 W load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.235.868 W load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.316.227 W load: '</s>' is a normal token here, removing it from EOG list
+0.01.347.288 W llama_model_loader: tensor overrides to CPU are used with mmap enabled - consider using --load-mode none for better performance
+0.08.733.675 I cmn          init: llama threadpool init, n_threads = 8
+0.08.929.409 I 
+0.08.929.459 I system_info: n_threads = 8 (n_threads_batch = 8) / 16 | CUDA : ARCHS = 750 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | AVX512 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.08.930.055 I perplexity: saving all logits to C:\Users\Knack\AppData\Local\Temp\e01b_kl_base.bin
+0.08.930.076 I perplexity: tokenizing the input ..
+0.09.128.148 W llm_tokenizer_bpe_session::check_double_bos_eos: Added a BOS token to the prompt as specified by the model but the prompt also starts with a BOS token. So now the final prompt starts with 2 BOS tokens. Are you sure this is what you want?
+0.09.128.365 I perplexity: tokenization took 198.285 ms
+0.09.128.429 I perplexity: calculating perplexity over 8 chunks, n_ctx=2048, batch_size=2048, n_seq=1
+0.75 minutes
+[1]8.2424,[2]8.6959,[3]8.7508,[4]9.5699,[5]9.8167,[6]9.8204,[7]11.1619,[8]10.7530,
+0.15.086.021 I perplexity: 5.71 seconds per pass - ETA 0.51.487.970 I Final estimate: PPL = 10.7530 +/- 0.40834
+

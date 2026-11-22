@@ -1,0 +1,62 @@
+0.01.050.220 W load: override 'tokenizer.ggml.add_bos_token' to 'true' for Gemma4
+0.01.149.439 W load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.149.550 W load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.219.906 W load: '</s>' is a normal token here, removing it from EOG list
+0.01.246.900 W llama_model_loader: tensor overrides to CPU are used with mmap enabled - consider using --load-mode none for better performance
+0.05.867.184 I cmn          init: llama threadpool init, n_threads = 8
+0.06.033.216 I 
+0.06.033.279 I system_info: n_threads = 8 (n_threads_batch = 8) / 16 | CUDA : ARCHS = 750 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | AVX512 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.06.135.425 I kl_divergence: computing over 8 chunks, n_ctx=2048, batch_size=2048, n_seq=1
+0.78 minutes
+
+chunk             PPL               ln(PPL(Q)/PPL(base))          KL Divergence              ╬öp RMS            Same top p
+   1       6.1458 ┬▒    0.6414      -0.00615 ┬▒    0.01468       0.03854 ┬▒    0.00321     6.486 ┬▒  0.562 %    94.135 ┬▒  0.735 %
+   2      17.3925 ┬▒    1.6818       0.07136 ┬▒    0.01713       0.11290 ┬▒    0.00693     6.792 ┬▒  0.404 %    88.025 ┬▒  0.718 %
+   3      66.6655 ┬▒    6.1682       0.12641 ┬▒    0.01945       0.22187 ┬▒    0.00815     7.475 ┬▒  0.343 %    82.014 ┬▒  0.693 %
+   4      46.9586 ┬▒    3.5847       0.09893 ┬▒    0.01560       0.17810 ┬▒    0.00626     7.053 ┬▒  0.282 %    84.262 ┬▒  0.569 %
+   5      44.6750 ┬▒    3.0241       0.09002 ┬▒    0.01444       0.18701 ┬▒    0.00597     8.143 ┬▒  0.317 %    84.282 ┬▒  0.509 %
+   6      45.3653 ┬▒    2.7940       0.10136 ┬▒    0.01433       0.23271 ┬▒    0.00653     9.739 ┬▒  0.344 %    82.714 ┬▒  0.483 %
+   7      32.7092 ┬▒    1.8241       0.08770 ┬▒    0.01273       0.20685 ┬▒    0.00573     9.386 ┬▒  0.315 %    84.471 ┬▒  0.428 %
+   8      31.5024 ┬▒    1.6168       0.07495 ┬▒    0.01219       0.22005 ┬▒    0.00551     9.910 ┬▒  0.288 %    83.663 ┬▒  0.409 %
+
+====== Perplexity statistics ======
+Mean PPL(Q)                   :  31.502437 ┬▒   1.616766
+Mean PPL(base)                :  29.227743 ┬▒   1.446303
+Cor(ln(PPL(Q)), ln(PPL(base))):  97.14%
+Mean ln(PPL(Q)/PPL(base))     :   0.074947 ┬▒   0.012193
+Mean PPL(Q)/PPL(base)         :   1.077827 ┬▒   0.013142
+Mean PPL(Q)-PPL(base)         :   2.274694 ┬▒   0.403520
+
+====== KL divergence statistics ======
+Mean    KLD:   0.220053 ┬▒   0.005509
+Maximum KLD:   7.730118
+99.9%   KLD:   5.097570
+99.0%   KLD:   2.415040
+95.0%   KLD:   1.054088
+90.0%   KLD:   0.606244
+Median  KLD:   0.039180
+10.0%   KLD:   0.000047
+ 5.0%   KLD:   0.000009
+ 1.0%   KLD:   0.000000
+ 0.1%   KLD:  -0.000001
+Minimum KLD:  -0.000007
+
+====== Token probability statistics ======
+Mean    ╬öp: -0.483 ┬▒ 0.109 %
+Maximum ╬öp: 96.870%
+99.9%   ╬öp: 77.960%
+99.0%   ╬öp: 29.797%
+95.0%   ╬öp:  9.517%
+90.0%   ╬öp:  3.638%
+75.0%   ╬öp:  0.100%
+Median  ╬öp: -0.001%
+25.0%   ╬öp: -0.421%
+10.0%   ╬öp: -5.372%
+ 5.0%   ╬öp: -13.048%
+ 1.0%   ╬öp: -36.600%
+ 0.1%   ╬öp: -76.474%
+Minimum ╬öp: -97.305%
+RMS ╬öp    :  9.910 ┬▒ 0.288 %
+Same top p: 83.663 ┬▒ 0.409 %
+
+0.12.132.384 I kl_divergence: 6.00 seconds per pass - ETA 

@@ -35,9 +35,18 @@ while ($true) {
 
 Say "building llama-perplexity"
 $nvcc = "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.4/bin/nvcc.exe"
-cmake -S $src -B "$src\build" -G Ninja -DCMAKE_BUILD_TYPE=Release -DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=75 "-DCMAKE_CUDA_COMPILER=$nvcc" -DLLAMA_CURL=OFF -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_SERVER=OFF *>> $log
-cmake --build "$src\build" --target llama-perplexity -j 8 *>> $log
-$exe = Get-ChildItem "$src\build" -Recurse -Filter llama-perplexity.exe | Select-Object -First 1
+# vcvars64 first: from a plain shell CMake's link step picks up MinGW's rc.exe off PATH and the
+# CUDA compiler test fails (2026-11-22). Fresh build dir so that cache is not reused.
+$vcv = "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Auxiliary\Build\vcvars64.bat"
+$bld = "$src\build-vc"
+$bat = "$env:TEMP\e01b_build.cmd"
+@"
+call "$vcv"
+cmake -S "$src" -B "$bld" -G Ninja -DCMAKE_BUILD_TYPE=Release -DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=75 "-DCMAKE_CUDA_COMPILER=$nvcc" -DLLAMA_CURL=OFF -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_SERVER=OFF || exit /b 1
+cmake --build "$bld" --target llama-perplexity -j 8
+"@ | Set-Content $bat -Encoding ascii
+cmd.exe /c $bat *>> $log
+$exe = Get-ChildItem $bld -Recurse -Filter llama-perplexity.exe | Select-Object -First 1
 if (-not $exe) { Say "BUILD FAILED (see log)"; exit 1 }
 Say "built $($exe.FullName)"
 

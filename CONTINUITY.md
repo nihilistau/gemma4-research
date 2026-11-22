@@ -22,6 +22,12 @@ Read this first. It is the handoff file for whoever (human or agent) picks the p
 - Scripts: `scripts/inspect_model.py` (E00), `scripts/profile_experts.py` (X01, has `--tiny` CPU pipeline test). Neither has been run yet.
 - Research sweep: a scheduled task every second day reads the dashboard and this repo, adds feed items and suggestions, writes `research/journal/YYYY-MM-DD.md`, refreshes `research/state.snapshot.json`.
 
+## Update (2026-11-22)
+
+- E01 and X01-local first pass committed (`a41359c`). See `results/E01/NOTES.md`, `results/X01-local/NOTES.md`.
+- **E02 built** (`results/E02/NOTES.md`, `data/calib/manifest.json`): companion 358k/74k, code 265k/59k, generic 242k/59k calib/eval tokens, Gemma-4-template rendered, 80/20 by group. Companion data is gitignored and stays on beast.
+- Primer set is still growing: `local/e02_gen_primer.py` generates pages through Primer's prompts on a low-VRAM llama-server (port 8099, experts on CPU), and `local/e02_finish.ps1` rebuilds the set, stops that server and pushes when it's done (log: `results/E02/finish.log`).
+- Next: rerun E01 quality on `data/eval/*` (mind the special-token caveat in E02 NOTES) and X01 on `data/calib/*`.
 ## Assumptions to verify (E00)
 
 - ~5–6M params per routed expert (25.2B / 3,840)

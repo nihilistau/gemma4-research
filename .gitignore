@@ -13,3 +13,9 @@ data/calib/**/large/
 wandb/
 *.trace
 probe-var/
+# E02: companion chats stay on beast; tokenizer is re-downloadable
+data/calib/companion/
+data/eval/companion/
+data/tokenizer/
+results/E02/server.*.log
+results/E02/server.pid

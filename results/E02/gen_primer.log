@@ -1,0 +1,30 @@
+resume: 0 seeds done, 0 tokens; 60 to go
+[    284] Photosynthesis:page  177 tok in 26.8s
+[    577] Black holes:page  186 tok in 31.7s
+[    856] Photosynthesis:highlights  45 tok in 10.7s
+[   1143] Black holes:highlights  44 tok in 9.9s
+[   1827] Black holes:context0  348 tok in 30.1s
+[   2532] Photosynthesis:context0  378 tok in 37.6s
+[   3240] Black holes:context1  370 tok in 32.4s
+[   3944] Photosynthesis:context1  371 tok in 34.0s
+[   4633] Photosynthesis:story  374 tok in 32.2s
+[   5369] Black holes:story  412 tok in 41.4s
+[   5877] Octopus intelligence:page  369 tok in 31.7s
+[   6422] The Silk Road:page  406 tok in 40.7s
+[   6914] Octopus intelligence:highlights  66 tok in 11.4s
+[   7445] The Silk Road:highlights  68 tok in 11.8s
+[   8197] Octopus intelligence:context0  350 tok in 33.0s
+[   8993] The Silk Road:context0  367 tok in 32.7s
+[   9788] Octopus intelligence:context1  389 tok in 35.3s
+[  10616] The Silk Road:context1  392 tok in 37.5s
+[  11573] Octopus intelligence:story  450 tok in 44.2s
+[  12607] The Silk Road:story  489 tok in 44.8s
+[  12943] Plate tectonics:page  174 tok in 17.5s
+[  13222] Plate tectonics:highlights  48 tok in 6.8s
+[  13951] Plate tectonics:context0  368 tok in 33.4s
+[  14940] The printing press:page  828 tok in 77.8s
+[  15660] Plate tectonics:context1  355 tok in 36.4s
+[  16604] The printing press:highlights  59 tok in 13.7s
+[  17431] The printing press:context0  375 tok in 33.5s
+[  18200] Plate tectonics:story  456 tok in 44.7s
+[  19064] The printing press:context1  406 tok in 37.3s

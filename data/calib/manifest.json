@@ -1,0 +1,185 @@
+{
+ "companion": {
+  "set": "companion",
+  "stats": {
+   "turns": 5331,
+   "drop_synthetic": 418,
+   "drop_thinking_leak": 14,
+   "unprompted_kept": 265
+  },
+  "calib": {
+   "groups": 48,
+   "docs": 97,
+   "tokens": 357741,
+   "max_doc_tokens": 5967,
+   "docs_over_8k": 0,
+   "by_source": {
+    "kairos-s13": 5,
+    "kairos-shannon": 92
+   }
+  },
+  "eval": {
+   "groups": 12,
+   "docs": 16,
+   "tokens": 74368,
+   "max_doc_tokens": 15885,
+   "docs_over_8k": 3,
+   "by_source": {
+    "kairos-shannon": 16
+   },
+   "dup_with_calib": 0,
+   "group_overlap": 0
+  },
+  "built": "2026-11-22T21:29:58",
+  "secs": 5
+ },
+ "_format": {
+  "template": "data/gemma4_chat_template.jinja (from the stock QAT GGUF)",
+  "tokenizer": "google/gemma-4-26B-A4B-it tokenizer.json",
+  "split": "every 5th group held out",
+  "calib_max_tok": 6000,
+  "eval_max_tok": 16000
+ },
+ "code": {
+  "set": "code",
+  "stats": {
+   "files_kairos-engine": 116,
+   "skip_size": 38,
+   "files_Kairos": 462,
+   "files_illustrated-primer": 249,
+   "files_clockwork-dark": 756,
+   "groups_available": 1583
+  },
+  "calib": {
+   "groups": 84,
+   "docs": 110,
+   "tokens": 264616,
+   "max_doc_tokens": 5007,
+   "docs_over_8k": 0,
+   "by_source": {
+    "code-clockwork-dark-typescript": 2,
+    "code-clockwork-dark-python": 22,
+    "code-clockwork-dark-html": 1,
+    "code-Kairos-python": 22,
+    "code-kairos-engine-c": 3,
+    "code-illustrated-primer-python": 20,
+    "code-kairos-engine-rust": 18,
+    "code-clockwork-dark-javascript": 1,
+    "code-kairos-engine-cuda": 7,
+    "code-Kairos-css": 1,
+    "code-clockwork-dark-css": 1,
+    "code-Kairos-javascript": 2,
+    "code-illustrated-primer-javascript": 7,
+    "code-illustrated-primer-css": 2,
+    "code-kairos-engine-python": 1
+   }
+  },
+  "eval": {
+   "groups": 20,
+   "docs": 26,
+   "tokens": 58725,
+   "max_doc_tokens": 4123,
+   "docs_over_8k": 0,
+   "by_source": {
+    "code-Kairos-python": 11,
+    "code-clockwork-dark-python": 3,
+    "code-clockwork-dark-css": 1,
+    "code-illustrated-primer-python": 4,
+    "code-clockwork-dark-html": 1,
+    "code-illustrated-primer-javascript": 2,
+    "code-kairos-engine-rust": 3,
+    "code-kairos-engine-c": 1
+   },
+   "dup_with_calib": 0,
+   "group_overlap": 0
+  },
+  "built": "2026-11-22T21:31:08",
+  "secs": 3
+ },
+ "generic": {
+  "set": "generic",
+  "stats": {
+   "docs": 455
+  },
+  "calib": {
+   "groups": 364,
+   "docs": 364,
+   "tokens": 241527,
+   "max_doc_tokens": 2422,
+   "docs_over_8k": 0,
+   "by_source": {
+    "fineweb-edu-sample-10BT": 364
+   }
+  },
+  "eval": {
+   "groups": 91,
+   "docs": 91,
+   "tokens": 59400,
+   "max_doc_tokens": 2068,
+   "docs_over_8k": 0,
+   "by_source": {
+    "fineweb-edu-sample-10BT": 91
+   },
+   "dup_with_calib": 0,
+   "group_overlap": 0
+  },
+  "built": "2026-11-22T21:36:36",
+  "secs": 40
+ },
+ "primer": {
+  "set": "primer",
+  "stats": {
+   "page_storyteller": 14,
+   "page_reference": 32,
+   "page_web": 3,
+   "draft": 24,
+   "highlights": 49,
+   "story": 3,
+   "gen_page": 6,
+   "gen_highlights": 5,
+   "gen_context": 9,
+   "gen_story": 4
+  },
+  "calib": {
+   "groups": 35,
+   "docs": 121,
+   "tokens": 60051,
+   "max_doc_tokens": 1031,
+   "docs_over_8k": 0,
+   "by_source": {
+    "primer-db-page-storyteller": 13,
+    "primer-db-highlights": 40,
+    "primer-db-page-reference": 25,
+    "primer-db-draft-reference": 19,
+    "primer-db-story": 3,
+    "primer-db-page-web": 2,
+    "primer-gen-page": 5,
+    "primer-gen-highlights": 4,
+    "primer-gen-context": 7,
+    "primer-gen-story": 3
+   }
+  },
+  "eval": {
+   "groups": 8,
+   "docs": 28,
+   "tokens": 14491,
+   "max_doc_tokens": 857,
+   "docs_over_8k": 0,
+   "by_source": {
+    "primer-db-page-reference": 7,
+    "primer-db-draft-reference": 5,
+    "primer-db-highlights": 9,
+    "primer-db-page-web": 1,
+    "primer-db-page-storyteller": 1,
+    "primer-gen-page": 1,
+    "primer-gen-highlights": 1,
+    "primer-gen-context": 2,
+    "primer-gen-story": 1
+   },
+   "dup_with_calib": 0,
+   "group_overlap": 0
+  },
+  "built": "2026-11-22T21:32:30",
+  "secs": 1
+ }
+}

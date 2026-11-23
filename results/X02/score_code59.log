@@ -1,0 +1,220 @@
+[companion] 1/16 shannon:2026-08-03:0#0: 6136 tok, nll_model 2.403590440750122, 153319 ms
+[companion] 2/16 shannon:2026-08-03:0#1: 6136 tok, nll_model 1.7501615285873413, 148050 ms
+[companion] 3/16 shannon:2026-08-08:0: 63 tok, nll_model 3.034043073654175, 1705 ms
+[companion] 4/16 shannon:2026-08-23:0#0: 6136 tok, nll_model 1.9418178796768188, 154524 ms
+[companion] 5/16 shannon:2026-08-23:0#1: 390 tok, nll_model 2.9671995639801025, 9718 ms
+[companion] 6/16 shannon:2026-08-28:0#0: 6136 tok, nll_model 2.1430118083953857, 145547 ms
+[companion] 7/16 shannon:2026-08-28:0#1: 162 tok, nll_model 3.6129205226898193, 3894 ms
+[companion] 8/16 shannon:2026-09-02:0: 4118 tok, nll_model 1.9156323671340942, 98025 ms
+[companion] 9/16 shannon:2026-09-02:1: 2360 tok, nll_model 1.7391775846481323, 59015 ms
+[companion] 10/16 shannon:2026-09-09:0: 1877 tok, nll_model 2.30338191986084, 43571 ms
+[companion] 11/16 shannon:2026-09-14:0: 1113 tok, nll_model 2.49731183052063, 28955 ms
+[companion] 12/16 shannon:2026-09-19:0: 1536 tok, nll_model 2.289386510848999, 41212 ms
+[companion] 13/16 shannon:2026-09-29:0: 1801 tok, nll_model 2.527310609817505, 48557 ms
+[companion] 14/16 shannon:2026-10-23:0: 2619 tok, nll_model 2.293632984161377, 68151 ms
+[companion] 15/16 shannon:2026-11-05:0: 26 tok, nll_model 4.172908306121826, 846 ms
+[companion] 16/16 shannon:2026-11-22:0: 4170 tok, nll_model 2.364732503890991, 97101 ms
+{"companion": {"docs": 16, "model_tokens": 38594, "nll_model": 2.1429064938699223, "ppl_model": 8.524177127436708, "truncated": 4, "secs": 1105}}
+[primer] 1/83 db:2407eb19c5d3a3fd:v1: 532 tok, nll_model 2.3693885803222656, 14405 ms
+[primer] 2/83 db:ac568c6d0999334d:draft:normal: 633 tok, nll_model 2.8883872032165527, 16205 ms
+[primer] 3/83 db:2407eb19c5d3a3fd:hl1: 383 tok, nll_model 1.052539587020874, 10406 ms
+[primer] 4/83 db:52bff309a328c554:v1: 646 tok, nll_model 2.1426708698272705, 16757 ms
+[primer] 5/83 db:4a34f08147b7e8f3:v1: 861 tok, nll_model 2.027413845062256, 22972 ms
+[primer] 6/83 db:93dcf73ccc1710e3:draft:normal: 696 tok, nll_model 1.9096063375473022, 17946 ms
+[primer] 7/83 db:f09201208b248084:draft:normal: 701 tok, nll_model 2.4340479373931885, 17722 ms
+[primer] 8/83 db:52bff309a328c554:hl1: 497 tok, nll_model 0.6330700516700745, 13222 ms
+[primer] 9/83 db:4a34f08147b7e8f3:hl1: 403 tok, nll_model 1.2009038925170898, 10666 ms
+[primer] 10/83 db:78aec71680b24f6c:v1: 532 tok, nll_model 3.051079511642456, 14340 ms
+[primer] 11/83 db:8e2f9db41e279a26:draft:normal: 623 tok, nll_model 2.572967052459717, 15905 ms
+[primer] 12/83 db:78aec71680b24f6c:hl1: 382 tok, nll_model 1.2297099828720093, 10439 ms
+[primer] 13/83 db:8518fc5daf42b36a:v1: 592 tok, nll_model 2.3926799297332764, 16113 ms
+[primer] 14/83 db:8518fc5daf42b36a:hl1: 448 tok, nll_model 0.5103700757026672, 12489 ms
+[primer] 15/83 db:b4a64f78845d9d03:v1: 521 tok, nll_model 2.3190619945526123, 14226 ms
+[primer] 16/83 db:b4a64f78845d9d03:hl1: 367 tok, nll_model 2.3185837268829346, 10398 ms
+[primer] 17/83 db:cea94d94e0d8ba0f:v1: 370 tok, nll_model 2.6632633209228516, 9068 ms
+[primer] 18/83 db:cea94d94e0d8ba0f:hl1: 356 tok, nll_model 2.523831367492676, 9371 ms
+[primer] 19/83 db:e546786d1e35e42d:v1: 605 tok, nll_model 2.265292167663574, 16994 ms
+[primer] 20/83 db:e546786d1e35e42d:v2: 434 tok, nll_model 2.5588297843933105, 12435 ms
+[primer] 21/83 db:4037b6db3dcc34a9:draft:normal: 582 tok, nll_model 2.8629636764526367, 15540 ms
+[primer] 22/83 db:e546786d1e35e42d:hl1: 488 tok, nll_model 1.309207558631897, 13840 ms
+[primer] 23/83 db:e546786d1e35e42d:hl2: 285 tok, nll_model 1.960357904434204, 8114 ms
+[primer] 24/83 gen:Ants:page: 588 tok, nll_model 0.5436788201332092, 14081 ms
+[primer] 25/83 gen:Ants:highlights: 497 tok, nll_model 0.022260494530200958, 12812 ms
+[primer] 26/83 gen:Ants:context0: 847 tok, nll_model 0.5399637222290039, 20152 ms
+[primer] 27/83 gen:Ants:context1: 846 tok, nll_model 0.5710795521736145, 20200 ms
+[primer] 28/83 gen:Ants:story: 929 tok, nll_model 0.3503047525882721, 22271 ms
+[primer] 29/83 gen:Clouds:page: 586 tok, nll_model 0.5407258868217468, 14058 ms
+[primer] 30/83 gen:Clouds:highlights: 493 tok, nll_model 0.04368158057332039, 12596 ms
+[primer] 31/83 gen:Clouds:context0: 858 tok, nll_model 0.6275181174278259, 20452 ms
+[primer] 32/83 gen:Clouds:context1: 853 tok, nll_model 0.47886574268341064, 20514 ms
+[primer] 33/83 gen:Clouds:story: 975 tok, nll_model 0.32594579458236694, 23294 ms
+[primer] 34/83 gen:Earthquakes:page: 417 tok, nll_model 0.34115228056907654, 10397 ms
+[primer] 35/83 gen:Earthquakes:highlights: 286 tok, nll_model 0.037103258073329926, 7818 ms
+[primer] 36/83 gen:Earthquakes:context0: 813 tok, nll_model 0.48819607496261597, 19472 ms
+[primer] 37/83 gen:Earthquakes:context1: 823 tok, nll_model 0.5403150320053101, 19804 ms
+[primer] 38/83 gen:Earthquakes:story: 755 tok, nll_model 0.3537828326225281, 17960 ms
+[primer] 39/83 gen:How bridges stand up:page: 418 tok, nll_model 0.46707916259765625, 10627 ms
+[primer] 40/83 gen:How bridges stand up:highlights: 280 tok, nll_model 0.013175459578633308, 7685 ms
+[primer] 41/83 gen:How bridges stand up:context0: 814 tok, nll_model 0.4139612317085266, 19738 ms
+[primer] 42/83 gen:How bridges stand up:context1: 815 tok, nll_model 0.47674867510795593, 19909 ms
+[primer] 43/83 gen:How bridges stand up:story: 665 tok, nll_model 0.30583810806274414, 15993 ms
+[primer] 44/83 gen:Monarch butterfly migration:page: 415 tok, nll_model 0.5476852655410767, 10659 ms
+[primer] 45/83 gen:Monarch butterfly migration:highlights: 286 tok, nll_model 0.042122483253479004, 7806 ms
+[primer] 46/83 gen:Monarch butterfly migration:context0: 830 tok, nll_model 0.4332285523414612, 20224 ms
+[primer] 47/83 gen:Monarch butterfly migration:context1: 798 tok, nll_model 0.5187994241714478, 19443 ms
+[primer] 48/83 gen:Monarch butterfly migration:story: 724 tok, nll_model 0.3236076533794403, 17293 ms
+[primer] 49/83 gen:Paper and how it is made:page: 617 tok, nll_model 0.5772905349731445, 15035 ms
+[primer] 50/83 gen:Paper and how it is made:highlights: 499 tok, nll_model 0.11124119162559509, 12848 ms
+[primer] 51/83 gen:Paper and how it is made:context0: 896 tok, nll_model 0.48385199904441833, 21702 ms
+[primer] 52/83 gen:Paper and how it is made:context1: 877 tok, nll_model 0.5300832390785217, 21486 ms
+[primer] 53/83 gen:Paper and how it is made:story: 904 tok, nll_model 0.35279932618141174, 21804 ms
+[primer] 54/83 gen:Rainbows:page: 404 tok, nll_model 0.357269287109375, 10100 ms
+[primer] 55/83 gen:Rainbows:highlights: 292 tok, nll_model 0.05315528064966202, 7895 ms
+[primer] 56/83 gen:Rainbows:context0: 838 tok, nll_model 0.492752343416214, 20046 ms
+[primer] 57/83 gen:Rainbows:context1: 804 tok, nll_model 0.48263928294181824, 25680 ms
+[primer] 58/83 gen:Rainbows:story: 748 tok, nll_model 0.29292961955070496, 44166 ms
+[primer] 59/83 gen:The Amazon rainforest:page: 1095 tok, nll_model 0.48869597911834717, 63673 ms
+[primer] 60/83 gen:The Amazon rainforest:highlights: 1020 tok, nll_model 0.02297738380730152, 74866 ms
+[primer] 61/83 gen:The Amazon rainforest:context0: 868 tok, nll_model 0.5298452377319336, 57781 ms
+[primer] 62/83 gen:The Amazon rainforest:context1: 886 tok, nll_model 0.5469376444816589, 54719 ms
+[primer] 63/83 gen:The Amazon rainforest:story: 1502 tok, nll_model 0.33964717388153076, 79229 ms
+[primer] 64/83 gen:The Industrial Revolution:page: 616 tok, nll_model 0.5488058924674988, 32097 ms
+[primer] 65/83 gen:The Industrial Revolution:highlights: 524 tok, nll_model 0.06961658596992493, 33226 ms
+[primer] 66/83 gen:The Industrial Revolution:context0: 865 tok, nll_model 0.5369181036949158, 53246 ms
+[primer] 67/83 gen:The Industrial Revolution:context1: 846 tok, nll_model 0.4591161906719208, 47298 ms
+[primer] 68/83 gen:The Industrial Revolution:story: 979 tok, nll_model 0.3695780634880066, 53588 ms
+[primer] 69/83 gen:The Sahara desert:page: 626 tok, nll_model 0.5281261801719666, 38861 ms
+[primer] 70/83 gen:The Sahara desert:highlights: 511 tok, nll_model 0.027667231857776642, 30960 ms
+[primer] 71/83 gen:The Sahara desert:context0: 911 tok, nll_model 0.5290384292602539, 45555 ms
+[primer] 72/83 gen:The Sahara desert:context1: 917 tok, nll_model 0.5176242589950562, 45123 ms
+[primer] 73/83 gen:The Sahara desert:story: 976 tok, nll_model 0.3420790731906891, 45691 ms
+[primer] 74/83 gen:The invention of the telephone:page: 560 tok, nll_model 0.5391881465911865, 38991 ms
+[primer] 75/83 gen:The invention of the telephone:highlights: 542 tok, nll_model 0.06978682428598404, 42781 ms
+[primer] 76/83 gen:The invention of the telephone:context0: 833 tok, nll_model 0.5747867822647095, 41438 ms
+[primer] 77/83 gen:The invention of the telephone:context1: 828 tok, nll_model 0.48419198393821716, 41430 ms
+[primer] 78/83 gen:The invention of the telephone:story: 973 tok, nll_model 0.36253857612609863, 29070 ms
+[primer] 79/83 gen:Viking voyages:page: 399 tok, nll_model 0.5527992844581604, 10807 ms
+[primer] 80/83 gen:Viking voyages:highlights: 287 tok, nll_model 0.01809893175959587, 8284 ms
+[primer] 81/83 gen:Viking voyages:context0: 774 tok, nll_model 0.5502021312713623, 20067 ms
+[primer] 82/83 gen:Viking voyages:context1: 826 tok, nll_model 0.5079424381256104, 21396 ms
+[primer] 83/83 gen:Viking voyages:story: 729 tok, nll_model 0.31414005160331726, 17716 ms
+{"primer": {"docs": 83, "model_tokens": 23535, "nll_model": 0.8005031162647747, "ppl_model": 2.2266609160498674, "truncated": 0, "secs": 2005}}
+[code] 1/26 Kairos:harness_tests/_gate.py:0: 3507 tok, nll_model 2.8872835636138916, 97275 ms
+[code] 2/26 Kairos:harness_tests/_gate.py:1: 3397 tok, nll_model 2.6094143390655518, 93140 ms
+[code] 3/26 clockwork-dark:engine/hosting/admin/stories.py:0: 2833 tok, nll_model 2.1087212562561035, 71473 ms
+[code] 4/26 clockwork-dark:engine/game/reputation.py:0: 2901 tok, nll_model 1.7486553192138672, 78675 ms
+[code] 5/26 clockwork-dark:ui/src/stories/the-long-con/theme/long-con.css:0: 1336 tok, nll_model 1.4765269756317139, 34398 ms
+[code] 6/26 illustrated-primer:tests/test_tales_service.py:0: 3771 tok, nll_model 1.7918845415115356, 125704 ms
+[code] 7/26 illustrated-primer:tests/test_tales_service.py:1: 4127 tok, nll_model 1.5183751583099365, 147189 ms
+[code] 8/26 clockwork-dark:tests/test_slug_allowlist.py:0: 961 tok, nll_model 2.3134000301361084, 33093 ms
+[code] 9/26 Kairos:harness/inference/stream_processor.py:0: 3647 tok, nll_model 3.0829691886901855, 102493 ms
+[code] 10/26 Kairos:harness/inference/stream_processor.py:1: 2346 tok, nll_model 3.1570918560028076, 63589 ms
+[code] 11/26 Kairos:harness/skills/memory/admission.py:0: 3268 tok, nll_model 3.214812994003296, 89791 ms
+[code] 12/26 Kairos:harness/skills/memory/admission.py:1: 143 tok, nll_model 3.6124930381774902, 3524 ms
+[code] 13/26 clockwork-dark:Design_files/guidelines/spacing-scale.card.html:0: 1214 tok, nll_model 1.2580845355987549, 28684 ms
+[code] 14/26 Kairos:harness/games/render.py:0: 1832 tok, nll_model 2.0253944396972656, 48970 ms
+[code] 15/26 Kairos:harness/inference/server_controller.py:0: 1178 tok, nll_model 1.6697672605514526, 28564 ms
+[code] 16/26 Kairos:harness_tests/g_toolcore_names.py:0: 1683 tok, nll_model 2.072457790374756, 43562 ms
+[code] 17/26 Kairos:harness_tests/g_recall_evidence.py:0: 3263 tok, nll_model 3.4505858421325684, 93100 ms
+[code] 18/26 Kairos:harness_tests/g_recall_evidence.py:1: 3877 tok, nll_model 2.5214650630950928, 111722 ms
+[code] 19/26 illustrated-primer:ui/src/kit/fonts.js:0: 144 tok, nll_model 4.649176120758057, 3923 ms
+[code] 20/26 kairos-engine:tools/sp_daemon/src/tokenizer.rs:0: 4058 tok, nll_model 3.716069221496582, 104445 ms
+[code] 21/26 kairos-engine:tools/sp_daemon/src/tokenizer.rs:1: 3557 tok, nll_model 2.3296613693237305, 97281 ms
+[code] 22/26 illustrated-primer:ui/src/openImage.test.js:0: 654 tok, nll_model 1.9718800783157349, 16456 ms
+[code] 23/26 illustrated-primer:tests/test_voice_client.py:0: 1018 tok, nll_model 1.4929134845733643, 24216 ms
+[code] 24/26 illustrated-primer:tests/test_maps_intent.py:0: 515 tok, nll_model 2.18114972114563, 13419 ms
+[code] 25/26 kairos-engine:include/sp_engine/ring2_arm.h:0: 882 tok, nll_model 2.9498462677001953, 23153 ms
+[code] 26/26 kairos-engine:tools/sp_daemon/src/session.rs:0: 2717 tok, nll_model 1.306840181350708, 73939 ms
+{"code": {"docs": 26, "model_tokens": 52285, "nll_model": 2.3455756391475293, "ppl_model": 10.43928025668633, "truncated": 0, "secs": 1657}}
+[generic] 1/91 fw:<urn:uuid:2bd8bc63-0ea9-4134-8957-a9c8e63a7056>: 401 tok, nll_model 3.897188663482666, 10885 ms
+[generic] 2/91 fw:<urn:uuid:8a346dd2-3a3a-47c9-99e2-26e162d036a7>: 247 tok, nll_model 3.921233892440796, 6493 ms
+[generic] 3/91 fw:<urn:uuid:8d9f0c13-9460-48b4-b6be-4e23ef7e0e33>: 549 tok, nll_model 3.0561606884002686, 13424 ms
+[generic] 4/91 fw:<urn:uuid:cd6f5793-37ef-4050-ada7-07a73ce582e4>: 393 tok, nll_model 3.3770525455474854, 9894 ms
+[generic] 5/91 fw:<urn:uuid:d39a4e18-8cdb-4a9f-af7e-ebf3d38d7c00>: 264 tok, nll_model 3.3242790699005127, 7127 ms
+[generic] 6/91 fw:<urn:uuid:41502b98-f134-4350-b510-9dc1b8b2cb7b>: 533 tok, nll_model 2.5272862911224365, 20160 ms
+[generic] 7/91 fw:<urn:uuid:702cd926-87c7-40a1-adda-fd9d81f8b5ef>: 929 tok, nll_model 2.63427734375, 34664 ms
+[generic] 8/91 fw:<urn:uuid:b08c04b3-284b-48e2-841f-d0d7f7485201>: 1125 tok, nll_model 2.3237874507904053, 50282 ms
+[generic] 9/91 fw:<urn:uuid:60032797-b136-4a54-b3a6-4a0137206894>: 504 tok, nll_model 3.2210569381713867, 18169 ms
+[generic] 10/91 fw:<urn:uuid:4cfc45b1-368d-4a12-8c56-cfe072e70e69>: 583 tok, nll_model 2.793287515640259, 28908 ms
+[generic] 11/91 fw:<urn:uuid:e4ea8058-f45d-43b9-b74f-066e5d708d65>: 228 tok, nll_model 4.3901262283325195, 14029 ms
+[generic] 12/91 fw:<urn:uuid:3cd46b83-2936-49a0-9b1f-a7fc2baa9e50>: 168 tok, nll_model 3.3756814002990723, 8165 ms
+[generic] 13/91 fw:<urn:uuid:a914b035-07ca-495a-bfbf-c1284c8a7e78>: 845 tok, nll_model 2.8262009620666504, 33989 ms
+[generic] 14/91 fw:<urn:uuid:c2dcc337-4538-4bf9-8838-d2005b03e76d>: 639 tok, nll_model 3.0488498210906982, 20712 ms
+[generic] 15/91 fw:<urn:uuid:de5d2f23-ff7c-4876-969c-7c2f8ab3c154>: 1623 tok, nll_model 1.832558274269104, 54946 ms
+[generic] 16/91 fw:<urn:uuid:6b34d55f-47b4-4b01-925b-3150bb6ae006>: 316 tok, nll_model 3.318803071975708, 17805 ms
+[generic] 17/91 fw:<urn:uuid:430d482a-c71d-4841-a80a-c0720581791b>: 561 tok, nll_model 4.509983062744141, 24454 ms
+[generic] 18/91 fw:<urn:uuid:8151331e-4044-4774-a328-c6cf6cc0efd3>: 223 tok, nll_model 4.24381160736084, 11486 ms
+[generic] 19/91 fw:<urn:uuid:0c4af4ff-f683-4514-91aa-74cb60c03264>: 750 tok, nll_model 3.3565964698791504, 34298 ms
+[generic] 20/91 fw:<urn:uuid:8f9ce588-186b-40fd-b5df-6596300898da>: 877 tok, nll_model 2.410404682159424, 27953 ms
+[generic] 21/91 fw:<urn:uuid:feb90f0d-69e2-4c84-9430-0b51c8e78f31>: 1079 tok, nll_model 2.735795021057129, 27756 ms
+[generic] 22/91 fw:<urn:uuid:31c3d47a-d531-4063-8d93-263a30a4c094>: 285 tok, nll_model 3.471820831298828, 7203 ms
+[generic] 23/91 fw:<urn:uuid:26f231c5-78b0-4482-94e2-d50166564117>: 336 tok, nll_model 3.333897113800049, 7824 ms
+[generic] 24/91 fw:<urn:uuid:0845aa46-36c9-44b3-ab63-507957fc7c7f>: 492 tok, nll_model 3.0515811443328857, 12332 ms
+[generic] 25/91 fw:<urn:uuid:45783bff-29f9-481b-8863-5ff13cda6fe4>: 459 tok, nll_model 3.0105884075164795, 11462 ms
+[generic] 26/91 fw:<urn:uuid:40f6fcd0-48f9-4b94-a078-36492fab999c>: 313 tok, nll_model 3.4779274463653564, 13191 ms
+[generic] 27/91 fw:<urn:uuid:21710584-bf80-4aa2-a471-10f44b86f5bd>: 392 tok, nll_model 3.573065757751465, 17260 ms
+[generic] 28/91 fw:<urn:uuid:e1eb904f-58e0-4961-a924-9b16e32ee522>: 822 tok, nll_model 3.1159675121307373, 34474 ms
+[generic] 29/91 fw:<urn:uuid:b20020fa-bc3c-4a14-88d3-034f931ca310>: 783 tok, nll_model 2.9223814010620117, 36762 ms
+[generic] 30/91 fw:<urn:uuid:5aad71b0-ac16-4352-8bfb-a5bccb40b8c8>: 851 tok, nll_model 3.0317304134368896, 32313 ms
+[generic] 31/91 fw:<urn:uuid:adef713e-3e75-42d1-ace5-ab0518d6aa74>: 405 tok, nll_model 3.7633750438690186, 10116 ms
+[generic] 32/91 fw:<urn:uuid:c15e4abb-1d2c-4120-8226-b38f82c7defa>: 1524 tok, nll_model 3.374474048614502, 36662 ms
+[generic] 33/91 fw:<urn:uuid:c44ff44a-0d3b-41a3-abdc-1cbc1c3396d7>: 439 tok, nll_model 2.8096513748168945, 12268 ms
+[generic] 34/91 fw:<urn:uuid:ae4cebe0-ba30-4a86-9dec-1562bcd008ae>: 498 tok, nll_model 2.839142084121704, 14677 ms
+[generic] 35/91 fw:<urn:uuid:61e8d025-162a-4646-af75-1a56f8e565cc>: 601 tok, nll_model 2.5456056594848633, 26498 ms
+[generic] 36/91 fw:<urn:uuid:6eea884d-528f-40e3-9d46-b020db8089a9>: 475 tok, nll_model 3.6269636154174805, 42395 ms
+[generic] 37/91 fw:<urn:uuid:87c1836c-5c2f-464a-b960-6d267edf25b2>: 1488 tok, nll_model 2.7846474647521973, 73467 ms
+[generic] 38/91 fw:<urn:uuid:ad845442-0f1d-4c4c-aa56-96d5ae240e38>: 496 tok, nll_model 2.954508066177368, 23316 ms
+[generic] 39/91 fw:<urn:uuid:3c2dbb66-3d3f-4ba3-a3e4-6cfe9de3e714>: 354 tok, nll_model 2.503143787384033, 26461 ms
+[generic] 40/91 fw:<urn:uuid:bf72aa02-e812-4485-a117-2222459f46fe>: 1658 tok, nll_model 2.8807852268218994, 117410 ms
+[generic] 41/91 fw:<urn:uuid:cc164106-5b05-4754-b2a5-72355ae8f680>: 1328 tok, nll_model 3.3129382133483887, 84258 ms
+[generic] 42/91 fw:<urn:uuid:ca50703c-be5e-4ae8-b152-642554eb74ed>: 1871 tok, nll_model 2.3122661113739014, 116677 ms
+[generic] 43/91 fw:<urn:uuid:961c7b0d-b717-46da-adfb-d2323f8e703a>: 1445 tok, nll_model 2.9070518016815186, 36809 ms
+[generic] 44/91 fw:<urn:uuid:5cb64ff8-385c-4479-af06-078629c35092>: 323 tok, nll_model 2.7659964561462402, 8567 ms
+[generic] 45/91 fw:<urn:uuid:cb21ac9a-71f0-4c47-9c59-b4e5c4063e47>: 238 tok, nll_model 3.5886526107788086, 6816 ms
+[generic] 46/91 fw:<urn:uuid:a0aab7b2-ab3a-4107-bc36-c9de0ad3208d>: 607 tok, nll_model 2.8446810245513916, 16412 ms
+[generic] 47/91 fw:<urn:uuid:ee0a12e3-a686-4f9d-b451-2b1ca76fdd2c>: 241 tok, nll_model 3.241213798522949, 6728 ms
+[generic] 48/91 fw:<urn:uuid:37e61bcb-b056-4490-a038-6cfb5a7ef9ed>: 318 tok, nll_model 2.9257354736328125, 20315 ms
+[generic] 49/91 fw:<urn:uuid:fa2741f8-1b37-4204-844f-d11aa712288f>: 349 tok, nll_model 3.800529956817627, 40731 ms
+[generic] 50/91 fw:<urn:uuid:3c48599d-00d0-4bef-8ac0-94d34a0f8472>: 402 tok, nll_model 2.6136155128479004, 33556 ms
+[generic] 51/91 fw:<urn:uuid:d3c44a8d-eefb-4ab4-882f-6409ae560258>: 206 tok, nll_model 3.5512099266052246, 17841 ms
+[generic] 52/91 fw:<urn:uuid:e45fd140-7ec3-4aa7-9221-b81c4c810c7c>: 725 tok, nll_model 2.8222672939300537, 30483 ms
+[generic] 53/91 fw:<urn:uuid:a5a63392-3468-4388-85e9-d51ad43f7fd5>: 517 tok, nll_model 2.9564054012298584, 21576 ms
+[generic] 54/91 fw:<urn:uuid:9b4d155e-4734-4a59-84ed-828bb7595fe4>: 423 tok, nll_model 2.819087028503418, 27489 ms
+[generic] 55/91 fw:<urn:uuid:6554a304-041a-4b0e-a425-a083b169c3a0>: 1282 tok, nll_model 2.8192808628082275, 54030 ms
+[generic] 56/91 fw:<urn:uuid:c183066d-32a9-42eb-91b6-191fdb0980c2>: 500 tok, nll_model 3.5214650630950928, 25993 ms
+[generic] 57/91 fw:<urn:uuid:cd792278-d518-4e4a-831b-d3adbc686d5c>: 731 tok, nll_model 2.4484777450561523, 43838 ms
+[generic] 58/91 fw:<urn:uuid:e141b346-f67b-48e0-b5a0-48180e7c05c0>: 454 tok, nll_model 3.652494430541992, 22954 ms
+[generic] 59/91 fw:<urn:uuid:ad4d8944-58cc-4258-95c3-8dfbddf1f9bf>: 571 tok, nll_model 3.2161083221435547, 49597 ms
+[generic] 60/91 fw:<urn:uuid:566f0d23-d552-4197-8608-efafd323f728>: 605 tok, nll_model 3.751239061355591, 46499 ms
+[generic] 61/91 fw:<urn:uuid:8b41dac0-bc58-4cef-9f95-8333e7c91598>: 310 tok, nll_model 3.859034776687622, 13073 ms
+[generic] 62/91 fw:<urn:uuid:1ca79dbb-a837-4931-90f1-0987fae2bad7>: 935 tok, nll_model 3.0189547538757324, 70222 ms
+[generic] 63/91 fw:<urn:uuid:0f78d82f-b865-4b55-ace2-dd4fb2425460>: 600 tok, nll_model 2.8880207538604736, 28440 ms
+[generic] 64/91 fw:<urn:uuid:342d57d2-8a3d-4571-8638-a3719af26196>: 232 tok, nll_model 3.2208142280578613, 17959 ms
+[generic] 65/91 fw:<urn:uuid:35a54a79-d3ee-4975-9a4a-6feec707ccde>: 1054 tok, nll_model 2.146533250808716, 40977 ms
+[generic] 66/91 fw:<urn:uuid:75ff55fb-1d04-482b-9c4b-4e8cfec3acf0>: 553 tok, nll_model 2.8925256729125977, 19116 ms
+[generic] 67/91 fw:<urn:uuid:ff296fbf-229d-4b32-9143-e1023cdf4f1c>: 350 tok, nll_model 3.331216812133789, 11566 ms
+[generic] 68/91 fw:<urn:uuid:991becfd-9c85-4bda-9c57-df0359bc1e99>: 981 tok, nll_model 2.5199174880981445, 31155 ms
+[generic] 69/91 fw:<urn:uuid:6f9e56f9-f71d-41b2-b86b-d1f5426e82a6>: 318 tok, nll_model 3.6679859161376953, 9733 ms
+[generic] 70/91 fw:<urn:uuid:3674c5d3-e1b7-446a-8c4c-858095c29f02>: 413 tok, nll_model 3.19989275932312, 12951 ms
+[generic] 71/91 fw:<urn:uuid:0295a2c1-6262-45ee-87cd-36698973312a>: 613 tok, nll_model 2.859179735183716, 18972 ms
+[generic] 72/91 fw:<urn:uuid:7ab562e2-c61b-4988-9c51-24c5b3cb1d20>: 1586 tok, nll_model 1.925250768661499, 47970 ms
+[generic] 73/91 fw:<urn:uuid:a9635421-6f3c-47fb-b1b6-0bd49aad4d63>: 434 tok, nll_model 3.150825023651123, 14391 ms
+[generic] 74/91 fw:<urn:uuid:8390a3a0-bfd8-4dc5-bcd5-47f3d9e8d5c1>: 842 tok, nll_model 2.3257029056549072, 26043 ms
+[generic] 75/91 fw:<urn:uuid:6f6791a1-79ef-4e2b-b0e6-f45e18c2f57b>: 306 tok, nll_model 3.1610605716705322, 10374 ms
+[generic] 76/91 fw:<urn:uuid:4932f7a4-ad95-4a3c-aceb-f7b7ec9a24f6>: 1056 tok, nll_model 3.054342031478882, 32253 ms
+[generic] 77/91 fw:<urn:uuid:038e3655-d9bb-4ba7-9575-bc8d67b3448d>: 348 tok, nll_model 3.102804660797119, 11469 ms
+[generic] 78/91 fw:<urn:uuid:6cd796d0-6c60-4c49-88fe-b887ea27aa1d>: 226 tok, nll_model 3.38594651222229, 7523 ms
+[generic] 79/91 fw:<urn:uuid:b3ae4a99-4c62-48a0-bf51-17a98384deb7>: 1953 tok, nll_model 3.2682321071624756, 64205 ms
+[generic] 80/91 fw:<urn:uuid:c3efafd2-55f0-42c5-978e-951582e12ce4>: 393 tok, nll_model 3.9153892993927, 12487 ms
+[generic] 81/91 fw:<urn:uuid:f311052e-b8cb-4074-9137-b42356681f10>: 905 tok, nll_model 2.7492682933807373, 28060 ms
+[generic] 82/91 fw:<urn:uuid:e09fd188-0b05-4c4e-9f7e-624cf2dd60d2>: 661 tok, nll_model 2.324470043182373, 23810 ms
+[generic] 83/91 fw:<urn:uuid:0c1505c4-4643-4374-9795-7d8a55f28cbc>: 500 tok, nll_model 2.87918758392334, 29620 ms
+[generic] 84/91 fw:<urn:uuid:6b97b0e6-b4fe-4444-96af-1e5e97be9b8b>: 219 tok, nll_model 4.591535568237305, 10468 ms
+[generic] 85/91 fw:<urn:uuid:c9d71a03-1a5c-4380-b591-b22abec06ba2>: 180 tok, nll_model 3.938237428665161, 6652 ms
+[generic] 86/91 fw:<urn:uuid:a5058d3c-2691-4aef-862f-88a3935a760d>: 1492 tok, nll_model 2.8723669052124023, 48177 ms
+[generic] 87/91 fw:<urn:uuid:418152dd-c48b-4a7b-83cf-6f34e8bba55c>: 1400 tok, nll_model 2.8636555671691895, 37729 ms
+[generic] 88/91 fw:<urn:uuid:b5f9c5d5-79ee-47f3-a1e8-641570913001>: 489 tok, nll_model 3.203817367553711, 12432 ms
+[generic] 89/91 fw:<urn:uuid:e8fb6dc6-d441-45f1-abe1-41bccf578a68>: 2088 tok, nll_model 3.0387368202209473, 60014 ms
+[generic] 90/91 fw:<urn:uuid:0203e876-3b6d-4ea7-b2e0-f3c7c956a9c9>: 581 tok, nll_model 3.147949695587158, 15179 ms
+[generic] 91/91 fw:<urn:uuid:e7cb4707-ca52-448e-b78d-9bafd1458d65>: 558 tok, nll_model 2.744046211242676, 14362 ms
+{"generic": {"docs": 91, "model_tokens": 59400, "nll_model": 2.9357809435458297, "ppl_model": 18.836207407436824, "truncated": 0, "secs": 2539}}

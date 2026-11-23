@@ -1,0 +1,40 @@
+{
+ "tag": "x02-code59",
+ "env": [
+  "SP_G4_EXPERT_MASK=D:\\Files\\Projects\\Gemma4-Research\\results\\X02\\masks\\code59.txt"
+ ],
+ "sets": {
+  "companion": {
+   "docs": 16,
+   "model_tokens": 38594,
+   "nll_model": 2.1429064938699223,
+   "ppl_model": 8.524177127436708,
+   "truncated": 4,
+   "secs": 1105
+  },
+  "primer": {
+   "docs": 83,
+   "model_tokens": 23535,
+   "nll_model": 0.8005031162647747,
+   "ppl_model": 2.2266609160498674,
+   "truncated": 0,
+   "secs": 2005
+  },
+  "code": {
+   "docs": 26,
+   "model_tokens": 52285,
+   "nll_model": 2.3455756391475293,
+   "ppl_model": 10.43928025668633,
+   "truncated": 0,
+   "secs": 1657
+  },
+  "generic": {
+   "docs": 91,
+   "model_tokens": 59400,
+   "nll_model": 2.9357809435458297,
+   "ppl_model": 18.836207407436824,
+   "truncated": 0,
+   "secs": 2539
+  }
+ }
+}

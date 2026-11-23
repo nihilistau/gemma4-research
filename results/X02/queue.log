@@ -37,3 +37,19 @@ Traceback (most recent call last):
   File "C:\Users\Knack\AppData\Local\Programs\Python\Python311\Lib\site-packages\numpy\lib\_npyio_impl.py", line 261, in __getitem__
     raise KeyError(f"{key} is not a file in the archive")
 KeyError: '16_mask is not a file in the archive'
+To https://github.com/nihilistau/gemma4-research.git
+   d9bb0e3..8a3032d  main -> main
+2026-11-23T09:55:38  scoring mask code59
+2026-11-23T11:57:33  code59 exit 0
+Traceback (most recent call last):
+  File "D:\Files\Projects\Gemma4-Research\local\x02_compare.py", line 56, in <module>
+    main()
+  File "D:\Files\Projects\Gemma4-Research\local\x02_compare.py", line 47, in main
+    r = compare(btag, f"x02-{name}", s); res[s] = r
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Files\Projects\Gemma4-Research\local\x02_compare.py", line 22, in compare
+    m = b[f"{n}_mask"]
+        ~^^^^^^^^^^^^^
+  File "C:\Users\Knack\AppData\Local\Programs\Python\Python311\Lib\site-packages\numpy\lib\_npyio_impl.py", line 261, in __getitem__
+    raise KeyError(f"{key} is not a file in the archive")
+KeyError: '16_mask is not a file in the archive'

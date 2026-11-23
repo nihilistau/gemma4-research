@@ -53,3 +53,6 @@ Traceback (most recent call last):
   File "C:\Users\Knack\AppData\Local\Programs\Python\Python311\Lib\site-packages\numpy\lib\_npyio_impl.py", line 261, in __getitem__
     raise KeyError(f"{key} is not a file in the archive")
 KeyError: '16_mask is not a file in the archive'
+To https://github.com/nihilistau/gemma4-research.git
+   8a3032d..89a8f79  main -> main
+2026-11-23T11:57:39  done

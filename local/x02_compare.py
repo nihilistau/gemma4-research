@@ -16,7 +16,7 @@ BASE = {"companion": "stock-k8", "primer": "stock-k8", "code": "stock-k8", "gene
 
 def compare(btag, vtag, name):
     b = np.load(S / btag / f"{name}.npz"); v = np.load(S / vtag / f"{name}.npz")
-    n_docs = len([k for k in b.files if k.endswith("_lp")])
+    n_docs = len([k for k in b.files if k.endswith("_mask")])
     tot = dict(tok=0, nll_b=0.0, nll_v=0.0, agree=0, kl=0.0)
     for n in range(n_docs):
         m = b[f"{n}_mask"]

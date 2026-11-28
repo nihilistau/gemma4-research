@@ -1,0 +1,40 @@
+{
+ "tag": "x02-random-q384",
+ "env": [
+  "SP_G4_EXPERT_MASK=D:\\Files\\Projects\\Gemma4-Research\\results\\X02\\masks\\random-q384.txt"
+ ],
+ "sets": {
+  "companion": {
+   "docs": 16,
+   "model_tokens": 38594,
+   "nll_model": 2.195438135916281,
+   "ppl_model": 8.983936379850833,
+   "truncated": 4,
+   "secs": 1076
+  },
+  "primer": {
+   "docs": 83,
+   "model_tokens": 23535,
+   "nll_model": 0.9117193417790237,
+   "ppl_model": 2.4885976070122413,
+   "truncated": 0,
+   "secs": 1324
+  },
+  "code": {
+   "docs": 26,
+   "model_tokens": 52285,
+   "nll_model": 2.298809765358095,
+   "ppl_model": 9.96231789953534,
+   "truncated": 0,
+   "secs": 1509
+  },
+  "generic": {
+   "docs": 91,
+   "model_tokens": 59400,
+   "nll_model": 2.951980847011913,
+   "ppl_model": 19.143837207885575,
+   "truncated": 0,
+   "secs": 1453
+  }
+ }
+}

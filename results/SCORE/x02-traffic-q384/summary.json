@@ -1,0 +1,40 @@
+{
+ "tag": "x02-traffic-q384",
+ "env": [
+  "SP_G4_EXPERT_MASK=D:\\Files\\Projects\\Gemma4-Research\\results\\X02\\masks\\traffic-q384.txt"
+ ],
+ "sets": {
+  "companion": {
+   "docs": 16,
+   "model_tokens": 38594,
+   "nll_model": 2.1716791072206596,
+   "ppl_model": 8.773002492185178,
+   "truncated": 4,
+   "secs": 1098
+  },
+  "primer": {
+   "docs": 83,
+   "model_tokens": 23535,
+   "nll_model": 0.8256444642395857,
+   "ppl_model": 2.283351829854882,
+   "truncated": 0,
+   "secs": 1356
+  },
+  "code": {
+   "docs": 26,
+   "model_tokens": 52285,
+   "nll_model": 2.304561854439369,
+   "ppl_model": 10.0197871652626,
+   "truncated": 0,
+   "secs": 1554
+  },
+  "generic": {
+   "docs": 91,
+   "model_tokens": 59400,
+   "nll_model": 2.9418130163311558,
+   "ppl_model": 18.95017215779356,
+   "truncated": 0,
+   "secs": 1490
+  }
+ }
+}

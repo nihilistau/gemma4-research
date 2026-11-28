@@ -1,0 +1,40 @@
+{
+ "tag": "x02-traffic-g192",
+ "env": [
+  "SP_G4_EXPERT_MASK=D:\\Files\\Projects\\Gemma4-Research\\results\\X02\\masks\\traffic-g192.txt"
+ ],
+ "sets": {
+  "companion": {
+   "docs": 16,
+   "model_tokens": 38594,
+   "nll_model": 2.1468857589728993,
+   "ppl_model": 8.558164665876232,
+   "truncated": 4,
+   "secs": 1107
+  },
+  "primer": {
+   "docs": 83,
+   "model_tokens": 23535,
+   "nll_model": 0.8029835295658665,
+   "ppl_model": 2.23219081078008,
+   "truncated": 0,
+   "secs": 1389
+  },
+  "code": {
+   "docs": 26,
+   "model_tokens": 52285,
+   "nll_model": 2.3035022488034365,
+   "ppl_model": 10.00917576525391,
+   "truncated": 0,
+   "secs": 1599
+  },
+  "generic": {
+   "docs": 91,
+   "model_tokens": 59400,
+   "nll_model": 2.9328467891794263,
+   "ppl_model": 18.781020070901562,
+   "truncated": 0,
+   "secs": 1523
+  }
+ }
+}

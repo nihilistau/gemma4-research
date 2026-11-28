@@ -1,0 +1,40 @@
+{
+ "tag": "x02-reap50-amd",
+ "env": [
+  "SP_G4_EXPERT_MASK=D:\\Files\\Projects\\Gemma4-Research\\results\\X02\\masks\\reap50-amd.txt"
+ ],
+ "sets": {
+  "companion": {
+   "docs": 16,
+   "model_tokens": 38594,
+   "nll_model": 2.5137134141648207,
+   "ppl_model": 12.350708306282682,
+   "truncated": 4,
+   "secs": 954
+  },
+  "primer": {
+   "docs": 83,
+   "model_tokens": 23535,
+   "nll_model": 1.5170558493773547,
+   "ppl_model": 4.558783672130463,
+   "truncated": 0,
+   "secs": 1114
+  },
+  "code": {
+   "docs": 26,
+   "model_tokens": 52285,
+   "nll_model": 2.7577706809594273,
+   "ppl_model": 15.76465928990902,
+   "truncated": 0,
+   "secs": 1243
+  },
+  "generic": {
+   "docs": 91,
+   "model_tokens": 59400,
+   "nll_model": 3.5956310264028684,
+   "ppl_model": 36.43868650783808,
+   "truncated": 0,
+   "secs": 1230
+  }
+ }
+}

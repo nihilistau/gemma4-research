@@ -1,0 +1,16 @@
+{"id": "shannon:2026-08-03:0#0", "tokens": 6136, "truncated": true, "model_tokens": 5267, "nll_all": 2.71653413772583, "nll_model": 2.4069743156433105, "top1_model": 0.5433833301689767, "ms": 145217}
+{"id": "shannon:2026-08-03:0#1", "tokens": 6136, "truncated": true, "model_tokens": 4824, "nll_all": 2.353757381439209, "nll_model": 1.7527626752853394, "top1_model": 0.5999170812603648, "ms": 147281}
+{"id": "shannon:2026-08-08:0", "tokens": 63, "truncated": false, "model_tokens": 31, "nll_all": 4.735374927520752, "nll_model": 3.0228302478790283, "top1_model": 0.5806451612903226, "ms": 1666}
+{"id": "shannon:2026-08-23:0#0", "tokens": 6136, "truncated": true, "model_tokens": 5177, "nll_all": 2.3300845623016357, "nll_model": 1.9407399892807007, "top1_model": 0.5653853583156269, "ms": 154783}
+{"id": "shannon:2026-08-23:0#1", "tokens": 390, "truncated": false, "model_tokens": 381, "nll_all": 3.072967290878296, "nll_model": 2.970344305038452, "top1_model": 0.5301837270341208, "ms": 9681}
+{"id": "shannon:2026-08-28:0#0", "tokens": 6136, "truncated": true, "model_tokens": 5069, "nll_all": 2.4547252655029297, "nll_model": 2.1361823081970215, "top1_model": 0.5434997040836457, "ms": 145134}
+{"id": "shannon:2026-08-28:0#1", "tokens": 162, "truncated": false, "model_tokens": 143, "nll_all": 3.9255731105804443, "nll_model": 3.5950775146484375, "top1_model": 0.3986013986013986, "ms": 3902}
+{"id": "shannon:2026-09-02:0", "tokens": 4118, "truncated": false, "model_tokens": 3389, "nll_all": 2.292449712753296, "nll_model": 1.9121092557907104, "top1_model": 0.5680141634700502, "ms": 97812}
+{"id": "shannon:2026-09-02:1", "tokens": 2360, "truncated": false, "model_tokens": 2351, "nll_all": 1.8769053220748901, "nll_model": 1.8561360836029053, "top1_model": 0.5248830284985113, "ms": 58804}
+{"id": "shannon:2026-09-09:0", "tokens": 1877, "truncated": false, "model_tokens": 1495, "nll_all": 2.6779377460479736, "nll_model": 2.298312187194824, "top1_model": 0.5377926421404682, "ms": 43530}
+{"id": "shannon:2026-09-14:0", "tokens": 1113, "truncated": false, "model_tokens": 1104, "nll_all": 2.5339560508728027, "nll_model": 2.4947071075439453, "top1_model": 0.5516304347826086, "ms": 29039}
+{"id": "shannon:2026-09-19:0", "tokens": 1536, "truncated": false, "model_tokens": 1527, "nll_all": 2.318674325942993, "nll_model": 2.287978410720825, "top1_model": 0.5998690242305174, "ms": 41411}
+{"id": "shannon:2026-09-29:0", "tokens": 1801, "truncated": false, "model_tokens": 1792, "nll_all": 2.5596494674682617, "nll_model": 2.5343432426452637, "top1_model": 0.5284598214285714, "ms": 48690}
+{"id": "shannon:2026-10-23:0", "tokens": 2619, "truncated": false, "model_tokens": 2610, "nll_all": 2.3176257610321045, "nll_model": 2.299992561340332, "top1_model": 0.5544061302681992, "ms": 68265}
+{"id": "shannon:2026-11-05:0", "tokens": 26, "truncated": false, "model_tokens": 17, "nll_all": 5.501407623291016, "nll_model": 4.198160171508789, "top1_model": 0.47058823529411764, "ms": 812}
+{"id": "shannon:2026-11-22:0", "tokens": 4170, "truncated": false, "model_tokens": 3417, "nll_all": 2.7127022743225098, "nll_model": 2.3603010177612305, "top1_model": 0.52414398595259, "ms": 96919}

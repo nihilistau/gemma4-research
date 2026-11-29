@@ -1,0 +1,40 @@
+{
+ "tag": "x02-traffic-g768",
+ "env": [
+  "SP_G4_EXPERT_MASK=D:\\Files\\Projects\\Gemma4-Research\\results\\X02\\masks\\traffic-g768.txt"
+ ],
+ "sets": {
+  "companion": {
+   "docs": 16,
+   "model_tokens": 38594,
+   "nll_model": 2.1746186414314512,
+   "ppl_model": 8.79882897345802,
+   "truncated": 4,
+   "secs": 1053
+  },
+  "primer": {
+   "docs": 83,
+   "model_tokens": 23535,
+   "nll_model": 0.8595107114730972,
+   "ppl_model": 2.362004709119197,
+   "truncated": 0,
+   "secs": 1305
+  },
+  "code": {
+   "docs": 26,
+   "model_tokens": 52285,
+   "nll_model": 2.2885545226781376,
+   "ppl_model": 9.860673994101889,
+   "truncated": 0,
+   "secs": 1481
+  },
+  "generic": {
+   "docs": 91,
+   "model_tokens": 59400,
+   "nll_model": 2.9603413347363072,
+   "ppl_model": 19.304559947928684,
+   "truncated": 0,
+   "secs": 1425
+  }
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "tag": "x02-g1152-code59",
+ "env": [
+  "SP_G4_EXPERT_MASK=D:\\Files\\Projects\\Gemma4-Research\\results\\X02\\masks\\g1152-code59.txt"
+ ],
+ "sets": {
+  "companion": {
+   "docs": 16,
+   "model_tokens": 38594,
+   "nll_model": 2.1915915885842416,
+   "ppl_model": 8.949445621032744,
+   "truncated": 4,
+   "secs": 1006
+  },
+  "primer": {
+   "docs": 83,
+   "model_tokens": 23535,
+   "nll_model": 0.9398585000070453,
+   "ppl_model": 2.5596192066036965,
+   "truncated": 0,
+   "secs": 1227
+  }
+ }
+}

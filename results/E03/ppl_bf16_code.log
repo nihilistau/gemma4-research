@@ -1,0 +1,15 @@
+0.02.813.359 W load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.02.813.505 W load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.02.857.665 W load: '</s>' is a normal token here, removing it from EOG list
+0.30.645.093 I cmn          init: llama threadpool init, n_threads = 32
+0.30.730.506 I 
+0.30.730.715 I system_info: n_threads = 32 (n_threads_batch = 32) / 64 | CUDA : ARCHS = 800 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.30.730.978 I perplexity: saving all logits to /workspace/e03/base_code.bin
+0.30.730.985 I perplexity: tokenizing the input ..
+0.30.939.567 W check_double_bos_eos: Added a BOS token to the prompt as specified by the model but the prompt also starts with a BOS token. So now the final prompt starts with 2 BOS tokens. Are you sure this is what you want?
+0.30.939.718 I perplexity: tokenization took 208.726 ms
+0.30.939.780 I perplexity: calculating perplexity over 8 chunks, n_ctx=2048, batch_size=2048, n_seq=1
+0.34.003.961 I perplexity: 2.37 seconds per pass - ETA 0.30 minutes
+[1]16.3080,[2]65.0232,[3]108.3174,[4]99.6721,[5]94.8092,[6]53.0290,[7]50.7430,[8]41.0057,
+0.50.052.891 I Final estimate: PPL = 41.0057 +/- 2.25937
+

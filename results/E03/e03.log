@@ -1,0 +1,45 @@
+09:44:11 deps
+09:53:40 build llama.cpp b11963 (CUDA sm_80)
+parse_special patches: 2
+09:53:51 BUILD FAILED
+10:22:55 deps
+10:22:56 build llama.cpp b11963 (CUDA sm_80)
+parse_special patches: 2
+10:34:44 convert /workspace/hf/hub/models--google--gemma-4-26B-A4B-it-qat-q4_0-unquantized/snapshots/f1e06dc520982d9b9edd76859fdb7ab209449949 -> bf16 gguf
+10:44:43 imatrix (ctx 2048, 160 chunks)
+11:13:57 quantize q4km
+size q4km 16.80 GB
+11:24:43 quantize exp-iq2xxs
+size exp-iq2xxs 9.87 GB
+11:51:45 quantize exp-iq1m
+size exp-iq1m 9.28 GB
+12:08:00 quantize exp-iq1s
+12:08:01 skipped iq1s (killed 116811)
+resume
+12:46:34 deps
+size q4km 16.80 GB
+size exp-iq2xxs 9.87 GB
+size exp-iq1m 9.28 GB
+12:46:36 quantize exp-q2k
+size exp-q2k 10.94 GB
+13:01:39 base bf16 companion
+13:02:31 KL q4km companion
+13:03:04 KL exp-q2k companion
+13:03:29 KL exp-iq2xxs companion
+13:03:52 KL exp-iq1m companion
+13:04:19 base bf16 primer
+13:05:12 KL q4km primer
+13:05:44 KL exp-q2k primer
+13:06:09 KL exp-iq2xxs primer
+13:06:34 KL exp-iq1m primer
+13:07:02 base bf16 code
+13:07:53 KL q4km code
+13:08:25 KL exp-q2k code
+13:08:51 KL exp-iq2xxs code
+13:09:15 KL exp-iq1m code
+13:09:43 base bf16 generic_chat
+13:10:35 KL q4km generic_chat
+13:11:04 KL exp-q2k generic_chat
+13:11:35 KL exp-iq2xxs generic_chat
+13:11:58 KL exp-iq1m generic_chat
+13:12:32 E03 DONE

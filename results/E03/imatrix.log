@@ -1,0 +1,169 @@
+0.03.300.539 W load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.03.300.687 W load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.03.346.460 W load: '</s>' is a normal token here, removing it from EOG list
+0.49.087.522 I cmn          init: llama threadpool init, n_threads = 32
+0.49.089.751 I 
+0.49.092.701 I system_info: n_threads = 32 (n_threads_batch = 32) / 64 | CUDA : ARCHS = 800 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.49.092.715 I compute_imatrix: tokenizing the input ..
+0.56.778.812 W check_double_bos_eos: Added a BOS token to the prompt as specified by the model but the prompt also starts with a BOS token. So now the final prompt starts with 2 BOS tokens. Are you sure this is what you want?
+0.56.785.767 I compute_imatrix: tokenization took 7693.04 ms
+0.56.788.976 I compute_imatrix: computing over 160 chunks, n_ctx=2048, batch_size=2048, n_seq=1
+1.10.602.659 I compute_imatrix: 13.81 seconds per pass - ETA 36.83 minutes
+[1]4.8463,[2]20.6108,[3]20.4809,[4]21.6211,[5]21.7328,[6]25.5864,[7]20.7757,[8]24.7600,[9]21.8879,2.38.388.630 W 
+save_imatrix: saving imatrix using GGUF format with a different suffix than .gguf
+2.38.388.637 W save_imatrix: if you want the previous imatrix format, use --output-format dat
+2.38.388.670 I 
+2.38.388.675 W save_imatrix: entry '              blk.9.ffn_down_exps.weight' has partial data (99.22%)
+2.38.388.679 W save_imatrix: entry '           blk.3.ffn_gate_up_exps.weight' has partial data (99.22%)
+2.38.388.682 W save_imatrix: entry '           blk.9.ffn_gate_up_exps.weight' has partial data (99.22%)
+2.38.388.684 W save_imatrix: entry '             blk.11.ffn_down_exps.weight' has partial data (99.22%)
+2.38.388.707 W save_imatrix: entry '           blk.1.ffn_gate_up_exps.weight' has partial data (98.44%)
+2.38.388.713 W save_imatrix: entry '           blk.2.ffn_gate_up_exps.weight' has partial data (98.44%)
+2.38.388.719 W save_imatrix: entry '          blk.11.ffn_gate_up_exps.weight' has partial data (99.22%)
+2.38.388.732 W save_imatrix: entry '              blk.0.ffn_down_exps.weight' has partial data (98.44%)
+2.38.388.746 W save_imatrix: entry '              blk.3.ffn_down_exps.weight' has partial data (99.22%)
+2.38.388.748 W save_imatrix: entry '           blk.0.ffn_gate_up_exps.weight' has partial data (98.44%)
+2.38.388.774 W save_imatrix: entry '          blk.13.ffn_gate_up_exps.weight' has partial data (99.22%)
+2.38.388.776 W save_imatrix: entry '             blk.13.ffn_down_exps.weight' has partial data (99.22%)
+2.38.388.780 W save_imatrix: entry '          blk.14.ffn_gate_up_exps.weight' has partial data (97.66%)
+2.38.388.784 W save_imatrix: entry '             blk.14.ffn_down_exps.weight' has partial data (97.66%)
+2.38.388.794 W save_imatrix: entry '          blk.16.ffn_gate_up_exps.weight' has partial data (98.44%)
+2.38.388.801 W save_imatrix: entry '              blk.1.ffn_down_exps.weight' has partial data (98.44%)
+2.38.388.803 W save_imatrix: entry '             blk.16.ffn_down_exps.weight' has partial data (98.44%)
+2.38.388.817 W save_imatrix: entry '              blk.2.ffn_down_exps.weight' has partial data (98.44%)
+
+[10]20.5375,[11]18.5185,[12]17.6255,[13]18.9997,[14]17.5730,[15]17.7729,[16]18.4601,[17]20.9003,[18]20.9871,[19]21.2458,4.25.342.808 W 
+save_imatrix: saving imatrix using GGUF format with a different suffix than .gguf
+4.25.342.899 W save_imatrix: if you want the previous imatrix format, use --output-format dat
+4.25.342.948 I 
+4.25.342.978 W save_imatrix: entry '              blk.9.ffn_down_exps.weight' has partial data (99.22%)
+4.25.343.006 W save_imatrix: entry '           blk.3.ffn_gate_up_exps.weight' has partial data (99.22%)
+4.25.343.033 W save_imatrix: entry '           blk.9.ffn_gate_up_exps.weight' has partial data (99.22%)
+4.25.343.060 W save_imatrix: entry '             blk.11.ffn_down_exps.weight' has partial data (99.22%)
+4.25.343.141 W save_imatrix: entry '           blk.2.ffn_gate_up_exps.weight' has partial data (99.22%)
+4.25.343.173 W save_imatrix: entry '          blk.11.ffn_gate_up_exps.weight' has partial data (99.22%)
+4.25.343.209 W save_imatrix: entry '              blk.0.ffn_down_exps.weight' has partial data (98.44%)
+4.25.343.255 W save_imatrix: entry '              blk.3.ffn_down_exps.weight' has partial data (99.22%)
+4.25.343.289 W save_imatrix: entry '           blk.0.ffn_gate_up_exps.weight' has partial data (98.44%)
+4.25.343.335 W save_imatrix: entry '          blk.13.ffn_gate_up_exps.weight' has partial data (99.22%)
+4.25.343.362 W save_imatrix: entry '             blk.13.ffn_down_exps.weight' has partial data (99.22%)
+4.25.343.390 W save_imatrix: entry '          blk.14.ffn_gate_up_exps.weight' has partial data (99.22%)
+4.25.343.417 W save_imatrix: entry '             blk.14.ffn_down_exps.weight' has partial data (99.22%)
+4.25.343.453 W save_imatrix: entry '          blk.16.ffn_gate_up_exps.weight' has partial data (98.44%)
+4.25.343.486 W save_imatrix: entry '             blk.16.ffn_down_exps.weight' has partial data (98.44%)
+4.25.343.524 W save_imatrix: entry '              blk.2.ffn_down_exps.weight' has partial data (99.22%)
+
+[20]21.7261,[21]23.8695,[22]22.8407,[23]23.6873,[24]22.6432,[25]23.0645,[26]24.4108,[27]25.8721,[28]26.7467,[29]28.7170,6.12.666.174 W 
+save_imatrix: saving imatrix using GGUF format with a different suffix than .gguf
+6.12.666.181 W save_imatrix: if you want the previous imatrix format, use --output-format dat
+6.12.666.228 I 
+6.12.666.234 W save_imatrix: entry '           blk.3.ffn_gate_up_exps.weight' has partial data (99.22%)
+6.12.666.283 W save_imatrix: entry '              blk.0.ffn_down_exps.weight' has partial data (98.44%)
+6.12.666.298 W save_imatrix: entry '              blk.3.ffn_down_exps.weight' has partial data (99.22%)
+6.12.666.302 W save_imatrix: entry '           blk.0.ffn_gate_up_exps.weight' has partial data (98.44%)
+6.12.666.326 W save_imatrix: entry '          blk.13.ffn_gate_up_exps.weight' has partial data (99.22%)
+6.12.666.329 W save_imatrix: entry '             blk.13.ffn_down_exps.weight' has partial data (99.22%)
+6.12.666.344 W save_imatrix: entry '          blk.16.ffn_gate_up_exps.weight' has partial data (99.22%)
+6.12.666.351 W save_imatrix: entry '             blk.16.ffn_down_exps.weight' has partial data (99.22%)
+
+[30]27.4681,[31]28.7167,[32]27.8468,[33]28.3099,[34]27.2047,[35]27.6660,[36]30.6298,[37]30.3589,[38]31.2962,[39]30.1278,8.00.404.788 W 
+save_imatrix: saving imatrix using GGUF format with a different suffix than .gguf
+8.00.404.796 W save_imatrix: if you want the previous imatrix format, use --output-format dat
+8.00.404.875 I 
+8.00.404.882 W save_imatrix: entry '              blk.0.ffn_down_exps.weight' has partial data (98.44%)
+8.00.404.894 W save_imatrix: entry '           blk.0.ffn_gate_up_exps.weight' has partial data (98.44%)
+
+[40]30.9107,[41]32.2094,[42]33.7254,[43]33.5394,[44]34.1149,[45]32.6256,[46]33.3640,[47]33.0964,[48]33.5663,[49]32.9978,9.48.287.290 W 
+save_imatrix: saving imatrix using GGUF format with a different suffix than .gguf
+9.48.287.296 W save_imatrix: if you want the previous imatrix format, use --output-format dat
+9.48.287.361 I 
+9.48.287.366 W save_imatrix: entry '              blk.0.ffn_down_exps.weight' has partial data (99.22%)
+9.48.287.376 W save_imatrix: entry '           blk.0.ffn_gate_up_exps.weight' has partial data (99.22%)
+
+[50]34.4911,[51]34.6544,[52]34.9083,[53]33.2957,[54]33.7285,[55]34.8018,[56]34.9015,[57]33.8018,[58]32.7879,[59]32.8811,11.35.097.435 W 
+save_imatrix: saving imatrix using GGUF format with a different suffix than .gguf
+11.35.097.444 W save_imatrix: if you want the previous imatrix format, use --output-format dat
+11.35.097.526 I 
+11.35.097.531 W save_imatrix: entry '              blk.0.ffn_down_exps.weight' has partial data (99.22%)
+11.35.097.541 W save_imatrix: entry '           blk.0.ffn_gate_up_exps.weight' has partial data (99.22%)
+
+[60]32.0126,[61]31.7894,[62]31.2335,[63]31.8258,[64]31.1467,[65]31.9998,[66]30.8381,[67]30.4107,[68]29.7451,[69]30.7568,13.22.743.280 W 
+save_imatrix: saving imatrix using GGUF format with a different suffix than .gguf
+13.22.743.361 W save_imatrix: if you want the previous imatrix format, use --output-format dat
+13.22.743.451 I 
+13.22.743.482 W save_imatrix: entry '              blk.0.ffn_down_exps.weight' has partial data (99.22%)
+13.22.743.518 W save_imatrix: entry '           blk.0.ffn_gate_up_exps.weight' has partial data (99.22%)
+
+[70]30.1067,[71]30.5378,[72]29.4214,[73]29.2603,[74]30.3059,[75]30.5471,[76]31.0728,[77]31.0232,[78]31.6378,[79]31.8107,15.08.476.132 W 
+save_imatrix: saving imatrix using GGUF format with a different suffix than .gguf
+15.08.476.138 W save_imatrix: if you want the previous imatrix format, use --output-format dat
+15.08.476.223 I 
+15.08.476.229 W save_imatrix: entry '              blk.0.ffn_down_exps.weight' has partial data (99.22%)
+15.08.476.241 W save_imatrix: entry '           blk.0.ffn_gate_up_exps.weight' has partial data (99.22%)
+
+[80]32.6306,[81]32.0073,[82]32.6581,[83]31.9573,[84]32.1519,[85]32.5585,[86]31.8346,[87]30.9843,[88]31.4306,[89]31.7226,16.55.661.515 W 
+save_imatrix: saving imatrix using GGUF format with a different suffix than .gguf
+16.55.661.524 W save_imatrix: if you want the previous imatrix format, use --output-format dat
+16.55.661.606 I 
+16.55.661.611 W save_imatrix: entry '              blk.0.ffn_down_exps.weight' has partial data (99.22%)
+16.55.661.623 W save_imatrix: entry '           blk.0.ffn_gate_up_exps.weight' has partial data (99.22%)
+
+[90]30.9417,[91]30.8210,[92]31.0107,[93]30.8805,[94]30.9236,[95]30.9618,[96]30.0966,[97]29.6401,[98]30.1600,[99]29.6752,18.43.113.457 W 
+save_imatrix: saving imatrix using GGUF format with a different suffix than .gguf
+18.43.113.465 W save_imatrix: if you want the previous imatrix format, use --output-format dat
+18.43.113.532 I 
+18.43.113.537 W save_imatrix: entry '              blk.0.ffn_down_exps.weight' has partial data (99.22%)
+18.43.113.548 W save_imatrix: entry '           blk.0.ffn_gate_up_exps.weight' has partial data (99.22%)
+
+[100]29.8569,[101]29.2164,[102]29.4236,[103]28.9547,[104]29.0534,[105]28.5711,[106]28.6632,[107]28.6922,[108]28.7310,[109]28.5446,20.29.003.270 W 
+save_imatrix: saving imatrix using GGUF format with a different suffix than .gguf
+20.29.003.276 W save_imatrix: if you want the previous imatrix format, use --output-format dat
+20.29.003.343 I 
+20.29.003.348 W save_imatrix: entry '              blk.0.ffn_down_exps.weight' has partial data (99.22%)
+20.29.003.359 W save_imatrix: entry '           blk.0.ffn_gate_up_exps.weight' has partial data (99.22%)
+
+[110]28.4187,[111]28.5920,[112]28.6167,[113]28.4486,[114]28.1298,[115]27.6109,[116]27.6382,[117]27.2448,[118]27.2516,[119]27.4652,22.14.070.475 W 
+save_imatrix: saving imatrix using GGUF format with a different suffix than .gguf
+22.14.070.482 W save_imatrix: if you want the previous imatrix format, use --output-format dat
+22.14.070.566 I 
+22.14.070.573 W save_imatrix: entry '              blk.0.ffn_down_exps.weight' has partial data (99.22%)
+22.14.070.585 W save_imatrix: entry '           blk.0.ffn_gate_up_exps.weight' has partial data (99.22%)
+
+[120]27.0974,[121]27.0739,[122]27.1553,[123]26.7314,[124]26.4017,[125]26.3208,[126]26.3881,[127]26.5478,[128]26.5216,[129]26.3381,23.56.424.899 W 
+save_imatrix: saving imatrix using GGUF format with a different suffix than .gguf
+23.56.424.906 W save_imatrix: if you want the previous imatrix format, use --output-format dat
+23.56.424.986 I 
+23.56.424.992 W save_imatrix: entry '              blk.0.ffn_down_exps.weight' has partial data (99.22%)
+23.56.425.003 W save_imatrix: entry '           blk.0.ffn_gate_up_exps.weight' has partial data (99.22%)
+
+[130]26.4756,[131]26.2098,[132]26.0987,[133]25.8105,[134]25.8568,[135]25.4359,[136]25.4239,[137]25.8193,[138]25.6948,[139]25.8552,25.38.910.414 W 
+save_imatrix: saving imatrix using GGUF format with a different suffix than .gguf
+25.38.910.421 W save_imatrix: if you want the previous imatrix format, use --output-format dat
+25.38.910.497 I 
+25.38.910.503 W save_imatrix: entry '              blk.0.ffn_down_exps.weight' has partial data (99.22%)
+25.38.910.516 W save_imatrix: entry '           blk.0.ffn_gate_up_exps.weight' has partial data (99.22%)
+
+[140]26.0619,[141]26.0055,[142]25.9073,[143]25.7733,[144]25.7558,[145]25.6647,[146]25.6747,[147]25.7124,[148]25.5394,[149]25.4596,27.20.363.333 W 
+save_imatrix: saving imatrix using GGUF format with a different suffix than .gguf
+27.20.363.339 W save_imatrix: if you want the previous imatrix format, use --output-format dat
+27.20.363.454 I 
+27.20.363.459 W save_imatrix: entry '              blk.0.ffn_down_exps.weight' has partial data (99.22%)
+27.20.363.475 W save_imatrix: entry '           blk.0.ffn_gate_up_exps.weight' has partial data (99.22%)
+
+[150]25.2808,[151]25.0876,[152]25.0699,[153]24.9030,[154]24.6949,[155]24.5659,[156]24.4082,[157]24.2518,[158]24.0828,[159]23.9097,29.01.721.438 W 
+save_imatrix: saving imatrix using GGUF format with a different suffix than .gguf
+29.01.721.447 W save_imatrix: if you want the previous imatrix format, use --output-format dat
+29.01.721.531 I 
+29.01.721.538 W save_imatrix: entry '              blk.0.ffn_down_exps.weight' has partial data (99.22%)
+29.01.721.550 W save_imatrix: entry '           blk.0.ffn_gate_up_exps.weight' has partial data (99.22%)
+
+[160]23.7561,
+Final estimate: PPL = 23.7561 +/- 0.26849
+29.10.459.324 W 
+save_imatrix: saving imatrix using GGUF format with a different suffix than .gguf
+29.10.459.360 W save_imatrix: if you want the previous imatrix format, use --output-format dat
+29.10.459.457 I 
+29.10.459.483 W save_imatrix: entry '              blk.0.ffn_down_exps.weight' has partial data (99.22%)
+29.10.459.517 W save_imatrix: entry '           blk.0.ffn_gate_up_exps.weight' has partial data (99.22%)
+
+

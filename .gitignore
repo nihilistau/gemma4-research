@@ -27,3 +27,5 @@ results/SCORE/stock-k8-genchat/*.npz
 
 # R03: tokenised sets include companion chats
 data/tok/
+
+results/A02/gens.json

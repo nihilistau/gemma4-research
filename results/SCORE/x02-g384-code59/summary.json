@@ -1,0 +1,32 @@
+{
+ "tag": "x02-g384-code59",
+ "env": [
+  "SP_G4_EXPERT_MASK=D:\\Files\\Projects\\Gemma4-Research\\results\\X02\\masks\\g384-code59.txt"
+ ],
+ "sets": {
+  "companion": {
+   "docs": 16,
+   "model_tokens": 38594,
+   "nll_model": 2.1587379497710044,
+   "ppl_model": 8.660201149859146,
+   "truncated": 4,
+   "secs": 1086
+  },
+  "primer": {
+   "docs": 83,
+   "model_tokens": 23535,
+   "nll_model": 0.8113727987410917,
+   "ppl_model": 2.2509960310774324,
+   "truncated": 0,
+   "secs": 1362
+  },
+  "code": {
+   "docs": 26,
+   "model_tokens": 52285,
+   "nll_model": 2.334457895905563,
+   "ppl_model": 10.323861804368837,
+   "truncated": 0,
+   "secs": 1562
+  }
+ }
+}

@@ -69,17 +69,50 @@ class RouterSwap:
     def __init__(self, routers):
         self.params = [p for _, (_, r) in routers.items() for p in (r.proj.weight, r.scale, r.per_expert_scale)]
         self.orig = [p.detach().clone() for p in self.params]
+        self.loras = []
 
     @contextlib.contextmanager
     def teacher(self):
         cur = [p.data for p in self.params]
         for p, o in zip(self.params, self.orig):
             p.data = o
+        for l in self.loras:
+            l.enabled = False
         try:
             yield
         finally:
             for p, c in zip(self.params, cur):
                 p.data = c
+            for l in self.loras:
+                l.enabled = True
+
+
+class LoRALinear(torch.nn.Module):
+    """y = base(x) + scale * (x A^T) B^T, A/B in fp32; B starts at zero so the wrapped model starts unchanged."""
+    def __init__(self, base, r, alpha, device):
+        super().__init__()
+        self.base, self.scale, self.enabled = base, alpha / r, True
+        self.A = torch.nn.Parameter(torch.randn(r, base.in_features, device=device) / math.sqrt(base.in_features))
+        self.B = torch.nn.Parameter(torch.zeros(base.out_features, r, device=device))
+
+    def forward(self, x):
+        y = self.base(x)
+        if self.enabled:
+            y = y + ((x.float() @ self.A.t()) @ self.B.t() * self.scale).to(y.dtype)
+        return y
+
+
+def add_shared_mlp_lora(model, r, alpha, device):
+    """Wrap gate/up/down of every decoder layer's shared (always-on) MLP."""
+    wrapped = {}
+    for name, mod in list(model.named_modules()):
+        mm = re.search(r"language_model\.layers\.(\d+)\.mlp$", name)
+        if mm and hasattr(mod, "gate_proj"):
+            for proj in ("gate_proj", "up_proj", "down_proj"):
+                w = LoRALinear(getattr(mod, proj), r, alpha, device)
+                setattr(mod, proj, w)
+                wrapped[f"{name}.{proj}"] = w
+    return wrapped
 
 
 def read_pairs(path):
@@ -175,6 +208,11 @@ def main():
     ap.add_argument("--warmup", type=int, default=20)
     ap.add_argument("--eval-every", type=int, default=0, help="optimizer steps between mid-run evals (0 = only before/after)")
     ap.add_argument("--max-eval-docs", type=int, default=0)
+    ap.add_argument("--lora-rank", type=int, default=0, help="LoRA rank on the shared MLP (0 = routers only)")
+    ap.add_argument("--lora-alpha", type=float, default=0, help="default = rank")
+    ap.add_argument("--lora-lr", type=float, default=2e-4)
+    ap.add_argument("--router-lr", type=float, default=0, help="default = --lr")
+    ap.add_argument("--freeze-routers", action="store_true")
     ap.add_argument("--tiny", action="store_true")
     ap.add_argument("--seed", type=int, default=29)
     a = ap.parse_args()
@@ -197,10 +235,20 @@ def main():
     log(f"model {a.model} | {len(routers)} routers | {n_exp} experts | mask {a.mask}: {len(pairs)} pairs")
     masker = Masker(routers, pairs, n_exp, device)
     swap = RouterSwap(routers)
-    train_params = swap.params
-    for p in train_params:
-        p.requires_grad_(True)
-    log(f"trainable params: {sum(p.numel() for p in train_params):,}")
+    groups = []
+    if not a.freeze_routers:
+        for p in swap.params:
+            p.requires_grad_(True)
+        groups.append({"params": swap.params, "lr": a.router_lr or a.lr, "name": "routers"})
+    loras = {}
+    if a.lora_rank:
+        loras = add_shared_mlp_lora(model, a.lora_rank, a.lora_alpha or a.lora_rank, device)
+        swap.loras = list(loras.values())
+        lp = [p for l in loras.values() for p in (l.A, l.B)]
+        groups.append({"params": lp, "lr": a.lora_lr, "name": "lora"})
+    train_params = [p for g in groups for p in g["params"]]
+    for g in groups:
+        log(f"trainable {g['name']}: {sum(p.numel() for p in g['params']):,} params, lr {g['lr']}")
     if not a.tiny:
         model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
 
@@ -216,7 +264,7 @@ def main():
     metrics = {"args": vars(a), "mask_pairs": len(pairs)}
     metrics["before"] = evaluate(model, masker, swap, ev, device, "before", log)
 
-    opt = torch.optim.AdamW(train_params, lr=a.lr, betas=(0.9, 0.98), weight_decay=0.0)
+    opt = torch.optim.AdamW(groups, betas=(0.9, 0.98), weight_decay=0.0)
     sched = torch.optim.lr_scheduler.LambdaLR(
         opt, lambda s: min(1.0, (s + 1) / a.warmup) * 0.5 * (1 + math.cos(math.pi * min(s, n_steps) / n_steps)))
     model.train()
@@ -242,7 +290,7 @@ def main():
             opt.step(); sched.step(); opt.zero_grad(set_to_none=True); step += 1
             if step % 10 == 0 or step == n_steps:
                 el = time.time() - t0
-                log(f"step {step}/{n_steps} kl {run / a.accum / (10 if step % 10 == 0 else 1):.4f} lr {sched.get_last_lr()[0]:.2e} "
+                log(f"step {step}/{n_steps} kl {run / a.accum / (10 if step % 10 == 0 else step % 10):.4f} lr x{sched.get_last_lr()[0] / sched.base_lrs[0]:.3f} "
                     f"{micro * a.seq / el:.0f} tok/s eta {el / step * (n_steps - step) / 60:.1f} min")
                 run = 0.0
             if a.eval_every and step % a.eval_every == 0 and step < n_steps:
@@ -257,6 +305,12 @@ def main():
         sd[f"{name}.scale"] = r.scale.detach().to(torch.float32).cpu().contiguous()
         sd[f"{name}.per_expert_scale"] = r.per_expert_scale.detach().to(torch.float32).cpu().contiguous()
     save_file(sd, str(out / "router.safetensors"), metadata={"mask": a.mask, "base": a.model})
+    if loras:
+        ld = {}
+        for name, l in loras.items():
+            ld[f"{name}.lora_A"] = l.A.detach().cpu().contiguous()
+            ld[f"{name}.lora_B"] = l.B.detach().cpu().contiguous()
+        save_file(ld, str(out / "lora.safetensors"), metadata={"rank": str(a.lora_rank), "alpha": str(a.lora_alpha or a.lora_rank)})
     metrics["train_secs"] = round(time.time() - t0)
     (out / "metrics.json").write_text(json.dumps(metrics, indent=1))
     log(f"saved {out / 'router.safetensors'} ({len(sd)} tensors)")

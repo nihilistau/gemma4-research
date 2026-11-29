@@ -22,3 +22,21 @@ Next options: give the healing capacity (LoRA on the always-on shared MLP, plus 
 into survivors instead of dropping them, or accept the ~12-15% unhealed knee from X02.
 
 Logs: results/R03/pod/. Pod stopped (not terminated) with the checkpoint on its volume.
+## R03b — LoRA r64 on the shared MLP + routers (2026-11-29, stopped at step 140/549)
+
+LoRA rank 64 on gate/up/down of every layer's always-on shared MLP (28.4M params, lr 2e-4) plus routers at 2e-5,
+same KL distillation, traffic-g1152 mask, full eval sets.
+
+| eval | companion | primer | code | generic |
+|---|---|---|---|---|
+| before (KL) | 0.208 | 0.218 | 0.189 | 0.330 |
+| step 100 (KL) | 0.212 | 0.215 | 0.217 | 0.369 |
+| step 100 (dNLL vs teacher) | -0.024 (was +0.032) | +0.128 (was +0.140) | -0.054 (was +0.011) | +0.096 (was +0.107) |
+
+Training KL hovered 0.32-0.40 from step 20 on. KL vs the teacher didn't fall (code and generic got worse), while
+dNLL improved: the adapter moved the model toward the calib text itself rather than back toward the unmasked model.
+Stopped per the step-100 rule; pod stopped. Log: results/R03/pod/r03b_lora64_g1152_stopped.log.
+
+Read: with ~30% of routed experts gone, neither re-routing nor a rank-64 adapter on the shared MLP recovers the
+teacher in ~800k tokens. Healing would need adapters on the surviving experts themselves, far more tokens, or merging
+instead of dropping. For VRAM, the low-bit tiering line (E03/X10) is the better next bet than deeper pruning.

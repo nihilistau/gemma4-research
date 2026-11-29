@@ -1,0 +1,75 @@
+{
+ "args": {
+  "model": "google/gemma-4-26B-A4B-it-qat-q4_0-unquantized",
+  "mask": "results/X02/masks/traffic-g192.txt",
+  "tag": "tiny-lora",
+  "epochs": 1,
+  "seq": 64,
+  "accum": 1,
+  "lr": 0.0003,
+  "warmup": 1,
+  "eval_every": 0,
+  "max_eval_docs": 0,
+  "lora_rank": 8,
+  "lora_alpha": 0,
+  "lora_lr": 0.0002,
+  "router_lr": 2e-05,
+  "freeze_routers": false,
+  "tiny": true,
+  "seed": 29
+ },
+ "mask_pairs": 22,
+ "before": {
+  "companion": {
+   "tokens": 132,
+   "nll_teacher": 21.12951521439986,
+   "nll_student": 21.119150797526043,
+   "dnll": -0.010364416873816288,
+   "top1_agree": 1.0,
+   "kl": 4.5884484389909744e-05
+  },
+  "code": {
+   "tokens": 181,
+   "nll_teacher": 21.246132192032114,
+   "nll_student": 21.145948209815263,
+   "dnll": -0.10018398221685083,
+   "top1_agree": 1.0,
+   "kl": 5.1291150076942546e-05
+  },
+  "generic": {
+   "tokens": 231,
+   "nll_teacher": 20.763930283583605,
+   "nll_student": 20.78679812212527,
+   "dnll": 0.022867838541666668,
+   "top1_agree": 1.0,
+   "kl": 4.4404523995467077e-05
+  }
+ },
+ "after": {
+  "companion": {
+   "tokens": 132,
+   "nll_teacher": 21.12951521439986,
+   "nll_student": 21.1069248083866,
+   "dnll": -0.022590406013257576,
+   "top1_agree": 1.0,
+   "kl": 4.689532083416866e-05
+  },
+  "code": {
+   "tokens": 181,
+   "nll_teacher": 21.246132192032114,
+   "nll_student": 21.124650649602902,
+   "dnll": -0.1214815424292127,
+   "top1_agree": 1.0,
+   "kl": 5.101092489055507e-05
+  },
+  "generic": {
+   "tokens": 231,
+   "nll_teacher": 20.763930283583605,
+   "nll_student": 20.790482954545453,
+   "dnll": 0.026552670961850648,
+   "top1_agree": 1.0,
+   "kl": 4.535425430187931e-05
+  }
+ },
+ "train_secs": 69
+}

@@ -1,0 +1,27 @@
+Loading weights:   0%|          | 0/1013 [00:00<?, ?it/s]Loading weights:   0%|          | 2/1013 [00:00<05:11,  3.25it/s]Loading weights:   0%|          | 3/1013 [00:00<04:54,  3.43it/s]Loading weights:   0%|          | 4/1013 [00:02<12:29,  1.35it/s]Loading weights:   3%|▎         | 27/1013 [00:03<01:45,  9.39it/s]Loading weights:   7%|▋         | 66/1013 [00:04<00:39, 24.05it/s]Loading weights:   7%|▋         | 70/1013 [00:04<00:53, 17.74it/s]Loading weights:   8%|▊         | 81/1013 [00:06<01:16, 12.17it/s]Loading weights:  11%|█▏        | 114/1013 [00:07<00:46, 19.34it/s]Loading weights:  13%|█▎        | 127/1013 [00:07<00:36, 23.98it/s]Loading weights:  13%|█▎        | 134/1013 [00:07<00:38, 22.70it/s]Loading weights:  14%|█▎        | 139/1013 [00:08<00:51, 16.89it/s]Loading weights:  14%|█▍        | 143/1013 [00:09<00:57, 15.08it/s]Loading weights:  14%|█▍        | 146/1013 [00:10<01:22, 10.54it/s]Loading weights:  15%|█▌        | 157/1013 [00:11<01:25,  9.97it/s]Loading weights:  19%|█▉        | 194/1013 [00:12<00:51, 15.99it/s]Loading weights:  22%|██▏       | 223/1013 [00:13<00:35, 22.46it/s]Loading weights:  22%|██▏       | 226/1013 [00:13<00:39, 20.00it/s]Loading weights:  24%|██▍       | 245/1013 [00:14<00:36, 20.98it/s]Loading weights:  26%|██▌       | 260/1013 [00:15<00:43, 17.23it/s]Loading weights:  27%|██▋       | 275/1013 [00:18<01:02, 11.89it/s]Loading weights:  30%|██▉       | 302/1013 [00:19<00:52, 13.51it/s]Loading weights:  33%|███▎      | 338/1013 [00:20<00:31, 21.10it/s]Loading weights:  35%|███▍      | 354/1013 [00:21<00:34, 19.09it/s]Loading weights:  37%|███▋      | 376/1013 [00:22<00:30, 20.91it/s]Loading weights:  39%|███▉      | 393/1013 [00:23<00:30, 20.39it/s]Loading weights:  39%|███▉      | 396/1013 [00:23<00:33, 18.54it/s]Loading weights:  39%|███▉      | 400/1013 [00:24<00:37, 16.46it/s]Loading weights:  41%|████▏     | 419/1013 [00:24<00:32, 18.47it/s]Loading weights:  43%|████▎     | 434/1013 [00:25<00:27, 21.37it/s]Loading weights:  44%|████▎     | 441/1013 [00:26<00:33, 16.88it/s]Loading weights:  45%|████▌     | 458/1013 [00:26<00:25, 21.56it/s]Loading weights:  46%|████▌     | 463/1013 [00:27<00:34, 15.95it/s]Loading weights:  47%|████▋     | 480/1013 [00:28<00:36, 14.80it/s]Loading weights:  49%|████▉     | 498/1013 [00:29<00:33, 15.35it/s]Loading weights:  50%|████▉     | 502/1013 [00:31<00:47, 10.75it/s]Loading weights:  52%|█████▏    | 530/1013 [00:33<00:41, 11.63it/s]Loading weights:  56%|█████▋    | 571/1013 [00:33<00:20, 21.62it/s]Loading weights:  58%|█████▊    | 584/1013 [00:34<00:18, 22.78it/s]Loading weights:  58%|█████▊    | 589/1013 [00:35<00:23, 17.91it/s]Loading weights:  60%|██████    | 611/1013 [00:36<00:22, 17.64it/s]Loading weights:  63%|██████▎   | 637/1013 [00:36<00:14, 25.44it/s]Loading weights:  63%|██████▎   | 642/1013 [00:37<00:19, 18.78it/s]Loading weights:  69%|██████▉   | 698/1013 [00:37<00:07, 41.93it/s]Loading weights:  76%|███████▋  | 773/1013 [00:38<00:03, 78.37it/s]Loading weights:  85%|████████▍ | 859/1013 [00:38<00:01, 133.61it/s]Loading weights:  90%|█████████ | 916/1013 [00:38<00:00, 159.22it/s]Loading weights: 100%|██████████| 1013/1013 [00:38<00:00, 26.34it/s]
+08:53:43 model google/gemma-4-26B-A4B-it-qat-q4_0-unquantized | 30 routers | 128 experts | mask results/X02/masks/traffic-g1152.txt: 1152 pairs
+08:53:43 trainable routers: 10,901,760 params, lr 2e-05
+08:53:43 trainable lora: 28,385,280 params, lr 0.0002
+08:53:43 calib windows 1097 (seq 2048), eval docs 216, optimizer steps 549
+08:54:02 [eval before] companion: tok 38594 dNLL +0.0323 top1 83.48% KL 0.2083
+08:54:50 [eval before] primer: tok 23535 dNLL +0.1399 top1 84.35% KL 0.2180
+08:55:13 [eval before] code: tok 52285 dNLL +0.0114 top1 86.98% KL 0.1889
+08:56:05 [eval before] generic: tok 59400 dNLL +0.1074 top1 80.10% KL 0.3300
+08:57:17 step 10/549 kl 0.4435 lr x0.550 1134 tok/s eta 64.9 min
+08:58:32 step 20/549 kl 0.3513 lr x0.997 1113 tok/s eta 64.9 min
+08:59:45 step 30/549 kl 0.3699 lr x0.993 1116 tok/s eta 63.5 min
+09:00:58 step 40/549 kl 0.3428 lr x0.987 1119 tok/s eta 62.1 min
+09:02:11 step 50/549 kl 0.3701 lr x0.980 1121 tok/s eta 60.8 min
+09:03:24 step 60/549 kl 0.3233 lr x0.971 1121 tok/s eta 59.6 min
+09:04:35 step 70/549 kl 0.3478 lr x0.960 1124 tok/s eta 58.2 min
+09:05:46 step 80/549 kl 0.3588 lr x0.949 1128 tok/s eta 56.8 min
+09:07:03 step 90/549 kl 0.3643 lr x0.935 1120 tok/s eta 56.0 min
+09:08:17 step 100/549 kl 0.3184 lr x0.920 1119 tok/s eta 54.8 min
+09:08:35 [eval step100] companion: tok 38594 dNLL -0.0244 top1 82.63% KL 0.2116
+09:09:21 [eval step100] primer: tok 23535 dNLL +0.1284 top1 83.70% KL 0.2152
+09:09:44 [eval step100] code: tok 52285 dNLL -0.0536 top1 85.63% KL 0.2174
+09:10:35 [eval step100] generic: tok 59400 dNLL +0.0962 top1 78.00% KL 0.3694
+09:11:46 step 110/549 kl 0.3703 lr x0.904 958 tok/s eta 62.6 min
+09:12:59 step 120/549 kl 0.3967 lr x0.887 969 tok/s eta 60.4 min
+09:14:11 step 130/549 kl 0.3449 lr x0.868 981 tok/s eta 58.3 min
+09:15:23 step 140/549 kl 0.3927 lr x0.848 991 tok/s eta 56.4 min

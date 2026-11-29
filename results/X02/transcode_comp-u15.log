@@ -1,0 +1,8 @@
+[stream] low-RAM mode: data region -> D:\F\shannon-prime-repos\models\gemma4-26b-a4b-hauhau-comp-u15.sp-model.datatmp
+    [arch] gemma4 per-layer kv-heads: global=2 swa=8 (period 6)
+    [arch] gemma4-MoE (AR): experts=113/8 expert_ff=704 dense_ff=2112; attn_v present on 25/30 layers (5 global layers alias V:=K)
+transcode codec: matmul weights -> OK_Q4B (per-32 f16 block scales)
+    [codec] token_embd.weight -> OK_Q8 (NOT Q4B): the CUDA embed gather has no block-scale path
+[sp_transcode] D:\Files\Models\Mine\pruned\Gemma4-26B-A4B-HauhauCS-comp-u15-Q4_K_M.gguf -> D:\F\shannon-prime-repos\models\gemma4-26b-a4b-hauhau-comp-u15.sp-model (924 tensors, 13046993792 bytes) + D:\F\shannon-prime-repos\models\gemma4-26b-a4b-hauhau-comp-u15.sp-tokenizer
+[verify] load OK, 924 tensors
+EXIT=0 

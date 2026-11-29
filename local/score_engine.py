@@ -18,7 +18,7 @@ sys.path.insert(0, str(ROOT / "local"))
 from e02_build_sets import Fmt  # same template + tokenizer as the sets themselves
 
 ENGINE = r"D:/F/shannon-prime-repos/shannon-prime-kairos/engine/tools/sp_daemon/target-wirecuda/release/sp-daemon.exe"
-MODEL = r"D:/F/shannon-prime-repos/models/gemma4-26b-a4b.sp-model"
+MODEL = os.environ.get("SCORE_MODEL", r"D:/F/shannon-prime-repos/models/gemma4-26b-a4b.sp-model")  # override to score another .sp-model
 TOKENIZER = r"D:/F/shannon-prime-repos/models/gemma4-26b-a4b.sp-tokenizer"
 KAIROS = r"D:/F/shannon-prime-repos/shannon-prime-kairos"
 TURN_START, TURN_END = 105, 106

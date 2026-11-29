@@ -1,0 +1,4 @@
+doc0: tok 6135 | pruned vs mask max|dlogp| 2.387402 mean 0.072658 top1-agree 97.46% | NLL(model turns) full 2.4545 mask 2.4554 pruned 2.4582
+doc1: tok 6135 | pruned vs mask max|dlogp| 1.787140 mean 0.061318 top1-agree 98.13% | NLL(model turns) full 1.8234 mask 1.8367 pruned 1.8338
+doc2: tok 62 | pruned vs mask max|dlogp| 0.901493 mean 0.106881 top1-agree 96.77% | NLL(model turns) full 3.4901 mask 3.2515 pruned 3.2860
+doc3: tok 6135 | pruned vs mask max|dlogp| 3.354321 mean 0.062227 top1-agree 97.51% | NLL(model turns) full 2.0215 mask 1.9976 pruned 1.9975

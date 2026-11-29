@@ -1,0 +1,9 @@
+gemma4: 30 layers, 128 -> 113 experts per layer (15 removed each, 450 total)
+  0/658 tensors
+  100/658 tensors
+  200/658 tensors
+  300/658 tensors
+  400/658 tensors
+  500/658 tensors
+  600/658 tensors
+wrote D:\Files\Models\Mine\pruned\Gemma4-26B-A4B-HauhauCS-comp-u15-Q4_K_M.gguf (15.00 GB of tensor data)

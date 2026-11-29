@@ -24,3 +24,6 @@ results/E02/gpu.lock
 results/SCORE/stock-*/*.npz
 results/SCORE/x02-*/*.npz
 results/SCORE/stock-k8-genchat/*.npz
+
+# R03: tokenised sets include companion chats
+data/tok/

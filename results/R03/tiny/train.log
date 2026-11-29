@@ -1,0 +1,13 @@
+18:03:46 model google/gemma-4-26B-A4B-it-qat-q4_0-unquantized | 2 routers | 128 experts | mask results/X02/masks/traffic-g192.txt: 22 pairs
+18:03:46 trainable params: 726,784
+18:03:46 calib windows 24 (seq 64), eval docs 12, optimizer steps 24
+18:03:51 [eval before] companion: tok 132 dNLL -0.0104 top1 100.00% KL 0.0000
+18:03:56 [eval before] code: tok 181 dNLL -0.1002 top1 100.00% KL 0.0001
+18:04:02 [eval before] generic: tok 231 dNLL +0.0229 top1 100.00% KL 0.0000
+18:04:25 step 10/24 kl 0.0000 lr 1.89e-04 27 tok/s eta 0.6 min
+18:04:49 step 20/24 kl 0.0001 lr 2.01e-05 27 tok/s eta 0.2 min
+18:04:59 step 24/24 kl 0.0002 lr 0.00e+00 27 tok/s eta 0.0 min
+18:05:04 [eval after] companion: tok 132 dNLL -0.0291 top1 100.00% KL 0.0001
+18:05:09 [eval after] code: tok 181 dNLL -0.1216 top1 100.00% KL 0.0001
+18:05:15 [eval after] generic: tok 231 dNLL +0.0246 top1 100.00% KL 0.0001
+18:05:15 saved D:\Files\Projects\Gemma4-Research\results\R03\tiny\router.safetensors (6 tensors)

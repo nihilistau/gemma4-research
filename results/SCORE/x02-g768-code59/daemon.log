@@ -1,0 +1,1205 @@
+[2m2026-11-29T02:36:44.415719Z[0m [32m INFO[0m [2msp_daemon::daemon[0m[2m:[0m sp-daemon inner starting (model=D:/F/shannon-prime-repos/models/gemma4-26b-a4b.sp-model)
+[2m2026-11-29T02:36:44.458425Z[0m [32m INFO[0m [2msp_daemon::daemon[0m[2m:[0m arch: vocab=262144 n_layers=30 hidden=2816
+[2m2026-11-29T02:36:44.458476Z[0m [32m INFO[0m [2msp_daemon::daemon[0m[2m:[0m C2 recall geometry: 5 global layers x g_kvd 1024 (g_nkv 2 x g_hd 512) x 16 q-heads, L5 layer 3 (tag g5x512h16L3)
+[2m2026-11-29T02:36:44.458501Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m PERSIST-KV: caches tagged for model gemma4-26b-a4b.sp-model|a11|L30|h2816|g5x512h16L3
+[2m2026-11-29T02:36:44.521118Z[0m [32m INFO[0m [2msp_daemon::daemon[0m[2m:[0m L1 FFI OK — session_position=0
+[2m2026-11-29T02:36:44.788359Z[0m [32m INFO[0m [2msp_daemon::daemon[0m[2m:[0m tokenizer built: arch_id=11 eos_ids=[1, 106]
+[2m2026-11-29T02:36:44.788429Z[0m [32m INFO[0m [2msp_daemon::daemon[0m[2m:[0m no draft model — single-model mode
+[2m2026-11-29T02:36:44.788432Z[0m [32m INFO[0m [2msp_daemon::daemon[0m[2m:[0m no memo model — /v1/dialogue endpoint will return HTTP 501
+[2m2026-11-29T02:36:44.788437Z[0m [32m INFO[0m [2msp_daemon::daemon[0m[2m:[0m ledger-autowire: PoUW ledger autowire disabled (--pouw-ledger-path empty)
+[2m2026-11-29T02:36:44.788696Z[0m [32m INFO[0m [2msp_daemon::daemon[0m[2m:[0m node pubkey: 8d530ecc36c4cfdb360d3e8a11df056b112d60c3fe34272653c460d109d7897c
+[2m2026-11-29T02:36:44.788715Z[0m [32m INFO[0m [2msp_daemon::daemon[0m[2m:[0m WIRE-CUDA: sp_session_register_forward_backend OK on TARGET session — prefill routes to gemma3_forward_cuda / qwen3_forward_cuda (CUDA PTX)
+[2m2026-11-29T02:36:44.788834Z[0m [32m INFO[0m [2msp_daemon::daemon[0m[2m:[0m WIRE-CUDA-DECODE B2: SWA-ring mode armed at open (SP_G4_KV_RING_W=2048, CRT-bridged)
+    [g4-moe] EXPERT STREAMING armed: 128 experts x 30 layers stay HOST-side (~10.63 GB not uploaded); per-expert slot = 2.84 MB (gate_up 1.89 + down 0.95), 8 used/token/layer
+    [g4-hf] P1 ARMED: slot table mapped (3840 entries), device top-8 speculation + parity against moe_topk_host
+    [g4-moe] EXPERT CACHE: 1765/3840 slots resident (5.50 GB, 46.0% of all experts), eviction decayed-frequency (SP_MOE_EVICT_HL)
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.77 GB
+    [g4-kv] RING mode: Wring=2048 Jmax=64 (SWA owners ring+journal; globals full-cache)
+[2m2026-11-29T02:36:45.631342Z[0m [32m INFO[0m [2msp_daemon::daemon[0m[2m:[0m WIRE-CUDA-DECODE: sp_session_register_kvdecode_backend OK on TARGET session (Pmax=20000) — sp_decode_step routes to gemma4_kv_decode_logits (persistent-KV dense model decode)
+[2m2026-11-29T02:36:45.631694Z[0m [33m WARN[0m [2msp_daemon::daemon[0m[2m:[0m B3 AUTONOMOUS RECALL: failed to read registry D:\Files\Projects\Gemma4-Research\results\SCORE\x02-g768-code59\probe-var\memory\registry.jsonl: The system cannot find the path specified. (os error 3) — auto_recall disabled
+[2m2026-11-29T02:36:45.631773Z[0m [32m INFO[0m [2msp_daemon::daemon[0m[2m:[0m STORE-MERGE: 0 memory-okf concept(s) merged into the recall set from 0
+[2m2026-11-29T02:36:45.631782Z[0m [32m INFO[0m [2msp_daemon::daemon[0m[2m:[0m PoUW: mining off (SP_POUW_MINING unset) — no sieve, no receipts
+[2m2026-11-29T02:36:45.631788Z[0m [32m INFO[0m [2msp_daemon::daemon[0m[2m:[0m QUIC mesh disabled (quic_port=0); pass --quic-port <N> or SP_QUIC_PORT=<N> to enable
+[2m2026-11-29T02:36:45.633460Z[0m [32m INFO[0m [2msp_daemon::daemon[0m[2m:[0m listening on 127.0.0.1:3092
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 1.29 GB
+    [g4-ck] phase reached: decode_logits:entry
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] decode attention: SPLIT-K (flash-decoding) serves
+    [g4-kv] TILED decode attention armed: tile=1024 (shared = tile+HD floats, not Pmax)
+    [g4-moe] arena pin: 60 ok / 0 refused, 12.85 GB in 0.00s -> DIRECT H2D from the arena (block scales pinned: 60 ok / 0 refused)
+    [g4-moe] CPU-miss path ON (SP_G4_MOE_CPU=1, threads 4, admit in-flight cap 16, GELU on the CPU, bit-exact via this card's MUFU tables)
+    [g4-moe] MoE branch LIVE, expert-major (L=0 n_tok=1 NE=128 NU=8)
+    [g4-moe] EXPERT MASK ON: 826 (layer,expert) pairs from D:\Files\Projects\Gemma4-Research\results\X02\masks\g768-code59.txt
+    [g4-hf] P1 set disagreement at L=0: spec 102 79 114 81 83 58 46 19 | host 102 79 114 81 83 46 54 84
+    [g4-moe] EXPERT STAGING OVERLAP ON (SP_G4_MOE_OVERLAP=1): misses copy on a second stream and the compute waits per expert
+    [g4-moe] GROUPED expert launch ON (SP_G4_MOE_GROUPED=1)
+    [g4-hf] P1 set disagreement at L=1: spec 122 70 51 119 101 73 127 20 | host 122 70 51 119 73 127 20 103
+    [g4-hf] P1 set disagreement at L=2: spec 26 49 18 111 50 114 85 32 | host 49 18 111 50 85 32 41 14
+    [g4-hf] P1 set disagreement at L=4: spec 58 32 112 70 93 120 99 2 | host 58 32 70 93 120 99 2 76
+    [g4-hf] P1 set disagreement at L=5: spec 57 94 66 114 105 121 123 42 | host 57 94 66 114 105 123 42 90
+    [g4-hf] P1 set disagreement at L=6: spec 43 82 9 52 108 14 77 59 | host 82 9 77 59 29 38 49 11
+    [g4-hf] P1 set disagreement at L=7: spec 37 57 91 60 103 93 84 27 | host 37 57 91 84 27 49 76 5
+    [g4-hf] P1 set disagreement at L=8: spec 90 79 8 60 35 48 80 32 | host 90 79 8 35 48 80 15 20
+    [g4-hf] P1 set disagreement at L=9: spec 56 103 63 121 89 52 75 106 | host 56 103 63 121 106 105 35 81
+    [g4-hf] P1 set disagreement at L=10: spec 47 123 84 67 49 118 27 105 | host 47 123 67 49 118 27 97 85
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-hf] P1 parity: 7680 decode layers, top-8 set disagrees 1335, order 1335, residency moved 0
+    [g4-hf] P1 parity: 15360 decode layers, top-8 set disagrees 2659, order 2659, residency moved 0
+    [g4-moe] CPU path: 4568 experts over 3000 layers; admitted 4567, admission skipped 0
+    [g4-hf] P1 parity: 23040 decode layers, top-8 set disagrees 3652, order 3652, residency moved 0
+    [g4-hf] P1 parity: 30720 decode layers, top-8 set disagrees 5168, order 5168, residency moved 0
+    [g4-moe] expert cache: 100.0% hit (262144 hit / 0 miss)
+    [g4-moe] CPU path: 8280 experts over 6000 layers; admitted 8279, admission skipped 0
+    [g4-hf] P1 parity: 38400 decode layers, top-8 set disagrees 6351, order 6351, residency moved 0
+    [g4-hf] P1 parity: 46080 decode layers, top-8 set disagrees 7453, order 7453, residency moved 0
+    [g4-hf] P1 parity: 53760 decode layers, top-8 set disagrees 8437, order 8437, residency moved 0
+    [g4-moe] CPU path: 11973 experts over 9000 layers; admitted 11972, admission skipped 0
+    [g4-hf] P1 parity: 61440 decode layers, top-8 set disagrees 9528, order 9528, residency moved 0
+    [g4-moe] expert cache: 100.0% hit (524288 hit / 0 miss)
+    [g4-hf] P1 parity: 69120 decode layers, top-8 set disagrees 10802, order 10802, residency moved 0
+    [g4-moe] CPU path: 15761 experts over 12000 layers; admitted 15760, admission skipped 0
+    [g4-hf] P1 parity: 76800 decode layers, top-8 set disagrees 11884, order 11884, residency moved 0
+    [g4-hf] P1 parity: 84480 decode layers, top-8 set disagrees 13070, order 13070, residency moved 0
+    [g4-hf] P1 parity: 92160 decode layers, top-8 set disagrees 16497, order 16497, residency moved 0
+    [g4-moe] CPU path: 19585 experts over 15000 layers; admitted 19584, admission skipped 0
+    [g4-hf] P1 parity: 99840 decode layers, top-8 set disagrees 17513, order 17513, residency moved 0
+    [g4-moe] expert cache: 100.0% hit (786432 hit / 0 miss)
+    [g4-hf] P1 parity: 107520 decode layers, top-8 set disagrees 18366, order 18366, residency moved 0
+    [g4-hf] P1 parity: 115200 decode layers, top-8 set disagrees 19349, order 19349, residency moved 0
+    [g4-moe] CPU path: 23532 experts over 18000 layers; admitted 23531, admission skipped 0
+    [g4-hf] P1 parity: 122880 decode layers, top-8 set disagrees 20350, order 20350, residency moved 0
+    [g4-hf] P1 parity: 130560 decode layers, top-8 set disagrees 21287, order 21287, residency moved 0
+    [g4-moe] expert cache: 100.0% hit (1048576 hit / 0 miss)
+    [g4-moe] CPU path: 27353 experts over 21000 layers; admitted 27352, admission skipped 0
+    [g4-hf] P1 parity: 138240 decode layers, top-8 set disagrees 22341, order 22341, residency moved 0
+    [g4-hf] P1 parity: 145920 decode layers, top-8 set disagrees 23347, order 23347, residency moved 0
+    [g4-hf] P1 parity: 153600 decode layers, top-8 set disagrees 24196, order 24196, residency moved 0
+    [g4-hf] P1 parity: 161280 decode layers, top-8 set disagrees 25144, order 25144, residency moved 0
+    [g4-moe] CPU path: 31101 experts over 24000 layers; admitted 31100, admission skipped 0
+    [g4-moe] expert cache: 100.0% hit (1310720 hit / 0 miss)
+    [g4-hf] P1 parity: 168960 decode layers, top-8 set disagrees 26148, order 26148, residency moved 0
+    [g4-hf] P1 parity: 176640 decode layers, top-8 set disagrees 26991, order 26991, residency moved 0
+[2m2026-11-29T02:39:07.162207Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 6136 tok, 6135 scored from 1, prefix per-token, nll 2.7152, 141248 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 1.29 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-hf] P1 parity: 184320 decode layers, top-8 set disagrees 27945, order 27945, residency moved 0
+    [g4-moe] CPU path: 35125 experts over 27000 layers; admitted 35123, admission skipped 0
+    [g4-hf] P1 parity: 192000 decode layers, top-8 set disagrees 29108, order 29108, residency moved 0
+    [g4-hf] P1 parity: 199680 decode layers, top-8 set disagrees 30270, order 30270, residency moved 0
+    [g4-moe] expert cache: 100.0% hit (1572864 hit / 0 miss)
+    [g4-moe] CPU path: 39010 experts over 30000 layers; admitted 39009, admission skipped 0
+    [g4-hf] P1 parity: 207360 decode layers, top-8 set disagrees 31282, order 31282, residency moved 0
+    [g4-hf] P1 parity: 215040 decode layers, top-8 set disagrees 32326, order 32326, residency moved 0
+    [g4-hf] P1 parity: 222720 decode layers, top-8 set disagrees 33137, order 33137, residency moved 0
+    [g4-moe] CPU path: 42649 experts over 33000 layers; admitted 42648, admission skipped 0
+    [g4-hf] P1 parity: 230400 decode layers, top-8 set disagrees 34019, order 34019, residency moved 0
+    [g4-moe] expert cache: 100.0% hit (1835008 hit / 0 miss)
+    [g4-hf] P1 parity: 238080 decode layers, top-8 set disagrees 35000, order 35000, residency moved 0
+    [g4-hf] P1 parity: 245760 decode layers, top-8 set disagrees 36274, order 36274, residency moved 0
+    [g4-moe] CPU path: 46411 experts over 36000 layers; admitted 46410, admission skipped 0
+    [g4-hf] P1 parity: 253440 decode layers, top-8 set disagrees 37257, order 37257, residency moved 0
+    [g4-hf] P1 parity: 261120 decode layers, top-8 set disagrees 38318, order 38318, residency moved 0
+    [g4-moe] expert cache: 100.0% hit (2097152 hit / 0 miss)
+    [g4-hf] P1 parity: 268800 decode layers, top-8 set disagrees 39271, order 39271, residency moved 0
+    [g4-hf] P1 parity: 276480 decode layers, top-8 set disagrees 40143, order 40143, residency moved 0
+    [g4-moe] CPU path: 50176 experts over 39000 layers; admitted 50175, admission skipped 0
+    [g4-hf] P1 parity: 284160 decode layers, top-8 set disagrees 41216, order 41216, residency moved 0
+    [g4-hf] P1 parity: 291840 decode layers, top-8 set disagrees 42339, order 42339, residency moved 0
+    [g4-hf] P1 parity: 299520 decode layers, top-8 set disagrees 43471, order 43471, residency moved 0
+    [g4-moe] expert cache: 100.0% hit (2359296 hit / 0 miss)
+    [g4-moe] CPU path: 53914 experts over 42000 layers; admitted 53913, admission skipped 0
+    [g4-hf] P1 parity: 307200 decode layers, top-8 set disagrees 44400, order 44400, residency moved 0
+    [g4-hf] P1 parity: 314880 decode layers, top-8 set disagrees 45221, order 45221, residency moved 0
+    [g4-hf] P1 parity: 322560 decode layers, top-8 set disagrees 46195, order 46195, residency moved 0
+    [g4-moe] CPU path: 57739 experts over 45000 layers; admitted 57738, admission skipped 0
+    [g4-hf] P1 parity: 330240 decode layers, top-8 set disagrees 47188, order 47188, residency moved 0
+    [g4-moe] expert cache: 100.0% hit (2621440 hit / 0 miss)
+    [g4-hf] P1 parity: 337920 decode layers, top-8 set disagrees 47997, order 47997, residency moved 0
+    [g4-hf] P1 parity: 345600 decode layers, top-8 set disagrees 48843, order 48843, residency moved 0
+    [g4-moe] CPU path: 61415 experts over 48000 layers; admitted 61414, admission skipped 0
+    [g4-hf] P1 parity: 353280 decode layers, top-8 set disagrees 49810, order 49810, residency moved 0
+    [g4-hf] P1 parity: 360960 decode layers, top-8 set disagrees 50903, order 50903, residency moved 0
+[2m2026-11-29T02:41:29.163514Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 6136 tok, 6135 scored from 1, prefix per-token, nll 2.3517, 141808 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.01 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-moe] expert cache: 100.0% hit (2883584 hit / 0 miss)
+    [g4-hf] P1 parity: 368640 decode layers, top-8 set disagrees 52021, order 52021, residency moved 0
+[2m2026-11-29T02:41:31.006383Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 63 tok, 62 scored from 1, prefix per-token, nll 4.7809, 1592 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 1.29 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-moe] CPU path: 65457 experts over 51000 layers; admitted 65456, admission skipped 0
+    [g4-hf] P1 parity: 376320 decode layers, top-8 set disagrees 54527, order 54527, residency moved 0
+    [g4-moe] CPU path: 69624 experts over 54000 layers; admitted 69623, admission skipped 0
+    [g4-hf] P1 parity: 384000 decode layers, top-8 set disagrees 55861, order 55861, residency moved 0
+    [g4-hf] P1 parity: 391680 decode layers, top-8 set disagrees 57026, order 57026, residency moved 0
+    [g4-moe] CPU path: 73277 experts over 57000 layers; admitted 73276, admission skipped 0
+    [g4-hf] P1 parity: 399360 decode layers, top-8 set disagrees 57925, order 57925, residency moved 0
+    [g4-moe] expert cache: 100.0% hit (3145728 hit / 0 miss)
+    [g4-hf] P1 parity: 407040 decode layers, top-8 set disagrees 59023, order 59023, residency moved 0
+    [g4-moe] CPU path: 76998 experts over 60000 layers; admitted 76996, admission skipped 0
+    [g4-hf] P1 parity: 414720 decode layers, top-8 set disagrees 60073, order 60073, residency moved 0
+    [g4-hf] P1 parity: 422400 decode layers, top-8 set disagrees 61059, order 61059, residency moved 0
+    [g4-moe] CPU path: 80842 experts over 63000 layers; admitted 80841, admission skipped 0
+    [g4-hf] P1 parity: 430080 decode layers, top-8 set disagrees 62568, order 62568, residency moved 0
+    [g4-moe] expert cache: 100.0% hit (3407872 hit / 0 miss)
+    [g4-hf] P1 parity: 437760 decode layers, top-8 set disagrees 64145, order 64145, residency moved 0
+    [g4-moe] CPU path: 84584 experts over 66000 layers; admitted 84583, admission skipped 0
+    [g4-hf] P1 parity: 445440 decode layers, top-8 set disagrees 65243, order 65243, residency moved 0
+    [g4-hf] P1 parity: 453120 decode layers, top-8 set disagrees 66725, order 66725, residency moved 0
+    [g4-moe] CPU path: 88488 experts over 69000 layers; admitted 88487, admission skipped 0
+    [g4-hf] P1 parity: 460800 decode layers, top-8 set disagrees 68034, order 68034, residency moved 0
+    [g4-hf] P1 parity: 468480 decode layers, top-8 set disagrees 69144, order 69144, residency moved 0
+    [g4-moe] expert cache: 100.0% hit (3670016 hit / 0 miss)
+    [g4-moe] CPU path: 92335 experts over 72000 layers; admitted 92334, admission skipped 0
+    [g4-hf] P1 parity: 476160 decode layers, top-8 set disagrees 70313, order 70313, residency moved 0
+    [g4-hf] P1 parity: 483840 decode layers, top-8 set disagrees 71470, order 71470, residency moved 0
+    [g4-moe] CPU path: 96157 experts over 75000 layers; admitted 96155, admission skipped 0
+    [g4-hf] P1 parity: 491520 decode layers, top-8 set disagrees 72751, order 72751, residency moved 0
+    [g4-hf] P1 parity: 499200 decode layers, top-8 set disagrees 74048, order 74048, residency moved 0
+    [g4-moe] CPU path: 99973 experts over 78000 layers; admitted 99972, admission skipped 0
+    [g4-moe] expert cache: 100.0% hit (3932160 hit / 0 miss)
+    [g4-hf] P1 parity: 506880 decode layers, top-8 set disagrees 75208, order 75208, residency moved 0
+    [g4-hf] P1 parity: 514560 decode layers, top-8 set disagrees 76205, order 76205, residency moved 0
+    [g4-moe] CPU path: 103620 experts over 81000 layers; admitted 103618, admission skipped 0
+    [g4-hf] P1 parity: 522240 decode layers, top-8 set disagrees 77268, order 77268, residency moved 0
+    [g4-hf] P1 parity: 529920 decode layers, top-8 set disagrees 78586, order 78586, residency moved 0
+    [g4-moe] CPU path: 107324 experts over 84000 layers; admitted 107323, admission skipped 0
+    [g4-hf] P1 parity: 537600 decode layers, top-8 set disagrees 79856, order 79856, residency moved 0
+    [g4-moe] expert cache: 100.0% hit (4194304 hit / 0 miss)
+    [g4-hf] P1 parity: 545280 decode layers, top-8 set disagrees 81028, order 81028, residency moved 0
+    [g4-hf] P1 parity: 552960 decode layers, top-8 set disagrees 81999, order 81999, residency moved 0
+[2m2026-11-29T02:43:58.527304Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 6136 tok, 6135 scored from 1, prefix per-token, nll 2.3246, 147435 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.08 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-moe] CPU path: 111234 experts over 87000 layers; admitted 111233, admission skipped 0
+    [g4-hf] P1 parity: 560640 decode layers, top-8 set disagrees 83376, order 83376, residency moved 0
+[2m2026-11-29T02:44:07.819694Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 390 tok, 389 scored from 1, prefix per-token, nll 3.0012, 9117 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 1.29 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-moe] CPU path: 115332 experts over 90000 layers; admitted 115330, admission skipped 0
+    [g4-hf] P1 parity: 568320 decode layers, top-8 set disagrees 85358, order 85358, residency moved 0
+    [g4-moe] expert cache: 100.0% hit (4456448 hit / 0 miss)
+    [g4-hf] P1 parity: 576000 decode layers, top-8 set disagrees 86820, order 86820, residency moved 0
+    [g4-hf] P1 parity: 583680 decode layers, top-8 set disagrees 87763, order 87763, residency moved 0
+    [g4-hf] P1 parity: 591360 decode layers, top-8 set disagrees 88634, order 88634, residency moved 0
+    [g4-moe] CPU path: 119051 experts over 93000 layers; admitted 119050, admission skipped 0
+    [g4-hf] P1 parity: 599040 decode layers, top-8 set disagrees 89556, order 89556, residency moved 0
+    [g4-moe] expert cache: 100.0% hit (4718592 hit / 0 miss)
+    [g4-hf] P1 parity: 606720 decode layers, top-8 set disagrees 93319, order 93319, residency moved 0
+    [g4-hf] P1 parity: 614400 decode layers, top-8 set disagrees 94233, order 94233, residency moved 0
+    [g4-moe] CPU path: 122835 experts over 96000 layers; admitted 122834, admission skipped 0
+    [g4-hf] P1 parity: 622080 decode layers, top-8 set disagrees 95026, order 95026, residency moved 0
+    [g4-hf] P1 parity: 629760 decode layers, top-8 set disagrees 95826, order 95826, residency moved 0
+    [g4-hf] P1 parity: 637440 decode layers, top-8 set disagrees 96671, order 96671, residency moved 0
+    [g4-moe] expert cache: 100.0% hit (4980736 hit / 0 miss)
+    [g4-hf] P1 parity: 645120 decode layers, top-8 set disagrees 97614, order 97614, residency moved 0
+    [g4-moe] CPU path: 126472 experts over 99000 layers; admitted 126471, admission skipped 0
+    [g4-hf] P1 parity: 652800 decode layers, top-8 set disagrees 98426, order 98426, residency moved 0
+    [g4-hf] P1 parity: 660480 decode layers, top-8 set disagrees 99367, order 99367, residency moved 0
+    [g4-hf] P1 parity: 668160 decode layers, top-8 set disagrees 100122, order 100122, residency moved 0
+    [g4-moe] expert cache: 100.0% hit (5242880 hit / 0 miss)
+    [g4-hf] P1 parity: 675840 decode layers, top-8 set disagrees 100923, order 100923, residency moved 0
+    [g4-hf] P1 parity: 683520 decode layers, top-8 set disagrees 101828, order 101828, residency moved 0
+    [g4-moe] CPU path: 130026 experts over 102000 layers; admitted 130025, admission skipped 0
+    [g4-hf] P1 parity: 691200 decode layers, top-8 set disagrees 102718, order 102718, residency moved 0
+    [g4-hf] P1 parity: 698880 decode layers, top-8 set disagrees 103683, order 103683, residency moved 0
+    [g4-moe] expert cache: 100.0% hit (5505024 hit / 0 miss)
+    [g4-hf] P1 parity: 706560 decode layers, top-8 set disagrees 104504, order 104504, residency moved 0
+    [g4-hf] P1 parity: 714240 decode layers, top-8 set disagrees 105352, order 105352, residency moved 0
+    [g4-hf] P1 parity: 721920 decode layers, top-8 set disagrees 106248, order 106248, residency moved 0
+    [g4-moe] CPU path: 133640 experts over 105000 layers; admitted 133639, admission skipped 0
+    [g4-hf] P1 parity: 729600 decode layers, top-8 set disagrees 107237, order 107237, residency moved 0
+    [g4-hf] P1 parity: 737280 decode layers, top-8 set disagrees 108634, order 108634, residency moved 0
+    [g4-moe] expert cache: 100.0% hit (5767168 hit / 0 miss)
+    [g4-hf] P1 parity: 744960 decode layers, top-8 set disagrees 109604, order 109604, residency moved 0
+    [g4-moe] CPU path: 137332 experts over 108000 layers; admitted 137330, admission skipped 0
+[2m2026-11-29T02:46:27.791563Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 6136 tok, 6135 scored from 1, prefix per-token, nll 2.4720, 139881 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.04 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-hf] P1 parity: 752640 decode layers, top-8 set disagrees 110911, order 110911, residency moved 0
+[2m2026-11-29T02:46:31.703858Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 162 tok, 161 scored from 1, prefix per-token, nll 3.9453, 3720 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.87 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-moe] CPU path: 141702 experts over 111000 layers; admitted 141701, admission skipped 0
+    [g4-hf] P1 parity: 760320 decode layers, top-8 set disagrees 112681, order 112681, residency moved 0
+    [g4-hf] P1 parity: 768000 decode layers, top-8 set disagrees 114719, order 114719, residency moved 0
+    [g4-moe] expert cache: 100.0% hit (6029312 hit / 0 miss)
+    [g4-moe] CPU path: 145742 experts over 114000 layers; admitted 145740, admission skipped 0
+    [g4-hf] P1 parity: 775680 decode layers, top-8 set disagrees 117425, order 117425, residency moved 0
+    [g4-hf] P1 parity: 783360 decode layers, top-8 set disagrees 118397, order 118397, residency moved 0
+    [g4-hf] P1 parity: 791040 decode layers, top-8 set disagrees 119275, order 119275, residency moved 0
+    [g4-moe] CPU path: 149536 experts over 117000 layers; admitted 149534, admission skipped 0
+    [g4-hf] P1 parity: 798720 decode layers, top-8 set disagrees 120072, order 120072, residency moved 0
+    [g4-moe] expert cache: 100.0% hit (6291456 hit / 0 miss)
+    [g4-hf] P1 parity: 806400 decode layers, top-8 set disagrees 121051, order 121051, residency moved 0
+    [g4-hf] P1 parity: 814080 decode layers, top-8 set disagrees 121820, order 121820, residency moved 0
+    [g4-hf] P1 parity: 821760 decode layers, top-8 set disagrees 122636, order 122636, residency moved 0
+    [g4-hf] P1 parity: 829440 decode layers, top-8 set disagrees 123400, order 123400, residency moved 0
+    [g4-hf] P1 parity: 837120 decode layers, top-8 set disagrees 124285, order 124285, residency moved 0
+    [g4-moe] expert cache: 100.0% hit (6553600 hit / 0 miss)
+    [g4-moe] CPU path: 153051 experts over 120000 layers; admitted 153050, admission skipped 0
+    [g4-hf] P1 parity: 844800 decode layers, top-8 set disagrees 125145, order 125145, residency moved 0
+    [g4-hf] P1 parity: 852480 decode layers, top-8 set disagrees 126216, order 126216, residency moved 0
+    [g4-hf] P1 parity: 860160 decode layers, top-8 set disagrees 127204, order 127204, residency moved 0
+    [g4-moe] CPU path: 156856 experts over 123000 layers; admitted 156855, admission skipped 0
+    [g4-hf] P1 parity: 867840 decode layers, top-8 set disagrees 128125, order 128125, residency moved 0
+    [g4-moe] expert cache: 100.0% hit (6815744 hit / 0 miss)
+    [g4-hf] P1 parity: 875520 decode layers, top-8 set disagrees 128984, order 128984, residency moved 0
+[2m2026-11-29T02:48:05.887292Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 4118 tok, 4117 scored from 1, prefix per-token, nll 2.3227, 94150 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.50 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-hf] P1 parity: 883200 decode layers, top-8 set disagrees 130321, order 130321, residency moved 0
+    [g4-hf] P1 parity: 890880 decode layers, top-8 set disagrees 135886, order 135886, residency moved 0
+    [g4-moe] CPU path: 160926 experts over 126000 layers; admitted 160925, admission skipped 0
+    [g4-hf] P1 parity: 898560 decode layers, top-8 set disagrees 137648, order 137648, residency moved 0
+    [g4-moe] expert cache: 100.0% hit (7077888 hit / 0 miss)
+    [g4-hf] P1 parity: 906240 decode layers, top-8 set disagrees 142816, order 142816, residency moved 0
+    [g4-moe] CPU path: 165024 experts over 129000 layers; admitted 165023, admission skipped 0
+    [g4-hf] P1 parity: 913920 decode layers, top-8 set disagrees 145755, order 145755, residency moved 0
+    [g4-hf] P1 parity: 921600 decode layers, top-8 set disagrees 151843, order 151843, residency moved 0
+    [g4-moe] CPU path: 169155 experts over 132000 layers; admitted 169154, admission skipped 0
+    [g4-hf] P1 parity: 929280 decode layers, top-8 set disagrees 153751, order 153751, residency moved 0
+    [g4-hf] P1 parity: 936960 decode layers, top-8 set disagrees 160523, order 160523, residency moved 0
+    [g4-moe] expert cache: 100.0% hit (7340032 hit / 0 miss)
+    [g4-hf] P1 parity: 944640 decode layers, top-8 set disagrees 167346, order 167346, residency moved 0
+    [g4-moe] CPU path: 173464 experts over 135000 layers; admitted 173463, admission skipped 0
+[2m2026-11-29T02:49:00.998111Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 2360 tok, 2359 scored from 1, prefix per-token, nll 1.9896, 54956 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.40 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-hf] P1 parity: 952320 decode layers, top-8 set disagrees 169145, order 169145, residency moved 0
+    [g4-hf] P1 parity: 960000 decode layers, top-8 set disagrees 170628, order 170628, residency moved 0
+    [g4-moe] CPU path: 177606 experts over 138000 layers; admitted 177605, admission skipped 0
+    [g4-hf] P1 parity: 967680 decode layers, top-8 set disagrees 172297, order 172297, residency moved 0
+    [g4-moe] expert cache: 100.0% hit (7602176 hit / 0 miss)
+    [g4-hf] P1 parity: 975360 decode layers, top-8 set disagrees 173182, order 173182, residency moved 0
+    [g4-hf] P1 parity: 983040 decode layers, top-8 set disagrees 174186, order 174186, residency moved 0
+    [g4-hf] P1 parity: 990720 decode layers, top-8 set disagrees 174966, order 174966, residency moved 0
+    [g4-moe] CPU path: 181173 experts over 141000 layers; admitted 181172, admission skipped 0
+    [g4-hf] P1 parity: 998400 decode layers, top-8 set disagrees 175757, order 175757, residency moved 0
+[2m2026-11-29T02:49:42.930817Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 1877 tok, 1876 scored from 1, prefix per-token, nll 2.6703, 41796 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.24 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-moe] expert cache: 100.0% hit (7864320 hit / 0 miss)
+    [g4-hf] P1 parity: 1006080 decode layers, top-8 set disagrees 177080, order 177080, residency moved 0
+    [g4-hf] P1 parity: 1013760 decode layers, top-8 set disagrees 179340, order 179340, residency moved 0
+    [g4-moe] CPU path: 185259 experts over 144000 layers; admitted 185257, admission skipped 0
+    [g4-hf] P1 parity: 1021440 decode layers, top-8 set disagrees 181684, order 181684, residency moved 0
+    [g4-moe] CPU path: 189335 experts over 147000 layers; admitted 189334, admission skipped 0
+    [g4-hf] P1 parity: 1029120 decode layers, top-8 set disagrees 183779, order 183779, residency moved 0
+    [g4-hf] P1 parity: 1036800 decode layers, top-8 set disagrees 186345, order 186345, residency moved 0
+[2m2026-11-29T02:50:09.499915Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 1113 tok, 1112 scored from 1, prefix per-token, nll 2.6558, 26521 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.32 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-moe] CPU path: 193589 experts over 150000 layers; admitted 193588, admission skipped 0
+    [g4-moe] expert cache: 100.0% hit (8126464 hit / 0 miss)
+    [g4-hf] P1 parity: 1044480 decode layers, top-8 set disagrees 188663, order 188663, residency moved 0
+    [g4-moe] CPU path: 197537 experts over 153000 layers; admitted 197535, admission skipped 0
+    [g4-hf] P1 parity: 1052160 decode layers, top-8 set disagrees 192033, order 192033, residency moved 0
+    [g4-hf] P1 parity: 1059840 decode layers, top-8 set disagrees 194804, order 194804, residency moved 0
+    [g4-moe] CPU path: 201573 experts over 156000 layers; admitted 201572, admission skipped 0
+    [g4-hf] P1 parity: 1067520 decode layers, top-8 set disagrees 196815, order 196815, residency moved 0
+    [g4-moe] CPU path: 205772 experts over 159000 layers; admitted 205771, admission skipped 0
+    [g4-moe] expert cache: 100.0% hit (8388608 hit / 0 miss)
+    [g4-hf] P1 parity: 1075200 decode layers, top-8 set disagrees 199906, order 199906, residency moved 0
+    [g4-hf] P1 parity: 1082880 decode layers, top-8 set disagrees 201649, order 201649, residency moved 0
+    [g4-moe] CPU path: 209946 experts over 162000 layers; admitted 209944, admission skipped 0
+[2m2026-11-29T02:50:47.487841Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 1536 tok, 1535 scored from 1, prefix per-token, nll 2.3379, 37934 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.38 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-hf] P1 parity: 1090560 decode layers, top-8 set disagrees 205351, order 205351, residency moved 0
+    [g4-moe] CPU path: 214327 experts over 165000 layers; admitted 214326, admission skipped 0
+    [g4-hf] P1 parity: 1098240 decode layers, top-8 set disagrees 206919, order 206919, residency moved 0
+    [g4-hf] P1 parity: 1105920 decode layers, top-8 set disagrees 209143, order 209143, residency moved 0
+    [g4-moe] CPU path: 218626 experts over 168000 layers; admitted 218625, admission skipped 0
+    [g4-moe] expert cache: 100.0% hit (8650752 hit / 0 miss)
+    [g4-hf] P1 parity: 1113600 decode layers, top-8 set disagrees 211963, order 211963, residency moved 0
+    [g4-moe] CPU path: 222602 experts over 171000 layers; admitted 222601, admission skipped 0
+    [g4-hf] P1 parity: 1121280 decode layers, top-8 set disagrees 215787, order 215787, residency moved 0
+    [g4-moe] CPU path: 226843 experts over 174000 layers; admitted 226842, admission skipped 0
+    [g4-hf] P1 parity: 1128960 decode layers, top-8 set disagrees 218238, order 218238, residency moved 0
+    [g4-hf] P1 parity: 1136640 decode layers, top-8 set disagrees 220154, order 220154, residency moved 0
+    [g4-moe] CPU path: 230969 experts over 177000 layers; admitted 230966, admission skipped 0
+[2m2026-11-29T02:51:32.310476Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 1801 tok, 1800 scored from 1, prefix per-token, nll 2.6501, 44779 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.55 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-moe] expert cache: 100.0% hit (8912896 hit / 0 miss)
+    [g4-hf] P1 parity: 1144320 decode layers, top-8 set disagrees 222826, order 222826, residency moved 0
+    [g4-moe] CPU path: 235134 experts over 180000 layers; admitted 235133, admission skipped 0
+    [g4-hf] P1 parity: 1152000 decode layers, top-8 set disagrees 224410, order 224410, residency moved 0
+    [g4-hf] P1 parity: 1159680 decode layers, top-8 set disagrees 227740, order 227740, residency moved 0
+    [g4-moe] CPU path: 239101 experts over 183000 layers; admitted 239100, admission skipped 0
+    [g4-hf] P1 parity: 1167360 decode layers, top-8 set disagrees 229964, order 229964, residency moved 0
+    [g4-hf] P1 parity: 1175040 decode layers, top-8 set disagrees 231003, order 231003, residency moved 0
+    [g4-moe] expert cache: 100.0% hit (9175040 hit / 0 miss)
+    [g4-moe] CPU path: 243189 experts over 186000 layers; admitted 243186, admission skipped 0
+    [g4-hf] P1 parity: 1182720 decode layers, top-8 set disagrees 233252, order 233252, residency moved 0
+    [g4-hf] P1 parity: 1190400 decode layers, top-8 set disagrees 234541, order 234541, residency moved 0
+    [g4-moe] CPU path: 247333 experts over 189000 layers; admitted 247332, admission skipped 0
+    [g4-hf] P1 parity: 1198080 decode layers, top-8 set disagrees 236340, order 236340, residency moved 0
+    [g4-moe] CPU path: 251455 experts over 192000 layers; admitted 251453, admission skipped 0
+    [g4-hf] P1 parity: 1205760 decode layers, top-8 set disagrees 238786, order 238786, residency moved 0
+    [g4-moe] expert cache: 100.0% hit (9437184 hit / 0 miss)
+    [g4-hf] P1 parity: 1213440 decode layers, top-8 set disagrees 240515, order 240515, residency moved 0
+    [g4-moe] CPU path: 255519 experts over 195000 layers; admitted 255518, admission skipped 0
+[2m2026-11-29T02:52:36.101566Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 2619 tok, 2618 scored from 1, prefix per-token, nll 2.3448, 63718 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.01 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+[2m2026-11-29T02:52:36.966488Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 26 tok, 25 scored from 1, prefix per-token, nll 5.0286, 770 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.88 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-hf] P1 parity: 1221120 decode layers, top-8 set disagrees 241916, order 241916, residency moved 0
+    [g4-hf] P1 parity: 1228800 decode layers, top-8 set disagrees 242978, order 242978, residency moved 0
+    [g4-hf] P1 parity: 1236480 decode layers, top-8 set disagrees 243842, order 243842, residency moved 0
+    [g4-moe] CPU path: 259518 experts over 198000 layers; admitted 259517, admission skipped 0
+    [g4-hf] P1 parity: 1244160 decode layers, top-8 set disagrees 244941, order 244941, residency moved 0
+    [g4-moe] expert cache: 100.0% hit (9699328 hit / 0 miss)
+    [g4-hf] P1 parity: 1251840 decode layers, top-8 set disagrees 246068, order 246068, residency moved 0
+    [g4-hf] P1 parity: 1259520 decode layers, top-8 set disagrees 247115, order 247115, residency moved 0
+    [g4-hf] P1 parity: 1267200 decode layers, top-8 set disagrees 248057, order 248057, residency moved 0
+    [g4-moe] CPU path: 263143 experts over 201000 layers; admitted 263142, admission skipped 0
+    [g4-hf] P1 parity: 1274880 decode layers, top-8 set disagrees 249067, order 249067, residency moved 0
+    [g4-moe] expert cache: 100.0% hit (9961472 hit / 0 miss)
+    [g4-hf] P1 parity: 1282560 decode layers, top-8 set disagrees 250016, order 250016, residency moved 0
+    [g4-hf] P1 parity: 1290240 decode layers, top-8 set disagrees 251008, order 251008, residency moved 0
+    [g4-hf] P1 parity: 1297920 decode layers, top-8 set disagrees 251904, order 251904, residency moved 0
+    [g4-hf] P1 parity: 1305600 decode layers, top-8 set disagrees 252865, order 252865, residency moved 0
+    [g4-moe] CPU path: 266827 experts over 204000 layers; admitted 266826, admission skipped 0
+    [g4-moe] expert cache: 100.0% hit (10223616 hit / 0 miss)
+    [g4-hf] P1 parity: 1313280 decode layers, top-8 set disagrees 253898, order 253898, residency moved 0
+    [g4-hf] P1 parity: 1320960 decode layers, top-8 set disagrees 254839, order 254839, residency moved 0
+    [g4-hf] P1 parity: 1328640 decode layers, top-8 set disagrees 255882, order 255882, residency moved 0
+    [g4-hf] P1 parity: 1336320 decode layers, top-8 set disagrees 256964, order 256964, residency moved 0
+    [g4-moe] CPU path: 270466 experts over 207000 layers; admitted 270465, admission skipped 0
+[2m2026-11-29T02:54:11.055346Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 4170 tok, 4169 scored from 1, prefix per-token, nll 2.6994, 94071 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.11 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-hf] P1 parity: 1344000 decode layers, top-8 set disagrees 258288, order 258288, residency moved 0
+    [g4-moe] expert cache: 100.0% hit (10485760 hit / 0 miss)
+    [g4-moe] CPU path: 274842 experts over 210000 layers; admitted 274841, admission skipped 0
+    [g4-hf] P1 parity: 1351680 decode layers, top-8 set disagrees 260967, order 260967, residency moved 0
+[2m2026-11-29T02:54:25.339063Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 532 tok, 531 scored from 1, prefix per-token, nll 4.6403, 13364 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.13 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-hf] P1 parity: 1359360 decode layers, top-8 set disagrees 263310, order 263310, residency moved 0
+    [g4-moe] CPU path: 279248 experts over 213000 layers; admitted 279247, admission skipped 0
+    [g4-hf] P1 parity: 1367040 decode layers, top-8 set disagrees 265192, order 265192, residency moved 0
+    [g4-moe] CPU path: 283207 experts over 216000 layers; admitted 283206, admission skipped 0
+    [g4-hf] P1 parity: 1374720 decode layers, top-8 set disagrees 266962, order 266962, residency moved 0
+[2m2026-11-29T02:54:40.370346Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 633 tok, 632 scored from 1, prefix per-token, nll 5.8638, 15011 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.08 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-moe] expert cache: 100.0% hit (10747904 hit / 0 miss)
+    [g4-hf] P1 parity: 1382400 decode layers, top-8 set disagrees 269004, order 269004, residency moved 0
+    [g4-moe] CPU path: 287697 experts over 219000 layers; admitted 287696, admission skipped 0
+[2m2026-11-29T02:54:49.906763Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 383 tok, 382 scored from 1, prefix per-token, nll 6.0100, 9521 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.14 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-hf] P1 parity: 1390080 decode layers, top-8 set disagrees 271363, order 271363, residency moved 0
+    [g4-moe] CPU path: 292002 experts over 222000 layers; admitted 292001, admission skipped 0
+    [g4-hf] P1 parity: 1397760 decode layers, top-8 set disagrees 273948, order 273948, residency moved 0
+    [g4-hf] P1 parity: 1405440 decode layers, top-8 set disagrees 276536, order 276536, residency moved 0
+    [g4-moe] CPU path: 295876 experts over 225000 layers; admitted 295875, admission skipped 0
+[2m2026-11-29T02:55:05.287900Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 646 tok, 645 scored from 1, prefix per-token, nll 4.1298, 15371 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.18 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-hf] P1 parity: 1413120 decode layers, top-8 set disagrees 279064, order 279064, residency moved 0
+    [g4-moe] expert cache: 100.0% hit (11010048 hit / 0 miss)
+    [g4-moe] CPU path: 300227 experts over 228000 layers; admitted 300226, admission skipped 0
+    [g4-hf] P1 parity: 1420800 decode layers, top-8 set disagrees 281140, order 281140, residency moved 0
+    [g4-moe] CPU path: 304349 experts over 231000 layers; admitted 304348, admission skipped 0
+    [g4-hf] P1 parity: 1428480 decode layers, top-8 set disagrees 283773, order 283773, residency moved 0
+[2m2026-11-29T02:55:26.248527Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 861 tok, 860 scored from 1, prefix per-token, nll 5.1440, 20945 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.15 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-hf] P1 parity: 1436160 decode layers, top-8 set disagrees 286496, order 286496, residency moved 0
+    [g4-moe] CPU path: 308548 experts over 234000 layers; admitted 308546, admission skipped 0
+    [g4-hf] P1 parity: 1443840 decode layers, top-8 set disagrees 288758, order 288758, residency moved 0
+    [g4-moe] expert cache: 100.0% hit (11272192 hit / 0 miss)
+    [g4-hf] P1 parity: 1451520 decode layers, top-8 set disagrees 291074, order 291074, residency moved 0
+    [g4-moe] CPU path: 312322 experts over 237000 layers; admitted 312321, admission skipped 0
+[2m2026-11-29T02:55:42.675385Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 696 tok, 695 scored from 1, prefix per-token, nll 5.2459, 16393 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.15 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-hf] P1 parity: 1459200 decode layers, top-8 set disagrees 293440, order 293440, residency moved 0
+    [g4-moe] CPU path: 316541 experts over 240000 layers; admitted 316540, admission skipped 0
+    [g4-hf] P1 parity: 1466880 decode layers, top-8 set disagrees 295400, order 295400, residency moved 0
+    [g4-hf] P1 parity: 1474560 decode layers, top-8 set disagrees 297727, order 297727, residency moved 0
+[2m2026-11-29T02:55:59.121269Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 701 tok, 700 scored from 1, prefix per-token, nll 5.5607, 16430 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.11 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-moe] CPU path: 320898 experts over 243000 layers; admitted 320897, admission skipped 0
+    [g4-moe] expert cache: 100.0% hit (11534336 hit / 0 miss)
+    [g4-hf] P1 parity: 1482240 decode layers, top-8 set disagrees 299914, order 299914, residency moved 0
+    [g4-moe] CPU path: 324880 experts over 246000 layers; admitted 324879, admission skipped 0
+    [g4-hf] P1 parity: 1489920 decode layers, top-8 set disagrees 302269, order 302269, residency moved 0
+[2m2026-11-29T02:56:11.109527Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 497 tok, 496 scored from 1, prefix per-token, nll 6.5060, 11970 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.09 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-hf] P1 parity: 1497600 decode layers, top-8 set disagrees 304699, order 304699, residency moved 0
+    [g4-moe] CPU path: 329063 experts over 249000 layers; admitted 329062, admission skipped 0
+[2m2026-11-29T02:56:20.849585Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 403 tok, 402 scored from 1, prefix per-token, nll 6.7656, 9728 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.11 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-hf] P1 parity: 1505280 decode layers, top-8 set disagrees 307059, order 307059, residency moved 0
+    [g4-moe] CPU path: 333436 experts over 252000 layers; admitted 333435, admission skipped 0
+    [g4-hf] P1 parity: 1512960 decode layers, top-8 set disagrees 309516, order 309516, residency moved 0
+    [g4-moe] expert cache: 100.0% hit (11796480 hit / 0 miss)
+[2m2026-11-29T02:56:33.998084Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 532 tok, 531 scored from 1, prefix per-token, nll 4.9989, 13139 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.13 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-moe] CPU path: 337902 experts over 255000 layers; admitted 337901, admission skipped 0
+    [g4-hf] P1 parity: 1520640 decode layers, top-8 set disagrees 311503, order 311503, residency moved 0
+    [g4-hf] P1 parity: 1528320 decode layers, top-8 set disagrees 313155, order 313155, residency moved 0
+    [g4-moe] CPU path: 341933 experts over 258000 layers; admitted 341932, admission skipped 0
+    [g4-hf] P1 parity: 1536000 decode layers, top-8 set disagrees 315138, order 315138, residency moved 0
+[2m2026-11-29T02:56:48.778643Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 623 tok, 622 scored from 1, prefix per-token, nll 5.9853, 14744 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.08 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-moe] CPU path: 346518 experts over 261000 layers; admitted 346517, admission skipped 0
+    [g4-hf] P1 parity: 1543680 decode layers, top-8 set disagrees 316924, order 316924, residency moved 0
+[2m2026-11-29T02:56:58.456291Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 382 tok, 381 scored from 1, prefix per-token, nll 7.6185, 9663 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.13 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-moe] expert cache: 100.0% hit (12058624 hit / 0 miss)
+    [g4-hf] P1 parity: 1551360 decode layers, top-8 set disagrees 319149, order 319149, residency moved 0
+    [g4-moe] CPU path: 350888 experts over 264000 layers; admitted 350887, admission skipped 0
+    [g4-hf] P1 parity: 1559040 decode layers, top-8 set disagrees 322785, order 322785, residency moved 0
+    [g4-moe] CPU path: 355255 experts over 267000 layers; admitted 355254, admission skipped 0
+    [g4-hf] P1 parity: 1566720 decode layers, top-8 set disagrees 326997, order 326997, residency moved 0
+[2m2026-11-29T02:57:13.204691Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 592 tok, 591 scored from 1, prefix per-token, nll 4.4753, 14738 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.10 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-moe] CPU path: 359906 experts over 270000 layers; admitted 359905, admission skipped 0
+    [g4-hf] P1 parity: 1574400 decode layers, top-8 set disagrees 329748, order 329748, residency moved 0
+[2m2026-11-29T02:57:24.517154Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 448 tok, 447 scored from 1, prefix per-token, nll 7.4104, 11300 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.11 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-moe] CPU path: 364220 experts over 273000 layers; admitted 364219, admission skipped 0
+    [g4-hf] P1 parity: 1582080 decode layers, top-8 set disagrees 332825, order 332825, residency moved 0
+    [g4-moe] expert cache: 100.0% hit (12320768 hit / 0 miss)
+    [g4-hf] P1 parity: 1589760 decode layers, top-8 set disagrees 335360, order 335360, residency moved 0
+    [g4-moe] CPU path: 368520 experts over 276000 layers; admitted 368519, admission skipped 0
+[2m2026-11-29T02:57:37.479681Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 521 tok, 520 scored from 1, prefix per-token, nll 4.9958, 12929 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.08 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-hf] P1 parity: 1597440 decode layers, top-8 set disagrees 337985, order 337985, residency moved 0
+    [g4-moe] CPU path: 373084 experts over 279000 layers; admitted 373083, admission skipped 0
+    [g4-hf] P1 parity: 1605120 decode layers, top-8 set disagrees 340028, order 340028, residency moved 0
+[2m2026-11-29T02:57:46.981252Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 367 tok, 366 scored from 1, prefix per-token, nll 7.3461, 9474 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.08 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-moe] CPU path: 377344 experts over 282000 layers; admitted 377343, admission skipped 0
+    [g4-hf] P1 parity: 1612800 decode layers, top-8 set disagrees 342222, order 342222, residency moved 0
+[2m2026-11-29T02:57:55.489247Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 370 tok, 369 scored from 1, prefix per-token, nll 4.5185, 8498 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.08 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-hf] P1 parity: 1620480 decode layers, top-8 set disagrees 343766, order 343766, residency moved 0
+    [g4-moe] expert cache: 100.0% hit (12582912 hit / 0 miss)
+    [g4-moe] CPU path: 381776 experts over 285000 layers; admitted 381774, admission skipped 0
+    [g4-hf] P1 parity: 1628160 decode layers, top-8 set disagrees 345147, order 345147, residency moved 0
+[2m2026-11-29T02:58:04.291164Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 356 tok, 355 scored from 1, prefix per-token, nll 8.0340, 8792 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.13 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-moe] CPU path: 386059 experts over 288000 layers; admitted 386057, admission skipped 0
+    [g4-hf] P1 parity: 1635840 decode layers, top-8 set disagrees 347975, order 347975, residency moved 0
+    [g4-moe] CPU path: 390383 experts over 291000 layers; admitted 390382, admission skipped 0
+    [g4-hf] P1 parity: 1643520 decode layers, top-8 set disagrees 351320, order 351320, residency moved 0
+[2m2026-11-29T02:58:19.519724Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 605 tok, 604 scored from 1, prefix per-token, nll 4.3235, 15212 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.09 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-moe] CPU path: 394719 experts over 294000 layers; admitted 394718, admission skipped 0
+    [g4-hf] P1 parity: 1651200 decode layers, top-8 set disagrees 353658, order 353658, residency moved 0
+    [g4-moe] expert cache: 100.0% hit (12845056 hit / 0 miss)
+    [g4-moe] CPU path: 399047 experts over 297000 layers; admitted 399046, admission skipped 0
+    [g4-hf] P1 parity: 1658880 decode layers, top-8 set disagrees 356640, order 356640, residency moved 0
+[2m2026-11-29T02:58:30.802609Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 434 tok, 433 scored from 1, prefix per-token, nll 5.3432, 11268 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.12 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-moe] CPU path: 403428 experts over 300000 layers; admitted 403427, admission skipped 0
+    [g4-hf] P1 parity: 1666560 decode layers, top-8 set disagrees 358815, order 358815, residency moved 0
+    [g4-hf] P1 parity: 1674240 decode layers, top-8 set disagrees 361480, order 361480, residency moved 0
+[2m2026-11-29T02:58:45.105300Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 582 tok, 581 scored from 1, prefix per-token, nll 5.4940, 14291 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.10 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-moe] CPU path: 408067 experts over 303000 layers; admitted 408066, admission skipped 0
+    [g4-hf] P1 parity: 1681920 decode layers, top-8 set disagrees 363959, order 363959, residency moved 0
+    [g4-moe] CPU path: 412228 experts over 306000 layers; admitted 412226, admission skipped 0
+    [g4-hf] P1 parity: 1689600 decode layers, top-8 set disagrees 366044, order 366044, residency moved 0
+    [g4-moe] expert cache: 100.0% hit (13107200 hit / 0 miss)
+[2m2026-11-29T02:58:57.672941Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 488 tok, 487 scored from 1, prefix per-token, nll 6.1247, 12553 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.06 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-moe] CPU path: 416749 experts over 309000 layers; admitted 416748, admission skipped 0
+    [g4-hf] P1 parity: 1697280 decode layers, top-8 set disagrees 368757, order 368757, residency moved 0
+[2m2026-11-29T02:59:05.174196Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 285 tok, 284 scored from 1, prefix per-token, nll 6.4336, 7473 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.13 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-moe] CPU path: 420986 experts over 312000 layers; admitted 420985, admission skipped 0
+    [g4-hf] P1 parity: 1704960 decode layers, top-8 set disagrees 370896, order 370896, residency moved 0
+    [g4-hf] P1 parity: 1712640 decode layers, top-8 set disagrees 372046, order 372046, residency moved 0
+[2m2026-11-29T02:59:18.501858Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 588 tok, 587 scored from 1, prefix per-token, nll 3.8781, 13319 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.11 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-moe] CPU path: 425451 experts over 315000 layers; admitted 425450, admission skipped 0
+    [g4-hf] P1 parity: 1720320 decode layers, top-8 set disagrees 373507, order 373507, residency moved 0
+    [g4-moe] expert cache: 100.0% hit (13369344 hit / 0 miss)
+    [g4-hf] P1 parity: 1728000 decode layers, top-8 set disagrees 374515, order 374515, residency moved 0
+    [g4-moe] CPU path: 429485 experts over 318000 layers; admitted 429483, admission skipped 0
+[2m2026-11-29T02:59:30.639190Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 497 tok, 496 scored from 1, prefix per-token, nll 7.4831, 12125 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.18 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-hf] P1 parity: 1735680 decode layers, top-8 set disagrees 376741, order 376741, residency moved 0
+    [g4-moe] CPU path: 433492 experts over 321000 layers; admitted 433491, admission skipped 0
+    [g4-hf] P1 parity: 1743360 decode layers, top-8 set disagrees 377589, order 377589, residency moved 0
+    [g4-hf] P1 parity: 1751040 decode layers, top-8 set disagrees 378796, order 378796, residency moved 0
+[2m2026-11-29T02:59:49.825720Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 847 tok, 846 scored from 1, prefix per-token, nll 4.7642, 19167 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.18 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-moe] expert cache: 100.0% hit (13631488 hit / 0 miss)
+    [g4-hf] P1 parity: 1758720 decode layers, top-8 set disagrees 380132, order 380132, residency moved 1
+    [g4-moe] CPU path: 437717 experts over 324000 layers; admitted 437716, admission skipped 0
+    [g4-hf] P1 parity: 1766400 decode layers, top-8 set disagrees 381467, order 381467, residency moved 1
+    [g4-moe] CPU path: 441558 experts over 327000 layers; admitted 441556, admission skipped 0
+    [g4-hf] P1 parity: 1774080 decode layers, top-8 set disagrees 382622, order 382622, residency moved 1
+    [g4-hf] P1 parity: 1781760 decode layers, top-8 set disagrees 383745, order 383745, residency moved 1
+[2m2026-11-29T03:00:09.090164Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 846 tok, 845 scored from 1, prefix per-token, nll 4.8202, 19247 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.20 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-hf] P1 parity: 1789440 decode layers, top-8 set disagrees 385519, order 385519, residency moved 2
+    [g4-moe] CPU path: 445716 experts over 330000 layers; admitted 445711, admission skipped 0
+    [g4-moe] expert cache: 100.0% hit (13893632 hit / 0 miss)
+    [g4-hf] P1 parity: 1797120 decode layers, top-8 set disagrees 386423, order 386423, residency moved 2
+    [g4-hf] P1 parity: 1804800 decode layers, top-8 set disagrees 387428, order 387428, residency moved 2
+[2m2026-11-29T03:00:30.359044Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 929 tok, 928 scored from 1, prefix per-token, nll 4.5427, 21229 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.12 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-moe] CPU path: 449821 experts over 333000 layers; admitted 449820, admission skipped 0
+    [g4-hf] P1 parity: 1812480 decode layers, top-8 set disagrees 388646, order 388646, residency moved 2
+    [g4-hf] P1 parity: 1820160 decode layers, top-8 set disagrees 390284, order 390284, residency moved 2
+    [g4-moe] expert cache: 100.0% hit (14155776 hit / 0 miss)
+    [g4-hf] P1 parity: 1827840 decode layers, top-8 set disagrees 391515, order 391515, residency moved 2
+[2m2026-11-29T03:00:43.725697Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 586 tok, 585 scored from 1, prefix per-token, nll 3.8842, 13349 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.11 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-moe] CPU path: 453902 experts over 336000 layers; admitted 453898, admission skipped 0
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-hf] P1 parity: 1835520 decode layers, top-8 set disagrees 393027, order 393027, residency moved 3
+    [g4-moe] CPU path: 458248 experts over 339000 layers; admitted 458244, admission skipped 0
+    [g4-hf] P1 parity: 1843200 decode layers, top-8 set disagrees 394753, order 394753, residency moved 3
+[2m2026-11-29T03:00:55.669370Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 493 tok, 492 scored from 1, prefix per-token, nll 7.3951, 11930 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.18 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-moe] CPU path: 462511 experts over 342000 layers; admitted 462510, admission skipped 0
+    [g4-hf] P1 parity: 1850880 decode layers, top-8 set disagrees 396410, order 396410, residency moved 3
+    [g4-hf] P1 parity: 1858560 decode layers, top-8 set disagrees 397714, order 397714, residency moved 3
+    [g4-moe] expert cache: 100.0% hit (14417920 hit / 0 miss)
+    [g4-hf] P1 parity: 1866240 decode layers, top-8 set disagrees 398804, order 398804, residency moved 3
+[2m2026-11-29T03:01:15.218242Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 858 tok, 857 scored from 1, prefix per-token, nll 4.7958, 19521 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.18 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-moe] CPU path: 466724 experts over 345000 layers; admitted 466721, admission skipped 0
+    [g4-hf] P1 parity: 1873920 decode layers, top-8 set disagrees 400389, order 400389, residency moved 3
+    [g4-hf] P1 parity: 1881600 decode layers, top-8 set disagrees 401522, order 401522, residency moved 3
+    [g4-moe] CPU path: 470749 experts over 348000 layers; admitted 470748, admission skipped 0
+    [g4-hf] P1 parity: 1889280 decode layers, top-8 set disagrees 402995, order 402995, residency moved 3
+    [g4-moe] expert cache: 100.0% hit (14680064 hit / 0 miss)
+[2m2026-11-29T03:01:35.734303Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 853 tok, 852 scored from 1, prefix per-token, nll 4.5763, 20433 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.21 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-hf] P1 parity: 1896960 decode layers, top-8 set disagrees 404729, order 404729, residency moved 3
+    [g4-moe] CPU path: 475041 experts over 351000 layers; admitted 475040, admission skipped 0
+    [g4-hf] P1 parity: 1904640 decode layers, top-8 set disagrees 406051, order 406051, residency moved 3
+    [g4-hf] P1 parity: 1912320 decode layers, top-8 set disagrees 407096, order 407096, residency moved 3
+    [g4-hf] P1 parity: 1920000 decode layers, top-8 set disagrees 408264, order 408264, residency moved 3
+[2m2026-11-29T03:01:57.779915Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 975 tok, 974 scored from 1, prefix per-token, nll 4.3269, 22026 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.09 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-moe] CPU path: 479138 experts over 354000 layers; admitted 479137, admission skipped 0
+    [g4-hf] P1 parity: 1927680 decode layers, top-8 set disagrees 409916, order 409916, residency moved 3
+    [g4-moe] expert cache: 100.0% hit (14942208 hit / 0 miss)
+    [g4-hf] P1 parity: 1935360 decode layers, top-8 set disagrees 411165, order 411165, residency moved 3
+[2m2026-11-29T03:02:07.672535Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 417 tok, 416 scored from 1, prefix per-token, nll 4.8744, 9874 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.06 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-moe] CPU path: 483589 experts over 357000 layers; admitted 483586, admission skipped 0
+    [g4-hf] P1 parity: 1943040 decode layers, top-8 set disagrees 412541, order 412541, residency moved 3
+[2m2026-11-29T03:02:15.004245Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 286 tok, 285 scored from 1, prefix per-token, nll 6.4917, 7306 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.17 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-moe] CPU path: 487996 experts over 360000 layers; admitted 487995, admission skipped 0
+    [g4-hf] P1 parity: 1950720 decode layers, top-8 set disagrees 414612, order 414612, residency moved 3
+    [g4-moe] CPU path: 491944 experts over 363000 layers; admitted 491941, admission skipped 0
+    [g4-hf] P1 parity: 1958400 decode layers, top-8 set disagrees 415813, order 415813, residency moved 3
+    [g4-moe] expert cache: 100.0% hit (15204352 hit / 0 miss)
+    [g4-hf] P1 parity: 1966080 decode layers, top-8 set disagrees 417285, order 417285, residency moved 3
+[2m2026-11-29T03:02:33.608361Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 813 tok, 812 scored from 1, prefix per-token, nll 4.3374, 18595 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.17 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-hf] P1 parity: 1973760 decode layers, top-8 set disagrees 418987, order 418987, residency moved 4
+    [g4-moe] CPU path: 496250 experts over 366000 layers; admitted 496247, admission skipped 0
+    [g4-hf] P1 parity: 1981440 decode layers, top-8 set disagrees 420006, order 420006, residency moved 4
+    [g4-hf] P1 parity: 1989120 decode layers, top-8 set disagrees 421179, order 421179, residency moved 4
+[2m2026-11-29T03:02:52.538040Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 823 tok, 822 scored from 1, prefix per-token, nll 4.2922, 18893 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.16 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-moe] CPU path: 500289 experts over 369000 layers; admitted 500288, admission skipped 0
+    [g4-moe] expert cache: 100.0% hit (15466496 hit / 0 miss)
+    [g4-hf] P1 parity: 1996800 decode layers, top-8 set disagrees 422932, order 422932, residency moved 4
+    [g4-hf] P1 parity: 2004480 decode layers, top-8 set disagrees 424111, order 424111, residency moved 4
+    [g4-moe] CPU path: 504317 experts over 372000 layers; admitted 504316, admission skipped 0
+    [g4-hf] P1 parity: 2012160 decode layers, top-8 set disagrees 425190, order 425190, residency moved 4
+[2m2026-11-29T03:03:09.658663Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 755 tok, 754 scored from 1, prefix per-token, nll 3.3805, 17104 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.09 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-hf] P1 parity: 2019840 decode layers, top-8 set disagrees 426719, order 426719, residency moved 4
+    [g4-moe] CPU path: 508705 experts over 375000 layers; admitted 508704, admission skipped 0
+    [g4-hf] P1 parity: 2027520 decode layers, top-8 set disagrees 428404, order 428404, residency moved 4
+[2m2026-11-29T03:03:19.731067Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 418 tok, 417 scored from 1, prefix per-token, nll 4.9565, 10040 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.06 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-moe] expert cache: 100.0% hit (15728640 hit / 0 miss)
+    [g4-hf] P1 parity: 2035200 decode layers, top-8 set disagrees 430106, order 430106, residency moved 4
+    [g4-moe] CPU path: 513234 experts over 378000 layers; admitted 513233, admission skipped 0
+[2m2026-11-29T03:03:26.911831Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 280 tok, 279 scored from 1, prefix per-token, nll 6.5440, 7170 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.17 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-hf] P1 parity: 2042880 decode layers, top-8 set disagrees 432186, order 432186, residency moved 4
+    [g4-moe] CPU path: 517547 experts over 381000 layers; admitted 517546, admission skipped 0
+    [g4-hf] P1 parity: 2050560 decode layers, top-8 set disagrees 433708, order 433708, residency moved 4
+    [g4-hf] P1 parity: 2058240 decode layers, top-8 set disagrees 435444, order 435444, residency moved 4
+[2m2026-11-29T03:03:45.590043Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 814 tok, 813 scored from 1, prefix per-token, nll 4.1720, 18670 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.17 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-moe] CPU path: 521755 experts over 384000 layers; admitted 521753, admission skipped 0
+    [g4-moe] expert cache: 100.0% hit (15990784 hit / 0 miss)
+    [g4-hf] P1 parity: 2065920 decode layers, top-8 set disagrees 437419, order 437419, residency moved 4
+    [g4-hf] P1 parity: 2073600 decode layers, top-8 set disagrees 438851, order 438851, residency moved 4
+    [g4-moe] CPU path: 525702 experts over 387000 layers; admitted 525701, admission skipped 0
+    [g4-hf] P1 parity: 2081280 decode layers, top-8 set disagrees 440252, order 440252, residency moved 4
+[2m2026-11-29T03:04:04.424476Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 815 tok, 814 scored from 1, prefix per-token, nll 4.1129, 18795 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.14 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-hf] P1 parity: 2088960 decode layers, top-8 set disagrees 442118, order 442118, residency moved 4
+    [g4-moe] CPU path: 530106 experts over 390000 layers; admitted 530104, admission skipped 0
+    [g4-hf] P1 parity: 2096640 decode layers, top-8 set disagrees 443638, order 443638, residency moved 4
+    [g4-moe] expert cache: 100.0% hit (16252928 hit / 0 miss)
+    [g4-hf] P1 parity: 2104320 decode layers, top-8 set disagrees 445085, order 445085, residency moved 4
+[2m2026-11-29T03:04:19.570408Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 665 tok, 664 scored from 1, prefix per-token, nll 3.6605, 15128 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.09 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-moe] CPU path: 534389 experts over 393000 layers; admitted 534388, admission skipped 0
+    [g4-hf] P1 parity: 2112000 decode layers, top-8 set disagrees 446948, order 446948, residency moved 4
+[2m2026-11-29T03:04:29.620833Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 415 tok, 414 scored from 1, prefix per-token, nll 5.5016, 10019 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.06 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-hf] P1 parity: 2119680 decode layers, top-8 set disagrees 448451, order 448451, residency moved 4
+    [g4-moe] CPU path: 538878 experts over 396000 layers; admitted 538877, admission skipped 0
+    [g4-hf] P1 parity: 2127360 decode layers, top-8 set disagrees 450035, order 450035, residency moved 4
+[2m2026-11-29T03:04:36.907713Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 286 tok, 285 scored from 1, prefix per-token, nll 6.0853, 7276 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.18 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-moe] CPU path: 543176 experts over 399000 layers; admitted 543175, admission skipped 0
+    [g4-moe] expert cache: 100.0% hit (16515072 hit / 0 miss)
+    [g4-hf] P1 parity: 2135040 decode layers, top-8 set disagrees 451641, order 451641, residency moved 4
+    [g4-moe] CPU path: 547119 experts over 402000 layers; admitted 547118, admission skipped 0
+    [g4-hf] P1 parity: 2142720 decode layers, top-8 set disagrees 452978, order 452978, residency moved 4
+    [g4-hf] P1 parity: 2150400 decode layers, top-8 set disagrees 454302, order 454302, residency moved 4
+[2m2026-11-29T03:04:55.911620Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 830 tok, 829 scored from 1, prefix per-token, nll 4.1947, 18994 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.17 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-moe] CPU path: 551434 experts over 405000 layers; admitted 551433, admission skipped 0
+    [g4-hf] P1 parity: 2158080 decode layers, top-8 set disagrees 455957, order 455957, residency moved 4
+    [g4-hf] P1 parity: 2165760 decode layers, top-8 set disagrees 457249, order 457249, residency moved 4
+    [g4-moe] expert cache: 100.0% hit (16777216 hit / 0 miss)
+    [g4-hf] P1 parity: 2173440 decode layers, top-8 set disagrees 458597, order 458597, residency moved 4
+    [g4-moe] CPU path: 555244 experts over 408000 layers; admitted 555243, admission skipped 0
+[2m2026-11-29T03:05:14.361089Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 798 tok, 797 scored from 1, prefix per-token, nll 4.4398, 18418 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.15 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-hf] P1 parity: 2181120 decode layers, top-8 set disagrees 460427, order 460427, residency moved 4
+    [g4-moe] CPU path: 559587 experts over 411000 layers; admitted 559586, admission skipped 0
+    [g4-hf] P1 parity: 2188800 decode layers, top-8 set disagrees 461491, order 461491, residency moved 4
+    [g4-hf] P1 parity: 2196480 decode layers, top-8 set disagrees 462583, order 462583, residency moved 4
+[2m2026-11-29T03:05:30.758676Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 724 tok, 723 scored from 1, prefix per-token, nll 3.2904, 16381 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.13 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-moe] expert cache: 100.0% hit (17039360 hit / 0 miss)
+    [g4-moe] CPU path: 563852 experts over 414000 layers; admitted 563850, admission skipped 0
+    [g4-hf] P1 parity: 2204160 decode layers, top-8 set disagrees 464273, order 464273, residency moved 4
+    [g4-hf] P1 parity: 2211840 decode layers, top-8 set disagrees 465736, order 465736, residency moved 4
+[2m2026-11-29T03:05:44.975708Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 617 tok, 616 scored from 1, prefix per-token, nll 3.6602, 14168 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.11 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-moe] CPU path: 568384 experts over 417000 layers; admitted 568383, admission skipped 0
+    [g4-hf] P1 parity: 2219520 decode layers, top-8 set disagrees 467345, order 467345, residency moved 4
+    [g4-hf] P1 parity: 2227200 decode layers, top-8 set disagrees 468669, order 468669, residency moved 4
+[2m2026-11-29T03:05:57.097879Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 499 tok, 498 scored from 1, prefix per-token, nll 7.8300, 12108 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.19 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-moe] CPU path: 572586 experts over 420000 layers; admitted 572583, admission skipped 0
+    [g4-moe] expert cache: 100.0% hit (17301504 hit / 0 miss)
+    [g4-hf] P1 parity: 2234880 decode layers, top-8 set disagrees 470836, order 470836, residency moved 4
+    [g4-hf] P1 parity: 2242560 decode layers, top-8 set disagrees 472174, order 472174, residency moved 4
+    [g4-moe] CPU path: 576463 experts over 423000 layers; admitted 576462, admission skipped 0
+    [g4-hf] P1 parity: 2250240 decode layers, top-8 set disagrees 473698, order 473698, residency moved 4
+    [g4-hf] P1 parity: 2257920 decode layers, top-8 set disagrees 475063, order 475063, residency moved 4
+[2m2026-11-29T03:06:17.675723Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 896 tok, 895 scored from 1, prefix per-token, nll 4.3977, 20561 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.19 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-moe] CPU path: 580941 experts over 426000 layers; admitted 580940, admission skipped 0
+    [g4-hf] P1 parity: 2265600 decode layers, top-8 set disagrees 476835, order 476835, residency moved 4
+    [g4-moe] expert cache: 100.0% hit (17563648 hit / 0 miss)
+    [g4-hf] P1 parity: 2273280 decode layers, top-8 set disagrees 478336, order 478336, residency moved 4
+    [g4-moe] CPU path: 584841 experts over 429000 layers; admitted 584839, admission skipped 0
+    [g4-hf] P1 parity: 2280960 decode layers, top-8 set disagrees 479733, order 479733, residency moved 4
+[2m2026-11-29T03:06:38.025986Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 877 tok, 876 scored from 1, prefix per-token, nll 4.6023, 20315 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.19 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-hf] P1 parity: 2288640 decode layers, top-8 set disagrees 481639, order 481639, residency moved 5
+    [g4-moe] CPU path: 589056 experts over 432000 layers; admitted 589055, admission skipped 0
+    [g4-hf] P1 parity: 2296320 decode layers, top-8 set disagrees 482855, order 482855, residency moved 5
+    [g4-moe] expert cache: 100.0% hit (17825792 hit / 0 miss)
+    [g4-hf] P1 parity: 2304000 decode layers, top-8 set disagrees 484062, order 484062, residency moved 5
+[2m2026-11-29T03:06:58.765418Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 904 tok, 903 scored from 1, prefix per-token, nll 4.8298, 20691 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.09 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-hf] P1 parity: 2311680 decode layers, top-8 set disagrees 485354, order 485354, residency moved 5
+    [g4-moe] CPU path: 593274 experts over 435000 layers; admitted 593272, admission skipped 0
+    [g4-hf] P1 parity: 2319360 decode layers, top-8 set disagrees 487147, order 487147, residency moved 5
+[2m2026-11-29T03:07:08.370282Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 404 tok, 403 scored from 1, prefix per-token, nll 5.3819, 9579 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.06 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-moe] CPU path: 597755 experts over 438000 layers; admitted 597752, admission skipped 0
+    [g4-hf] P1 parity: 2327040 decode layers, top-8 set disagrees 489061, order 489061, residency moved 5
+[2m2026-11-29T03:07:15.765806Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 292 tok, 291 scored from 1, prefix per-token, nll 5.8902, 7384 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.18 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-moe] CPU path: 602090 experts over 441000 layers; admitted 602089, admission skipped 0
+    [g4-hf] P1 parity: 2334720 decode layers, top-8 set disagrees 491365, order 491365, residency moved 6
+    [g4-moe] expert cache: 100.0% hit (18087936 hit / 0 miss)
+    [g4-hf] P1 parity: 2342400 decode layers, top-8 set disagrees 492813, order 492813, residency moved 6
+    [g4-moe] CPU path: 606069 experts over 444000 layers; admitted 606068, admission skipped 0
+    [g4-hf] P1 parity: 2350080 decode layers, top-8 set disagrees 494618, order 494618, residency moved 6
+[2m2026-11-29T03:07:34.772874Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 838 tok, 837 scored from 1, prefix per-token, nll 4.1222, 18998 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.17 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-hf] P1 parity: 2357760 decode layers, top-8 set disagrees 497148, order 497148, residency moved 6
+    [g4-moe] CPU path: 610356 experts over 447000 layers; admitted 610355, admission skipped 0
+    [g4-hf] P1 parity: 2365440 decode layers, top-8 set disagrees 498921, order 498921, residency moved 6
+    [g4-moe] expert cache: 100.0% hit (18350080 hit / 0 miss)
+    [g4-hf] P1 parity: 2373120 decode layers, top-8 set disagrees 500294, order 500294, residency moved 6
+    [g4-hf] P1 parity: 2380800 decode layers, top-8 set disagrees 502613, order 502613, residency moved 6
+[2m2026-11-29T03:07:53.203886Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 804 tok, 803 scored from 1, prefix per-token, nll 4.3323, 18398 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.16 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-moe] CPU path: 614498 experts over 450000 layers; admitted 614497, admission skipped 0
+    [g4-hf] P1 parity: 2388480 decode layers, top-8 set disagrees 504621, order 504621, residency moved 6
+    [g4-hf] P1 parity: 2396160 decode layers, top-8 set disagrees 505916, order 505916, residency moved 6
+    [g4-moe] CPU path: 618327 experts over 453000 layers; admitted 618326, admission skipped 0
+    [g4-hf] P1 parity: 2403840 decode layers, top-8 set disagrees 507420, order 507420, residency moved 6
+    [g4-moe] expert cache: 100.0% hit (18612224 hit / 0 miss)
+[2m2026-11-29T03:08:10.195312Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 748 tok, 747 scored from 1, prefix per-token, nll 3.1858, 16975 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.23 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-hf] P1 parity: 2411520 decode layers, top-8 set disagrees 509183, order 509183, residency moved 6
+    [g4-moe] CPU path: 622719 experts over 456000 layers; admitted 622718, admission skipped 0
+    [g4-hf] P1 parity: 2419200 decode layers, top-8 set disagrees 510371, order 510371, residency moved 6
+    [g4-hf] P1 parity: 2426880 decode layers, top-8 set disagrees 511685, order 511685, residency moved 6
+    [g4-hf] P1 parity: 2434560 decode layers, top-8 set disagrees 512953, order 512953, residency moved 6
+[2m2026-11-29T03:08:34.821528Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 1095 tok, 1094 scored from 1, prefix per-token, nll 2.2983, 24606 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.22 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-moe] expert cache: 100.0% hit (18874368 hit / 0 miss)
+    [g4-moe] CPU path: 627200 experts over 459000 layers; admitted 627199, admission skipped 0
+    [g4-hf] P1 parity: 2442240 decode layers, top-8 set disagrees 514397, order 514397, residency moved 6
+    [g4-hf] P1 parity: 2449920 decode layers, top-8 set disagrees 515677, order 515677, residency moved 6
+    [g4-moe] CPU path: 631019 experts over 462000 layers; admitted 631018, admission skipped 0
+    [g4-hf] P1 parity: 2457600 decode layers, top-8 set disagrees 517141, order 517141, residency moved 6
+    [g4-hf] P1 parity: 2465280 decode layers, top-8 set disagrees 518703, order 518703, residency moved 6
+[2m2026-11-29T03:08:59.226536Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 1020 tok, 1019 scored from 1, prefix per-token, nll 7.6640, 24360 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.18 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-moe] CPU path: 635241 experts over 465000 layers; admitted 635239, admission skipped 0
+    [g4-moe] expert cache: 100.0% hit (19136512 hit / 0 miss)
+    [g4-hf] P1 parity: 2472960 decode layers, top-8 set disagrees 520807, order 520807, residency moved 6
+    [g4-moe] CPU path: 639219 experts over 468000 layers; admitted 639218, admission skipped 0
+    [g4-hf] P1 parity: 2480640 decode layers, top-8 set disagrees 521858, order 521858, residency moved 6
+    [g4-hf] P1 parity: 2488320 decode layers, top-8 set disagrees 523026, order 523026, residency moved 6
+[2m2026-11-29T03:09:19.189889Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 868 tok, 867 scored from 1, prefix per-token, nll 4.4267, 19941 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.19 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-moe] CPU path: 643561 experts over 471000 layers; admitted 643560, admission skipped 0
+    [g4-hf] P1 parity: 2496000 decode layers, top-8 set disagrees 524757, order 524757, residency moved 6
+    [g4-hf] P1 parity: 2503680 decode layers, top-8 set disagrees 525777, order 525777, residency moved 6
+    [g4-moe] expert cache: 100.0% hit (19398656 hit / 0 miss)
+    [g4-moe] CPU path: 647469 experts over 474000 layers; admitted 647467, admission skipped 0
+    [g4-hf] P1 parity: 2511360 decode layers, top-8 set disagrees 527012, order 527012, residency moved 6
+    [g4-hf] P1 parity: 2519040 decode layers, top-8 set disagrees 528512, order 528512, residency moved 6
+[2m2026-11-29T03:09:39.860028Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 886 tok, 885 scored from 1, prefix per-token, nll 4.5423, 20652 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.32 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-moe] CPU path: 651789 experts over 477000 layers; admitted 651787, admission skipped 0
+    [g4-hf] P1 parity: 2526720 decode layers, top-8 set disagrees 530367, order 530367, residency moved 6
+    [g4-hf] P1 parity: 2534400 decode layers, top-8 set disagrees 531443, order 531443, residency moved 6
+    [g4-moe] expert cache: 100.0% hit (19660800 hit / 0 miss)
+    [g4-moe] CPU path: 655508 experts over 480000 layers; admitted 655507, admission skipped 0
+    [g4-hf] P1 parity: 2542080 decode layers, top-8 set disagrees 532695, order 532695, residency moved 6
+    [g4-hf] P1 parity: 2549760 decode layers, top-8 set disagrees 533852, order 533852, residency moved 6
+    [g4-hf] P1 parity: 2557440 decode layers, top-8 set disagrees 535072, order 535072, residency moved 6
+[2m2026-11-29T03:10:14.396380Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 1502 tok, 1501 scored from 1, prefix per-token, nll 5.0823, 34498 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.13 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-moe] CPU path: 659390 experts over 483000 layers; admitted 659384, admission skipped 0
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-hf] P1 parity: 2565120 decode layers, top-8 set disagrees 536327, order 536327, residency moved 7
+    [g4-hf] P1 parity: 2572800 decode layers, top-8 set disagrees 538018, order 538018, residency moved 7
+    [g4-moe] expert cache: 100.0% hit (19922944 hit / 0 miss)
+    [g4-moe] CPU path: 663767 experts over 486000 layers; admitted 663766, admission skipped 0
+    [g4-hf] P1 parity: 2580480 decode layers, top-8 set disagrees 539136, order 539136, residency moved 7
+[2m2026-11-29T03:10:28.521930Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 616 tok, 615 scored from 1, prefix per-token, nll 3.7012, 14067 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.11 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-hf] P1 parity: 2588160 decode layers, top-8 set disagrees 540634, order 540634, residency moved 7
+    [g4-moe] CPU path: 668212 experts over 489000 layers; admitted 668211, admission skipped 0
+    [g4-hf] P1 parity: 2595840 decode layers, top-8 set disagrees 541867, order 541867, residency moved 7
+[2m2026-11-29T03:10:41.035818Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 524 tok, 523 scored from 1, prefix per-token, nll 7.5982, 12497 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.18 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-hf] P1 parity: 2603520 decode layers, top-8 set disagrees 544139, order 544139, residency moved 7
+    [g4-moe] CPU path: 672576 experts over 492000 layers; admitted 672575, admission skipped 0
+    [g4-moe] expert cache: 100.0% hit (20185088 hit / 0 miss)
+    [g4-hf] P1 parity: 2611200 decode layers, top-8 set disagrees 545080, order 545080, residency moved 7
+    [g4-hf] P1 parity: 2618880 decode layers, top-8 set disagrees 546441, order 546441, residency moved 7
+[2m2026-11-29T03:11:00.763285Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 865 tok, 864 scored from 1, prefix per-token, nll 4.8007, 19698 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.18 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-moe] CPU path: 676680 experts over 495000 layers; admitted 676679, admission skipped 0
+    [g4-hf] P1 parity: 2626560 decode layers, top-8 set disagrees 547893, order 547893, residency moved 7
+    [g4-hf] P1 parity: 2634240 decode layers, top-8 set disagrees 549078, order 549078, residency moved 7
+    [g4-moe] CPU path: 680694 experts over 498000 layers; admitted 680693, admission skipped 0
+    [g4-moe] expert cache: 100.0% hit (20447232 hit / 0 miss)
+    [g4-hf] P1 parity: 2641920 decode layers, top-8 set disagrees 550267, order 550267, residency moved 7
+    [g4-hf] P1 parity: 2649600 decode layers, top-8 set disagrees 551341, order 551341, residency moved 7
+[2m2026-11-29T03:11:20.115456Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 846 tok, 845 scored from 1, prefix per-token, nll 4.8330, 19334 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.21 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-moe] CPU path: 685091 experts over 501000 layers; admitted 685090, admission skipped 0
+    [g4-hf] P1 parity: 2657280 decode layers, top-8 set disagrees 553124, order 553124, residency moved 7
+    [g4-hf] P1 parity: 2664960 decode layers, top-8 set disagrees 554145, order 554145, residency moved 7
+    [g4-hf] P1 parity: 2672640 decode layers, top-8 set disagrees 555192, order 555192, residency moved 7
+    [g4-moe] expert cache: 100.0% hit (20709376 hit / 0 miss)
+    [g4-moe] CPU path: 688840 experts over 504000 layers; admitted 688839, admission skipped 0
+[2m2026-11-29T03:11:42.351210Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 979 tok, 978 scored from 1, prefix per-token, nll 4.5981, 22214 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.13 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-hf] P1 parity: 2680320 decode layers, top-8 set disagrees 556419, order 556419, residency moved 7
+    [g4-hf] P1 parity: 2688000 decode layers, top-8 set disagrees 558190, order 558190, residency moved 7
+    [g4-moe] CPU path: 693270 experts over 507000 layers; admitted 693269, admission skipped 0
+    [g4-hf] P1 parity: 2695680 decode layers, top-8 set disagrees 559271, order 559271, residency moved 7
+[2m2026-11-29T03:11:56.598850Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 626 tok, 625 scored from 1, prefix per-token, nll 3.5800, 14211 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.11 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-hf] P1 parity: 2703360 decode layers, top-8 set disagrees 560734, order 560734, residency moved 7
+    [g4-moe] CPU path: 697572 experts over 510000 layers; admitted 697570, admission skipped 0
+    [g4-moe] expert cache: 100.0% hit (20971520 hit / 0 miss)
+    [g4-hf] P1 parity: 2711040 decode layers, top-8 set disagrees 561844, order 561844, residency moved 7
+[2m2026-11-29T03:12:08.784538Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 511 tok, 510 scored from 1, prefix per-token, nll 7.4929, 12164 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.19 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-moe] CPU path: 701834 experts over 513000 layers; admitted 701833, admission skipped 0
+    [g4-hf] P1 parity: 2718720 decode layers, top-8 set disagrees 564020, order 564020, residency moved 7
+    [g4-hf] P1 parity: 2726400 decode layers, top-8 set disagrees 565036, order 565036, residency moved 7
+    [g4-hf] P1 parity: 2734080 decode layers, top-8 set disagrees 566526, order 566526, residency moved 7
+    [g4-moe] CPU path: 705642 experts over 516000 layers; admitted 705641, admission skipped 0
+[2m2026-11-29T03:12:29.543229Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 911 tok, 910 scored from 1, prefix per-token, nll 4.4192, 20745 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.19 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-hf] P1 parity: 2741760 decode layers, top-8 set disagrees 567834, order 567834, residency moved 7
+    [g4-moe] expert cache: 100.0% hit (21233664 hit / 0 miss)
+    [g4-hf] P1 parity: 2749440 decode layers, top-8 set disagrees 569407, order 569407, residency moved 8
+    [g4-moe] CPU path: 709847 experts over 519000 layers; admitted 709845, admission skipped 0
+    [g4-hf] P1 parity: 2757120 decode layers, top-8 set disagrees 570662, order 570662, residency moved 8
+    [g4-hf] P1 parity: 2764800 decode layers, top-8 set disagrees 571762, order 571762, residency moved 8
+[2m2026-11-29T03:12:50.545613Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 917 tok, 916 scored from 1, prefix per-token, nll 4.3819, 20981 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.21 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-moe] CPU path: 714167 experts over 522000 layers; admitted 714166, admission skipped 0
+    [g4-hf] P1 parity: 2772480 decode layers, top-8 set disagrees 573578, order 573578, residency moved 8
+    [g4-moe] expert cache: 100.0% hit (21495808 hit / 0 miss)
+    [g4-hf] P1 parity: 2780160 decode layers, top-8 set disagrees 574596, order 574596, residency moved 8
+    [g4-moe] CPU path: 717911 experts over 525000 layers; admitted 717910, admission skipped 0
+    [g4-hf] P1 parity: 2787840 decode layers, top-8 set disagrees 575601, order 575601, residency moved 8
+    [g4-hf] P1 parity: 2795520 decode layers, top-8 set disagrees 576642, order 576642, residency moved 8
+[2m2026-11-29T03:13:12.558026Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 976 tok, 975 scored from 1, prefix per-token, nll 4.3342, 21973 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.12 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-moe] CPU path: 722300 experts over 528000 layers; admitted 722299, admission skipped 0
+    [g4-hf] P1 parity: 2803200 decode layers, top-8 set disagrees 578364, order 578364, residency moved 8
+    [g4-moe] expert cache: 100.0% hit (21757952 hit / 0 miss)
+    [g4-hf] P1 parity: 2810880 decode layers, top-8 set disagrees 579910, order 579910, residency moved 8
+[2m2026-11-29T03:13:25.675215Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 560 tok, 559 scored from 1, prefix per-token, nll 2.8634, 13081 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.12 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-moe] CPU path: 726737 experts over 531000 layers; admitted 726736, admission skipped 0
+    [g4-hf] P1 parity: 2818560 decode layers, top-8 set disagrees 581542, order 581542, residency moved 8
+    [g4-hf] P1 parity: 2826240 decode layers, top-8 set disagrees 583018, order 583018, residency moved 8
+    [g4-moe] CPU path: 730847 experts over 534000 layers; admitted 730846, admission skipped 0
+[2m2026-11-29T03:13:39.085692Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 542 tok, 541 scored from 1, prefix per-token, nll 7.1836, 13393 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.18 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-hf] P1 parity: 2833920 decode layers, top-8 set disagrees 585352, order 585352, residency moved 8
+    [g4-moe] CPU path: 734926 experts over 537000 layers; admitted 734925, admission skipped 0
+    [g4-hf] P1 parity: 2841600 decode layers, top-8 set disagrees 586656, order 586656, residency moved 8
+    [g4-moe] expert cache: 100.0% hit (22020096 hit / 0 miss)
+    [g4-hf] P1 parity: 2849280 decode layers, top-8 set disagrees 587976, order 587976, residency moved 8
+[2m2026-11-29T03:13:58.509038Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 833 tok, 832 scored from 1, prefix per-token, nll 4.0941, 19410 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.18 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-moe] CPU path: 738828 experts over 540000 layers; admitted 738824, admission skipped 0
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-hf] P1 parity: 2856960 decode layers, top-8 set disagrees 589458, order 589458, residency moved 8
+    [g4-moe] CPU path: 743064 experts over 543000 layers; admitted 743063, admission skipped 0
+    [g4-hf] P1 parity: 2864640 decode layers, top-8 set disagrees 591052, order 591052, residency moved 8
+    [g4-hf] P1 parity: 2872320 decode layers, top-8 set disagrees 592568, order 592568, residency moved 8
+    [g4-moe] expert cache: 100.0% hit (22282240 hit / 0 miss)
+    [g4-hf] P1 parity: 2880000 decode layers, top-8 set disagrees 594769, order 594769, residency moved 8
+[2m2026-11-29T03:14:17.904898Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 828 tok, 827 scored from 1, prefix per-token, nll 4.2293, 19351 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.21 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-moe] CPU path: 747357 experts over 546000 layers; admitted 747355, admission skipped 0
+    [g4-hf] P1 parity: 2887680 decode layers, top-8 set disagrees 596666, order 596666, residency moved 8
+    [g4-moe] CPU path: 751113 experts over 549000 layers; admitted 751112, admission skipped 0
+    [g4-hf] P1 parity: 2895360 decode layers, top-8 set disagrees 597991, order 597991, residency moved 8
+    [g4-hf] P1 parity: 2903040 decode layers, top-8 set disagrees 599191, order 599191, residency moved 8
+[2m2026-11-29T03:14:40.518092Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 973 tok, 972 scored from 1, prefix per-token, nll 4.4209, 22596 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.09 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-hf] P1 parity: 2910720 decode layers, top-8 set disagrees 600663, order 600663, residency moved 8
+    [g4-moe] CPU path: 755348 experts over 552000 layers; admitted 755347, admission skipped 0
+    [g4-moe] expert cache: 100.0% hit (22544384 hit / 0 miss)
+    [g4-hf] P1 parity: 2918400 decode layers, top-8 set disagrees 602458, order 602458, residency moved 8
+[2m2026-11-29T03:14:49.968043Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 399 tok, 398 scored from 1, prefix per-token, nll 5.4161, 9429 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.06 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-moe] CPU path: 759830 experts over 555000 layers; admitted 759829, admission skipped 0
+    [g4-hf] P1 parity: 2926080 decode layers, top-8 set disagrees 604107, order 604107, residency moved 8
+[2m2026-11-29T03:14:57.170178Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 287 tok, 286 scored from 1, prefix per-token, nll 6.9830, 7190 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.16 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-moe] CPU path: 763993 experts over 558000 layers; admitted 763992, admission skipped 0
+    [g4-hf] P1 parity: 2933760 decode layers, top-8 set disagrees 606250, order 606250, residency moved 8
+    [g4-hf] P1 parity: 2941440 decode layers, top-8 set disagrees 607780, order 607780, residency moved 8
+    [g4-moe] expert cache: 100.0% hit (22806528 hit / 0 miss)
+    [g4-hf] P1 parity: 2949120 decode layers, top-8 set disagrees 609066, order 609066, residency moved 8
+    [g4-moe] CPU path: 767747 experts over 561000 layers; admitted 767743, admission skipped 0
+[2m2026-11-29T03:15:14.674135Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 774 tok, 773 scored from 1, prefix per-token, nll 4.5760, 17479 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.17 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-hf] P1 parity: 2956800 decode layers, top-8 set disagrees 610802, order 610802, residency moved 8
+    [g4-hf] P1 parity: 2964480 decode layers, top-8 set disagrees 612376, order 612376, residency moved 8
+    [g4-moe] CPU path: 771931 experts over 564000 layers; admitted 771930, admission skipped 0
+    [g4-hf] P1 parity: 2972160 decode layers, top-8 set disagrees 614617, order 614617, residency moved 8
+[2m2026-11-29T03:15:33.558393Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 826 tok, 825 scored from 1, prefix per-token, nll 4.3655, 18856 ms — the resident cache was not touched
+    [g4-moe] moe_on=1 (arch=6 gup_pt=1 gup_pt0=1 slot_gup=1 slot_down=1) NE=128 NU=8 FFE=704 FFmax=2112 E=2816
+    [g4-kv] KV-FP16: SWA=__half globals=__half; freed 0.15 GB
+    [g4-kv] SEGMENT GRAPHS armed (SP_G4_SEG_GRAPH=1)
+    [g4-kv] segment graphs built: 30 layers x (A, B) + head
+    [g4-hf] P1 parity: 2979840 decode layers, top-8 set disagrees 616600, order 616600, residency moved 8
+    [g4-moe] expert cache: 100.0% hit (23068672 hit / 0 miss)
+    [g4-moe] CPU path: 776240 experts over 567000 layers; admitted 776239, admission skipped 0
+    [g4-hf] P1 parity: 2987520 decode layers, top-8 set disagrees 618441, order 618441, residency moved 8
+    [g4-hf] P1 parity: 2995200 decode layers, top-8 set disagrees 619720, order 619720, residency moved 8
+[2m2026-11-29T03:15:50.024871Z[0m [32m INFO[0m [2msp_daemon::routes[0m[2m:[0m SCORE: 729 tok, 728 scored from 1, prefix per-token, nll 3.7437, 16450 ms — the resident cache was not touched

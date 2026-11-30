@@ -38,3 +38,34 @@ move it, while her already-in-distribution replies cost little.
 Practical: β2 costs her real replies ~0.02 nats/token (n.s.) and buys ~0.10 nats/token of distance from the
 plain-assistant mode. β3 adds little over β2. Score now gives the memory-span dial the same regression test: β0 ≡ no
 span bitwise, and the persona-minus-control contrast as the number to watch.
+
+## A07b — third set: persona-flavoured, wrong voice (2026-12-01)
+
+Same 50 prompts. Replies from the same engine (/v1/oneshot, greedy) given her persona file as a *character sheet to
+quote from*, told to answer as a flat, impersonal third-person assistant that is not her and to cite ≥3 sheet details.
+Persona-file vocabulary share: offp 0.50, real 0.25, neutral 0.12; offp names Shannon 50/50. Caveat: fairly formulaic
+across prompts. Scored identically (cap overridden to 3 for comparability). Full tables: `summary_b.md`.
+
+| Δ log-prob vs β0 | β1 | β2 | β3 | Δ entropy β2 |
+|---|---|---|---|---|
+| real on-persona | −0.008 | −0.022 | −0.037 | +0.028 |
+| **persona-flavoured, wrong voice** | −0.003 | **−0.010** | −0.021 | **0.000** |
+| neutral control | −0.047 | −0.103 | −0.132 | +0.048 |
+
+Gaps at β2: real − offp **−0.012 [−0.054, +0.030]** (no separation); offp − neutral **+0.093 [+0.037, +0.147]**.
+Regression: nospan == β0 on 50/50.
+
+Per-token split at β2 (reply tokens that are persona-file words vs the rest): offp persona-words **+0.039** (borderline up),
+others −0.027; real persona-words −0.069 (n.s.), others −0.011; neutral persona-words **−0.310**, others −0.076.
+
+Neutral split post hoc: replies that deny her identity ("I am an AI, I don't have feelings", 29/50) drop −0.113 at β2 /
+−0.163 at β3 (CIs exclude 0); the 21 non-denials drop −0.088 / −0.090 with CIs crossing 0, not separable from her real
+replies on the same prompts.
+
+**Verdict: Knack's suspicion holds.** The dial does not prefer her voice: a persona-flavoured wrong reply is protected
+exactly as well as a real one (and its entropy doesn't even rise). What gets pushed down is text that *contradicts the
+persona's content* — the neutral set's drop concentrates on identity denials and on the persona-vocabulary tokens inside
+them. Mechanism reads as consistency-with-the-span (plus a mild copy pull on sheet words in offp), not voice. So
+real − neutral overstates discrimination; the honest metric is real − offp, which is ~0. Useful as a "don't contradict the
+persona" dial; not as a "sound more like her" dial. A sharper test would be in-voice but content-contradicting replies
+(her voice, wrong facts) — expected pushed down if this reading is right.

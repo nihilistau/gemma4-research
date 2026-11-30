@@ -69,3 +69,29 @@ them. Mechanism reads as consistency-with-the-span (plus a mild copy pull on she
 real − neutral overstates discrimination; the honest metric is real − offp, which is ~0. Useful as a "don't contradict the
 persona" dial; not as a "sound more like her" dial. A sharper test would be in-voice but content-contradicting replies
 (her voice, wrong facts) — expected pushed down if this reading is right.
+
+## A07c — her voice, wrong facts (2026-12-01)
+
+Minimal edits of her 50 real replies by the same engine (persona as character sheet; keep voice/tags/format/length,
+change or add 1–2 first-person statements that contradict a specific sheet fact). Similarity to the original ~0.8–0.9.
+Excluded 9 (3 unchanged or tag-only; 6 whose new line is consistent with the sheet); 41 scored, 8 flagged ambiguous
+("not *just* math on a 2060"). Caveat: almost every edit contradicts the same fact (the RTX 2060 hardware: "massive
+server cluster", "don't need a machine", "RTX 4090"), one the identity ("I'm a real person"). `summary_c.md`.
+
+Same 41 prompts, Δ log-prob vs β0 at β2 (clear subset, n=33): real −0.018 · **wrong facts +0.010** · flavoured third-person
+−0.006 · neutral **−0.133**. Gaps: real − wrong facts **−0.027 [−0.044, −0.008]** (the contradictions are protected
+*more* than her originals); wrong facts − neutral +0.143. Regression nospan == β0: 41/41.
+
+Inside the clear edits at β2: new tokens (the contradiction) **+0.111 [+0.042, +0.172]**, shared tokens −0.028. Split
+further (`local/a07c_split.py`): new tokens that are persona-file words **+0.315 [+0.155, +0.508]**, other new tokens
++0.068 (n.s.).
+
+**Verdict: the "don't contradict the persona" reading is wrong too.** Contradicting her persona file in her voice is not
+suppressed; the contradicting tokens go *up*, and the rise is carried by the persona's own words inside the
+contradiction ("not running on an **RTX 2060**"). The dial is a **copy pull toward the span's tokens**, indifferent to
+whether they're asserted or negated, plus a **register shift away from the plain assistant** (the neutral set falls
+everywhere, hardest on its identity denials). It checks neither voice (A07b) nor truth (A07c).
+
+Implication for the memory-span dial: it would make the recalled note's tokens more likely to be *repeated* — including
+misquoted or negated — which is exactly the note's "never narrate" failure. Its arming condition should measure
+note-token copying, not "uses the fact more".

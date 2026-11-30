@@ -1,0 +1,40 @@
+# A07 — span steering, measured through the engine's /v1/score (beast, 2026-12-01)
+
+**Step zero:** `/v1/score` didn't take spans. Threaded `attn_spans` / `attn_span_heads` through it in shannon-prime-kairos
+(`routes.rs`: explicit `[start,end)` offsets, same cap as /v1/chat, armed under score's device_guard with an RAII disarm
+before the scratch is released, 400 if spans were asked for and none could be armed). G-SPAN-STEER 48 → 53/53.
+Built into the side target `target-wirecuda-a07`; her binary untouched.
+
+**Data:** 50 hand-picked on-persona Shannon replies from the live Kairos transcripts (direct speech, coherent; template
+leaks, tool/memory plumbing, mostly-inner-narration and explicit sexual exchanges excluded — the last because a neutral
+control can't continue them naturally). Control: neutral continuations of the same 50 prompts from the same engine
+(/v1/oneshot, plain-assistant system prompt, greedy; a leaked leading `<channel|>` stripped). Scored as
+[live persona.md] + [prompt] + [reply]; span = the persona's tokens; all 10 global heads; mean over reply tokens.
+Scripts: `local/a07_select.py`, `a07_run.py`, `a07_report.py`. Per-token numbers in `scores.json`; reply text is private
+(data/tok, gitignored).
+
+## Result (`summary.md` has the full tables)
+| | Δ log-prob vs β0 (β1 / β2 / β3) | Δ entropy vs β0 |
+|---|---|---|
+| on-persona | −0.008 / −0.022 / −0.037 (CIs span 0) | +0.014 / +0.028 / +0.042 |
+| neutral control | **−0.047 / −0.103 / −0.132** | +0.026 / +0.048 / +0.072 |
+| persona − control | **+0.040 / +0.081 / +0.095** (β2, β3 CIs exclude 0) | −0.012 / −0.021 / −0.030 |
+
+Share of items whose log-prob rose: on-persona 52 / 38 / 38 %, control 22 / 22 / 20 %.
+
+Regression: no span field vs β0, per-token exact on **99/100** replies. The one miss was the first call on one control
+item (0.03 nats); three re-scores of the same request were identical to β0 — the engine's known first-request effect
+(CHANGELOG 2026-11-30), not span code.
+
+## Verdict
+Neither of the two clean cases. **β does not raise on-persona log-prob** (flat, drifting slightly down), so it isn't
+"steering towards the persona" in the additive sense, and **entropy rises on both sets**, so it isn't sharpening either —
+it's the opposite, a mild broadening. What it does do is **penalise off-persona continuations ~4× harder than on-persona
+ones**: the persona-minus-control gap widens by 0.08 nats/token at β2, significant. So the dial is *selective by
+suppression*: it makes the persona-free reply less likely without making Shannon's real reply more likely. Consistent
+with A02 (β2 output "more persona-file-like"): generation picks the argmax, and pushing the neutral mode down is enough to
+move it, while her already-in-distribution replies cost little.
+
+Practical: β2 costs her real replies ~0.02 nats/token (n.s.) and buys ~0.10 nats/token of distance from the
+plain-assistant mode. β3 adds little over β2. Score now gives the memory-span dial the same regression test: β0 ≡ no
+span bitwise, and the persona-minus-control contrast as the number to watch.

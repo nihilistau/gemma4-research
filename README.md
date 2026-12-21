@@ -2,6 +2,24 @@
 
 Model-surgery research program on **Gemma 4 26B A4B** (MoE: 30 layers, 128 routed experts + 1 shared, top-8, hybrid local/global attention).
 
+## What we've found so far
+
+- **About 12% of the experts can go at little cost.** Removing 15 of the 128 routed experts in every layer, chosen by
+  how rarely our own workloads use them, keeps the same top token 96.5% of the time on companion chats and 97.8% on
+  primer text (KL 0.0145 and 0.0048), and the engine's model file drops from 13.56 to 12.15 GB.
+  [Notes](results/X02/COMPANION_BUILD.md)
+- **Recall lives in the global attention heads, with plenty of redundancy.** With all 10 global KV heads off, the model
+  finds 0 of 24 needles, even ones close enough for the local layers to see. With any single one off, it still finds
+  all 24. [Notes](results/A06/NOTES.md)
+- **Retraining the router doesn't repair heavy pruning (negative result).** With about 30% of the experts masked,
+  router-only training either diverged or moved KL by under 2%, and a rank-64 LoRA on the shared MLP didn't bring it
+  back either. [Notes](results/R03/NOTES.md)
+
+These are small runs on our own evaluation sets. Every result, dead ends included, is in
+[EXPERIMENTS.md](EXPERIMENTS.md).
+
+## Tracks
+
 Four tracks, each run as small, cheap experiments before anything expensive:
 
 | Track | Question |

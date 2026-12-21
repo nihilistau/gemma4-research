@@ -5,8 +5,10 @@ Model-surgery research program on **Gemma 4 26B A4B** (MoE: 30 layers, 128 route
 ## What we've found so far
 
 - **About 12% of the experts can go at little cost.** Removing 15 of the 128 routed experts in every layer, chosen by
-  how rarely our own workloads use them, keeps the same top token 96.5% of the time on companion chats and 97.8% on
-  primer text (KL 0.0145 and 0.0048), and the engine's model file drops from 13.56 to 12.15 GB.
+  how rarely our own workloads use them, keeps the same top token 96.5% of the time on chats from
+  [Kairos](https://github.com/nihilistau/Kairos) and 97.8% on pages from
+  [Primer](https://github.com/nihilistau/Primer) (KL 0.0145 and 0.0048). The model file for
+  [kairos-engine](https://github.com/nihilistau/kairos-engine) drops from 13.56 to 12.15 GB.
   [Notes](results/X02/COMPANION_BUILD.md)
 - **Recall lives in the global attention heads, with plenty of redundancy.** With all 10 global KV heads off, the model
   finds 0 of 24 needles, even ones close enough for the local layers to see. With any single one off, it still finds
@@ -52,3 +54,12 @@ Four tracks, each run as small, cheap experiments before anything expensive:
 - Experiment ids: `E` foundations, `X` experts, `R` routing, `A` attention, `G` engram, `K` kairos-engine integration.
 - Every run writes to `results/<id>/` and gets a log line on the dashboard.
 - Agents build everything; keep continuity in markdown so anyone (human or agent) can pick it up.
+
+## Related projects
+
+- [Kairos](https://github.com/nihilistau/Kairos): a local-first AI companion with durable, auditable memory. Its chats
+  are the "companion" set in the results.
+- [Primer](https://github.com/nihilistau/Primer): an offline illustrated primer, where any idea you click branches into
+  new pages. Its pages are the "primer" set.
+- [kairos-engine](https://github.com/nihilistau/kairos-engine): the CUDA inference engine that runs Gemma 4 on one 12 GB
+  card, used for much of the scoring here.

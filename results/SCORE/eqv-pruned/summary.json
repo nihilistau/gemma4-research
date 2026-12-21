@@ -1,0 +1,14 @@
+{
+ "tag": "eqv-pruned",
+ "env": [],
+ "sets": {
+  "companion": {
+   "docs": 4,
+   "model_tokens": 15299,
+   "nll_model": 2.1070956481470065,
+   "ppl_model": 8.22432024414186,
+   "truncated": 3,
+   "secs": 453
+  }
+ }
+}

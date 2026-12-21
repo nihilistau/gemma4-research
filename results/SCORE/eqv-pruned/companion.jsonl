@@ -1,0 +1,4 @@
+{"id": "shannon:2026-08-03:0#0", "tokens": 6136, "truncated": true, "model_tokens": 5267, "nll_all": 2.74106502532959, "nll_model": 2.4582438468933105, "top1_model": 0.543952914372508, "ms": 152452}
+{"id": "shannon:2026-08-03:0#1", "tokens": 6136, "truncated": true, "model_tokens": 4824, "nll_all": 2.4050304889678955, "nll_model": 1.8337880373001099, "top1_model": 0.5812603648424544, "ms": 146218}
+{"id": "shannon:2026-08-08:0", "tokens": 63, "truncated": false, "model_tokens": 31, "nll_all": 4.894765377044678, "nll_model": 3.2860031127929688, "top1_model": 0.5483870967741935, "ms": 1695}
+{"id": "shannon:2026-08-23:0#0", "tokens": 6136, "truncated": true, "model_tokens": 5177, "nll_all": 2.365377902984619, "nll_model": 1.997455358505249, "top1_model": 0.554761444852231, "ms": 152233}

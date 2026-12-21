@@ -1,0 +1,14 @@
+{
+ "tag": "eqv-hauhau-full",
+ "env": [],
+ "sets": {
+  "companion": {
+   "docs": 4,
+   "model_tokens": 15299,
+   "nll_model": 2.1110620792414347,
+   "ppl_model": 8.257006224179671,
+   "truncated": 3,
+   "secs": 463
+  }
+ }
+}

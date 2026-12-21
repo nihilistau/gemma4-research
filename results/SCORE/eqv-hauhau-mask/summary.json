@@ -1,0 +1,16 @@
+{
+ "tag": "eqv-hauhau-mask",
+ "env": [
+  "SP_G4_EXPERT_MASK=D:\\Files\\Projects\\Gemma4-Research\\results\\X02\\masks\\comp-u15.txt"
+ ],
+ "sets": {
+  "companion": {
+   "docs": 4,
+   "model_tokens": 15299,
+   "nll_model": 2.1069895122649505,
+   "ppl_model": 8.223447394979564,
+   "truncated": 3,
+   "secs": 453
+  }
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "tag": "x02-comp-u15",
+ "env": [
+  "SP_G4_EXPERT_MASK=D:\\Files\\Projects\\Gemma4-Research\\results\\X02\\masks\\comp-u15.txt"
+ ],
+ "sets": {
+  "companion": {
+   "docs": 16,
+   "model_tokens": 38594,
+   "nll_model": 2.1501948820770593,
+   "ppl_model": 8.586531595246457,
+   "truncated": 4,
+   "secs": 1106
+  },
+  "primer": {
+   "docs": 83,
+   "model_tokens": 23535,
+   "nll_model": 0.8020526798523919,
+   "ppl_model": 2.2301139433791213,
+   "truncated": 0,
+   "secs": 1376
+  }
+ }
+}

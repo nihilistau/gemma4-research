@@ -31,6 +31,12 @@ Read this first. It is the handoff file for whoever (human or agent) picks the p
 - **Engine scoring:** sp-daemon `/v1/score` (shannon-prime-kairos `e296d87`) + `local/score_engine.py`: model-turn-only log-probs through her actual forward, ~42 tok/s, deterministic, agrees with llama.cpp.
 - **E01b running** (`local/e01b_chain.ps1`, log `results/E01b/chain.log`): patched llama-perplexity (parse_special) builds on C:, then top-k KL on all eval sets x both models; pushes `results/E01b/summary.md` when done.
 - Next: engine baseline pass (`score_engine.py --tag stock-k8` over all eval sets) as the reference for prune/routing edits; X01 on `data/calib/*`.
+## Update (2026-12-22)
+
+- Since 11-22: X02 b-d (global and workload masks, comp-u15 companion build, physically pruned .sp-model), R03 (router/shared-MLP healing: negative), E03 (experts-only low-bit quants), A02/A06 (persona steering, global-head ablation), X10a (tiering parked on beast), A07/A09 (span steering measured). Each has `results/<id>/NOTES.md`.
+- **Dashboard snapshot in the repo:** `docs/data/*.json` (experiments, feed, log, meta) feeds the GitHub Pages site (`docs/index.html`, https://nihilistau.github.io/gemma4-research/) and `EXPERIMENTS.md` (`scripts/build_experiments_md.py`). The live artifact is still the source of truth; re-export the four collections to refresh.
+- Next (sweep focus): X22 fixed-route vs routing-residual split on comp-u15 with expert placement pinned (K05), then X20 bias-slot healing, then X19 shared LoRA.
+
 ## Assumptions to verify (E00)
 
 - ~5–6M params per routed expert (25.2B / 3,840)

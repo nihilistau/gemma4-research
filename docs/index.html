@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gemma 4 26B A4B Surgery Lab</title>
+<meta name="description" content="A living research program on Gemma 4 26B A4B: expert masking and pruning, routing, attention steering, low-bit quants and memory retrofits, measured on real workloads.">
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1c1a;--muted:#6b675f;--line:#e4e0d8;--card:#fff;--accent:#b4532a;--ok:#2f7d4f;--warn:#a2721a;--bad:#9b3b3b;--chip:#f1eee8;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root{--bg:#161514;--fg:#ecebe7;--muted:#a29d94;--line:#2d2b28;--card:#1e1d1b;--accent:#e0875c;--ok:#5fbf86;--warn:#d6a64a;--bad:#d77b7b;--chip:#26241f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 20px 60px}
+header h1{font-size:26px;margin:0 0 4px;letter-spacing:-.01em}
+header .sub{color:var(--muted);font-size:14px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 8px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-width:110px}
+.stat b{display:block;font-size:22px;line-height:1.1}.stat span{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.focus{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:14px 16px;margin:18px 0}
+.focus h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 6px}
+nav.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:26px 0 14px;flex-wrap:wrap}
+nav.tabs button{background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);font:inherit;padding:8px 12px;cursor:pointer}
+nav.tabs button.on{color:var(--fg);border-bottom-color:var(--accent)}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;align-items:center}
+.controls input,.controls select{font:inherit;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+.controls input{flex:1;min-width:200px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 15px;display:flex;flex-direction:column;gap:6px}
+.card .top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.id{font:600 12px var(--mono);background:var(--chip);border-radius:6px;padding:2px 6px}
+.chip{font-size:11px;border-radius:999px;padding:1px 8px;background:var(--chip);color:var(--muted)}
+.st-done{color:var(--ok)}.st-idea{color:var(--muted)}.st-parked,.st-queued{color:var(--warn)}.st-running{color:var(--accent)}
+.tag-promising{color:var(--ok)}.tag-dead-end{color:var(--bad)}.tag-interesting{color:var(--warn)}.tag-next{color:var(--accent);font-weight:600}
+.card h3{font-size:15px;margin:0;line-height:1.35}
+.card p{margin:0;color:var(--muted);font-size:13.5px}
+.card details{font-size:13.5px}.card summary{cursor:pointer;color:var(--accent);font-size:13px}
+.card .notes{white-space:pre-wrap;color:var(--fg);margin-top:6px}
+.card ul{margin:6px 0 0;padding-left:18px;color:var(--fg)}
+.card .meta{font-size:12px;color:var(--muted);margin-top:auto;padding-top:4px}
+code,.mono{font-family:var(--mono);font-size:12.5px}
+.feed .card h3 a{color:var(--fg)}
+.log{list-style:none;padding:0;margin:0;border-left:2px solid var(--line)}
+.log li{padding:6px 0 10px 16px;position:relative}
+.log li:before{content:"";position:absolute;left:-6px;top:12px;width:10px;height:10px;border-radius:50%;background:var(--line)}
+.log li.claude:before{background:var(--accent)}
+.log .when{font:12px var(--mono);color:var(--muted)}
+.tracks{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:10px}
+.track{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13.5px}
+.track b{font:600 13px var(--mono)}
+footer{margin-top:40px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:14px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1 id="title">Gemma 4 26B A4B Surgery Lab</h1>
+  <div class="sub" id="sub">Loading…</div>
+</header>
+<div class="stats" id="stats"></div>
+<div class="focus" id="focus"></div>
+<div class="tracks" id="tracks"></div>
+
+<nav class="tabs" id="tabs">
+  <button data-tab="board" class="on">Experiments</button>
+  <button data-tab="results">Results</button>
+  <button data-tab="feed">Feed queue</button>
+  <button data-tab="log">Log</button>
+</nav>
+
+<section id="board">
+  <div class="controls">
+    <input id="q" type="search" placeholder="Search titles, notes, suggestions…">
+    <select id="ftrack"><option value="">All tracks</option></select>
+    <select id="fstatus"><option value="">All statuses</option><option>done</option><option>idea</option><option>parked</option><option>running</option><option>queued</option></select>
+  </div>
+  <div class="grid" id="cards"></div>
+</section>
+<section id="results" class="hidden"><div class="grid" id="rcards"></div></section>
+<section id="feed" class="hidden feed">
+  <p class="sub" style="margin-top:0">Papers, models and ideas from the every-second-day research sweep that haven't been promoted to an experiment yet. Each carries the sweep's suggestion for where it fits.</p>
+  <div class="controls"><input id="fq" type="search" placeholder="Search the feed…"><select id="fkind"><option value="">All kinds</option><option>paper</option><option>idea</option><option>model</option><option>follow-up</option><option>repo</option></select></div>
+  <div class="grid" id="fcards"></div>
+</section>
+<section id="log" class="hidden"><ul class="log" id="logl"></ul></section>
+
+<footer id="foot"></footer>
+</div>
+<script>
+const TRACKS={E:"Evaluation & baselines",X:"Experts: profiling, masking, pruning",R:"Routing",A:"Attention",G:"Memory retrofits (Engram etc.)",K:"Engine (kairos-engine)"};
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const link=s=>esc(s).replace(/(https?:\/\/[^\s,;)]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');
+const $=id=>document.getElementById(id);
+Promise.all(["meta","experiments","feed","log"].map(n=>fetch(`data/${n}.json`).then(r=>r.json()))).then(([meta,exps,feed,log])=>{
+  document.title=meta.title;$("title").textContent=meta.title;
+  $("sub").innerHTML=`Snapshot ${esc(meta.snapshot)} · started ${esc(meta.created)} · last research sweep ${esc((meta.lastSweep||"").slice(0,10))} · <a href="https://github.com/${esc(meta.repo)}">${esc(meta.repo)}</a>`;
+  const by=s=>exps.filter(e=>e.status===s).length;
+  $("stats").innerHTML=[["Experiments",exps.length],["Done",by("done")],["Ideas",by("idea")],["Parked",by("parked")],["Feed queue",feed.length],["Log entries",log.length]].map(([k,v])=>`<div class="stat"><b>${v}</b><span>${k}</span></div>`).join("");
+  $("focus").innerHTML=`<h2>Next up (sweep focus)</h2>${link(meta.focus)}<div class="sub" style="margin-top:8px">${link(meta.sweepSummary)}</div>`;
+  $("tracks").innerHTML=Object.entries(TRACKS).map(([t,n])=>{const es=exps.filter(e=>e.track===t);return `<div class="track"><b>${t}</b> ${esc(n)}<div class="sub">${es.filter(e=>e.status==="done").length} done · ${es.filter(e=>e.status==="idea").length} ideas</div></div>`}).join("");
+  Object.entries(TRACKS).forEach(([t,n])=>$("ftrack").insertAdjacentHTML("beforeend",`<option value="${t}">${t} · ${esc(n)}</option>`));
+  const card=(e,open)=>`<div class="card"><div class="top"><span class="id">${esc(e.id)}</span><span class="chip st-${esc(e.status)}">${esc(e.status)}</span>${(e.tags||[]).map(t=>`<span class="chip tag-${esc(t)}">${esc(t)}</span>`).join("")}${e.rating?`<span class="chip">${"★".repeat(e.rating)}</span>`:""}</div>
+    <h3>${esc(e.title)}</h3><p>${link(e.summary)}</p>
+    ${e.notes?`<details ${open?"open":""}><summary>Result / notes</summary><div class="notes">${link(e.notes)}</div></details>`:""}
+    ${e.steps&&e.steps.length?`<details><summary>${e.status==="idea"?"Suggested experiment":"Steps"}</summary><ul>${e.steps.map(s=>`<li>${link(s)}</li>`).join("")}</ul></details>`:""}
+    ${e.why?`<details><summary>Why</summary><div class="notes">${link(e.why)}</div></details>`:""}
+    ${e.cmd?`<details><summary>Command</summary><code>${esc(e.cmd)}</code></details>`:""}
+    <div class="meta">${[e.where,e.gpu,e.cost].filter(Boolean).map(esc).join(" · ")}${e.refs?` · ${link(e.refs)}`:""}${e.updatedAt?` · updated ${esc(e.updatedAt)}`:""}</div></div>`;
+  const order=(a,b)=>(a.order||0)-(b.order||0);
+  function draw(){const q=$("q").value.toLowerCase(),t=$("ftrack").value,s=$("fstatus").value;
+    $("cards").innerHTML=exps.filter(e=>(!t||e.track===t)&&(!s||e.status===s)&&(!q||JSON.stringify(e).toLowerCase().includes(q))).sort(order).map(e=>card(e,false)).join("")||'<p class="sub">Nothing matches.</p>'}
+  ["q","ftrack","fstatus"].forEach(i=>$(i).addEventListener("input",draw));draw();
+  $("rcards").innerHTML=exps.filter(e=>e.status==="done"||e.status==="parked").sort((a,b)=>(b.updatedAt||"").localeCompare(a.updatedAt||"")).map(e=>card(e,true)).join("");
+  function drawFeed(){const q=$("fq").value.toLowerCase(),k=$("fkind").value;
+    $("fcards").innerHTML=feed.filter(f=>(!k||f.kind===k)&&(!q||JSON.stringify(f).toLowerCase().includes(q))).map(f=>`<div class="card"><div class="top"><span class="chip">${esc(f.kind)}</span><span class="id">${esc(f.track)}</span><span class="chip">${esc(f.date)}</span></div><h3><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.title)}</a></h3><p>${link(f.summary)}</p>${f.suggest?`<details open><summary>Suggestion</summary><div class="notes">${link(f.suggest)}</div></details>`:""}</div>`).join("")}
+  ["fq","fkind"].forEach(i=>$(i).addEventListener("input",drawFeed));drawFeed();
+  $("logl").innerHTML=log.map(l=>`<li class="${esc(l.author)}"><div class="when">${esc(l.ts)} · ${esc(l.author)}${l.exp?` · ${esc(l.exp)}`:""}</div>${link(l.text)}</li>`).join("");
+  $("foot").innerHTML=`Static snapshot of the lab's live dashboard. Data: <a href="data/experiments.json">experiments</a> · <a href="data/feed.json">feed</a> · <a href="data/log.json">log</a> · <a href="data/meta.json">meta</a>. Readable version: <a href="https://github.com/${esc(meta.repo)}/blob/main/EXPERIMENTS.md">EXPERIMENTS.md</a>. Run notes live under <a href="https://github.com/${esc(meta.repo)}/tree/main/results">results/</a>.`;
+}).catch(e=>{$("sub").textContent="Couldn't load data: "+e});
+document.querySelectorAll("#tabs button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x===b));["board","results","feed","log"].forEach(s=>$(s).classList.toggle("hidden",s!==b.dataset.tab))}));
+</script>
+</body>
+</html>

@@ -11,6 +11,12 @@ Four tracks, each run as small, cheap experiments before anything expensive:
 | **Attention** | Which heads carry recall / instruction-following, and can we steer, tune or sparsify the global layers? |
 | **Engram** | Can a retrofitted conditional-memory (hashed n-gram) table add useful capacity to a frozen Gemma? |
 
+## Status and results
+
+- **Browsable dashboard (GitHub Pages):** https://nihilistau.github.io/gemma4-research/ (experiments, results, research-sweep feed, log)
+- **Readable summary:** [EXPERIMENTS.md](EXPERIMENTS.md) (results, suggested experiments by track, feed queue)
+- Both are built from the dashboard snapshot in `docs/data/*.json`; refresh with `python scripts/build_experiments_md.py`.
+
 ## Where things live
 
 - **Live dashboard (source of truth for status, ratings, notes, ideas):** see `CONTINUITY.md` for the link.

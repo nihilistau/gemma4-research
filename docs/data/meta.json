@@ -1,0 +1,10 @@
+{
+  "title": "Gemma 4 26B A4B Surgery Lab",
+  "repo": "nihilistau/gemma4-research",
+  "snapshot": "2026-12-22",
+  "created": "2026-11-19",
+  "lastSweep": "2026-12-21T08:39:53Z",
+  "focus": "Run the free fixed-route vs routing-residual split on comp-u15 (X22) with expert placement pinned between reference and edited runs (K05). If expert-side damage dominates, try bias-slot healing (X20), then one shared LoRA per layer (X19) before any per-expert adapter run.",
+  "sweepSummary": "Quiet (no experiment/log changes since 12-01). 12-21: FEED router-derived calibration for starved experts (E05), ShLoRA shared expert adapters (X19), AdaWhiten KL-scored low-rank expert compression (X18), TwinCore CPU/GPU expert-placement pitfall for KL scoring (K05), 1 idea: probe comp-u15's pruned experts with router-synthesised tokens.",
+  "liveDashboard": "https://claude.ai/artifact/EE5JsTAHke72iPDacHuhBf (private Claude artifact; this site is a snapshot of its database)"
+}
